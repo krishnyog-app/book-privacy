@@ -1682,16 +1682,30 @@ const show = (who, t) => { $(who).textContent = t; $(who + "Box").hidden = !t; }
 const openWriting = () => { $("form").hidden = false; $("write").hidden = true; };
 
 /* Lips: the line is laid out as syllables (when each starts, how far the mouth opens, how round), and a clock says which one is due. */
-const OPEN = { "ा": 1, "आ": 1, "ॉ": .9, "ऑ": .9, "ॅ": .7, "ॲ": .7, "ि": .4, "ी": .45, "इ": .4, "ई": .45, "ु": .6, "ू": .7, "उ": .6, "ऊ": .7, "े": .6, "ै": .75, "ए": .6, "ऐ": .75, "ो": .85, "ौ": .95, "ओ": .85, "औ": .95, "अ": .5, "ृ": .35 };
+/* Her speech as shapes of the mouth. Each syllable gives the consonant's shape, then the vowel's; the face glides through them and does not fall shut between syllables.
+   A shape is [jaw open, lips round, lips wide, lips pressed together (p b m), lower lip under the teeth (v f)] */
+const VOW = { "": [.36, 0, .1, 0, 0], a: [.82, 0, .05, 0, 0], ae: [.58, 0, .4, 0, 0], i: [.2, 0, .8, 0, 0], u: [.24, .95, 0, 0, 0], e: [.4, 0, .62, 0, 0], ai: [.54, 0, .42, 0, 0], o: [.46, .82, 0, 0, 0], au: [.56, .6, 0, 0, 0], r: [.24, .25, .2, 0, 0] };
+const SIGN = { "ा": "a", "आ": "a", "ॉ": "o", "ऑ": "o", "ॅ": "ae", "ॲ": "ae", "ि": "i", "ी": "i", "इ": "i", "ई": "i", "ु": "u", "ू": "u", "उ": "u", "ऊ": "u", "े": "e", "ए": "e", "ै": "ai", "ऐ": "ai", "ो": "o", "ओ": "o", "ौ": "au", "औ": "au", "ृ": "r", "ऋ": "r" };
+const CON = [[/^(?:[पफबभम]|[pbm])/i, [0, 0, 0, 1, 0]], [/^(?:व|[fv]|ph)/i, [.1, .15, 0, 0, .9]], [/^(?:[शष]|sh|ch)/i, [.13, .4, .3, 0, 0]], [/^(?:[सचछजझज़]|[sczj])/i, [.11, 0, .6, 0, 0]], [/^(?:य|y)/i, [.17, 0, .6, 0, 0]], [/^w/i, [.12, .9, 0, 0, 0]], [/^(?:[तथदधनलर]|[tdnlr])/i, [.17, 0, .25, 0, 0]], [/^(?:[टठडढणळ])/, [.2, .1, .1, 0, 0]]];
+const MOOD = [[/14416|\b108\b|घबरा|घाबरू|ગભરા|stay calm|दुःख|दुख|वाईट वाटलं|sorry|डर |भीती|બીક|अकेली नहीं|एकट्या|not alone|गलती नहीं|चूक नाही/i, -1], [/जय श्री|નમસ્|नमस्|स्वागत|बधाई|अभिनंदन|धन्यवाद|शुभ|खुश|अच्छा लगा|छान वाटलं|आनंद|सुंदर|अरे वा|જય શ્રી|સ્વાગત|અભિનંદન|આભાર|શુભ|ગમ્યું|સુંદર|Jai Shri|welcome|congrat|lovely|thank/i, 1]];
 function syllables(text) {
-  const list = []; let at = 0;
-  for (const m of text.matchAll(/[\u0915-\u0939\u0958-\u095f]\u093c?(?:\u094d[\u0915-\u0939]\u093c?)*(?:\u094d|[\u093e-\u094c]?[\u0901-\u0903]?)|[\u0904-\u0914\u0972][\u0901-\u0903]?|[bcdfghj-np-tv-z]*[aeiou]+|[bcdfghj-np-tv-z]+|[0-9\u0966-\u096f]|[.!?\u0964,;:\n]|\s+/gi)) {
-    const s = m[0]; if (/^\s/.test(s) && s !== "\n") { at += 25; continue; } if (/^[.!?\u0964\n]/.test(s)) { at += 380; continue; } if (/^[,;:]/.test(s)) { at += 210; continue; }
-    const en = /^[a-z]/i.test(s) && (/[aeiou]/i.exec(s) || [""])[0].toLowerCase(), v = [...s].find((x) => OPEN[x]), after = text[m.index + s.length] || " ", hushed = !v && !/[\u0900-\u097f]/.test(after) && /[\u0915-\u0939]/.test(s) && list.length;
+  const list = [], keys = [[-200, .03, 0, 0, 0, 0]], beats = [], phrases = [{ at: 0, c: 0 }]; let at = 0, word = 0, syl = 0, gain = 1, h = 7; const rnd = () => (h = (h * 16807) % 2147483647) / 2147483647;
+  const src = text.replace(/[\u0a80-\u0aff]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x180)); // Gujarati letters, read as their Devanagari twins: same place in the text
+  const rest = (ms) => { keys.push([at + 60, .05, .05, .05, 0, 0], [at + ms - 70, .12, 0, 0, 0, 0]); at += ms; syl = 0; };
+  for (const m of src.matchAll(/[\u0915-\u0939\u0958-\u095f]\u093c?(?:\u094d[\u0915-\u0939]\u093c?)*(?:\u094d|[\u093e-\u094c]?[\u0901-\u0903]?)|[\u0904-\u0914\u0972][\u0901-\u0903]?|[bcdfghj-np-tv-z]*[aeiou]+|[bcdfghj-np-tv-z]+|[0-9\u0966-\u096f]|[.!?\u0964,;:\n]|\s+/gi)) {
+    const s = m[0]; if (/^\s/.test(s) && s !== "\n") { at += 25; syl = 0; word++; gain = .8 + .3 * rnd(); continue; }
+    if (/^[.!?\u0964\n]/.test(s)) { phrases[phrases.length - 1].end = at; phrases[phrases.length - 1].ask = s === "?"; rest(380); phrases.push({ at, c: m.index + 1 }); continue; } if (/^[,;:]/.test(s)) { rest(210); continue; }
+    const en = /^[a-z]/i.test(s) && (/[aeiou]/i.exec(s) || [""])[0].toLowerCase(), v = [...s].find((x) => SIGN[x]), after = src[m.index + s.length] || " ", hushed = !v && !/[\u0900-\u097f]/.test(after) && /[\u0915-\u0939]/.test(s) && list.length;
     const len = /[0-9\u0966-\u096f]/.test(s) ? 260 : hushed ? 85 : (v && /[ाआीईूऊेएैऐोओौऔ]/.test(v) ? 180 : 125) + (/\u094d./.test(s) ? 45 : 0);
-    list.push({ c: m.index, at, len, open: en ? { a: .95, o: .8, e: .6, u: .55, i: .4 }[en] : en === "" ? .15 : hushed ? .15 : v ? OPEN[v] : .5, rnd: /[ुूोौउऊओऔॉऑouw]/i.test(s) ? 1 : 0, shut: /^[पफबभमpbmfv]/i.test(s) }); at += len;
+    const con = CON.find(([r]) => r.test(s)), dead = hushed || en === "", V = VOW[en ? { a: "a", e: "e", i: "i", o: "o", u: "u" }[en] : v ? SIGN[v] : ""], big = gain * (syl ? .88 : 1.06) * (len > 170 ? 1.05 : .95);
+    if (con) { const C = con[1]; keys.push([at + Math.min(38, len * .25), ...C]); if (C[3]) keys.push([at + Math.min(70, len * .4), ...C]); } else if (dead) keys.push([at + len * .5, .2, 0, .1, 0, 0]);
+    if (!dead) { keys.push([at + len * .62, Math.min(1, V[0] * big), V[1], V[2], 0, 0]); if (len > 170) keys.push([at + len * .82, Math.min(1, V[0] * big * .9), V[1], V[2], 0, 0]); if (/[\u0901\u0902]/.test(s)) keys.push([at + len * .97, .2, V[1] * .5, V[2] * .5, 0, 0]); }
+    if (!syl && len > 170 && (!beats.length || at - beats[beats.length - 1].at > 620)) beats.push({ at: at + len * .5, big: .6 + .4 * rnd() });
+    list.push({ c: m.index, at, len }); at += len; syl++;
   }
-  return { list, total: at };
+  phrases[phrases.length - 1].end = phrases[phrases.length - 1].end || at; keys.push([at + 90, .02, 0, 0, 0, 0]); keys.sort((a, b) => a[0] - b[0]);
+  phrases.forEach((p, n) => { const t = text.slice(p.c, phrases[n + 1]?.c); p.mood = (MOOD.find(([r]) => r.test(t)) || [0, 0])[1]; p.tilt = rnd() * 2 - 1; p.turn = rnd() * 2 - 1; });
+  return { list, keys, beats, phrases, total: at };
 }
 let line = null, level = null; // level: loudness of her own voice right now, when the page holds the sound itself
 function lips(t, from = 0) {
@@ -1699,15 +1713,19 @@ function lips(t, from = 0) {
   if (!line || line.text !== t) line = { text: t, ...syllables(t), pace: 1.05, from: performance.now() };
   if (from) { const s = line.list.find((x) => x.c >= from); if (s) line.from = performance.now() - s.at * line.pace; }
 }
+const REST = [0, 0, 0, 0, 0];
+function shapeAt(ms, n) { // one number of the shape at a moment, gliding between the keys
+  const K = line.keys; let a = 0, b = K.length - 1; if (ms >= K[b][0]) return K[b][n]; while (b - a > 1) { const c = (a + b) >> 1; if (K[c][0] <= ms) a = c; else b = c; }
+  const u = Math.max(0, Math.min(1, (ms - K[a][0]) / Math.max(1, K[b][0] - K[a][0]))); return K[a][n] + (K[b][n] - K[a][n]) * u * u * (3 - 2 * u); }
 function mouthAt(now) {
-  if (!line) return [0, 0];
-  const ms = (now - line.from + 30) / line.pace, s = line.list.find((x) => ms >= x.at && ms < x.at + x.len), loud = level ? level() : 1;
-  if (level && loud < .05) return [0, s ? s.rnd : 0];
-  if (!s) return [level ? loud * .5 : 0, 0];
-  const k = (ms - s.at) / s.len, up = Math.sin(Math.PI * Math.min(1, s.shut ? Math.max(0, k * 1.35 - .35) : .16 + k * .8));
-  return level ? [Math.min(1, loud * (.45 + .6 * s.open * up)), s.rnd] : [s.open * up * .9, s.rnd];
-}
-App.api = { who: () => SIS[sis].i, state: () => state, mouth: mouthAt, text: () => (line ? line.text : "") };
+  if (!line) return REST; const ms = (now - line.from + 45) / line.pace, loud = level ? level() : 1; if (level && loud < .05) return [0, shapeAt(ms, 2), 0, 0, 0];
+  /* lips get ready for a round vowel before the jaw does */
+  return [shapeAt(ms, 1) * (level ? Math.min(1.1, .35 + loud) : 1), shapeAt(ms + 55, 2), shapeAt(ms + 30, 3), shapeAt(ms, 4), shapeAt(ms, 5)]; }
+/* what the rest of her face does with the words: weight on a word, the end of a sentence, a question, the feeling */
+function faceAt(now) {
+  if (!line) return null; const ms = (now - line.from) / line.pace, p = line.phrases.findLast((x) => ms >= x.at - 150) || line.phrases[0]; let beat = 0; for (const b of line.beats) { const d = (ms - b.at) / 190; if (d > -2.5 && d < 2.5) beat = Math.max(beat, b.big * Math.exp(-d * d)); }
+  return { beat, n: line.phrases.indexOf(p), gap: ms > p.end + 30, ask: p.ask && ms > p.end - 900 && ms < p.end + 250 ? 1 : 0, mood: p.mood, tilt: p.tilt, turn: p.turn }; }
+App.api = { who: () => SIS[sis].i, state: () => state, mouth: mouthAt, face: faceAt, text: () => (line ? line.text : "") };
 
 /* ---- her own natural voice: Google's free speech model, with the same key. When its free share is used up or it is slow, the phone's voice speaks instead ---- */
 const clock = { t: 0, w: 0, start() { this.t = performance.now(); this.w = 0; }, words() { if (!this.w) this.w = performance.now(); }, voice() {
@@ -2364,9 +2382,9 @@ window.AISHWARYA = async function (cv, data, opts = {}) {
       /* a soft glow behind her */
       vec2 g=v-vec2(455.,360.)-px; c+=vec3(1.,.90,.86)*.16*exp(-dot(g,g)/90000.);
       gl_FragColor=vec4(c,1.); }`);
-  const fc = prog(V0 + "attribute vec3 p,d0,d1,d2,d3,w; uniform vec4 k; uniform vec3 S; uniform vec4 box; uniform float brow, smile; uniform vec4 br, le, ck; float gs(vec2 a, vec2 c, float r){ a=(a-c)/r; return exp(-dot(a,a)); } varying vec2 u0,u1,u2,u3,u4; varying vec3 vw; varying vec2 vp; " + MOVE +
-    "vec2 uv(vec3 q){ return (q.xy-box.xy)/box.zw; } void main(){ vec3 q=p+d0*k.x+d1*k.y+d2*k.z+d3*k.w; float b=1.-smoothstep(.4,1.,length((p.xy-br.xy)/br.zw)); q.y-=b*brow; q.xy+=smile*(gs(p.xy,le.xy,26.)*vec2(-3.,-4.5)+gs(p.xy,le.zw,26.)*vec2(3.,-4.5)-vec2(0.,3.2)*(gs(p.xy,ck.xy,48.)+gs(p.xy,ck.zw,48.))); vp=p.xy; u0=uv(p);u1=uv(p+d0);u2=uv(p+d1);u3=uv(p+d2);u4=uv(p+d3); vw=w; gl_Position=at(move(S.xy+q.xy*S.z)); }",
-    V0 + "varying vec2 u0,u1,u2,u3,u4; varying vec3 vw; varying vec2 vp; uniform vec4 ec; uniform float op; uniform vec2 ir, bs; float gi(vec2 c){ vec2 a=(vp-c)/vec2(15.,12.); return exp(-dot(a,a)); } uniform sampler2D t0,t1,t2,t3,t4; uniform vec4 k; void main(){ vec3 c=texture2D(t0,u0-ir/bs*(gi(ec.xy)+gi(ec.zw))).rgb; float s=k.x+k.y+k.z; vec3 m=(texture2D(t1,u1).rgb*k.x+texture2D(t2,u2).rgb*k.y+texture2D(t3,u3).rgb*k.z)/max(s,.001); float in_=step(1.01,vw.x); c=mix(c,m,s<.004?0.:max(in_,min(vw.x,1.)*smoothstep(0.,.45,s))); c=mix(c,texture2D(t4,u4).rgb,vw.y*smoothstep(0.,.6,k.w)); float a=smoothstep(0.,1.,vw.z); gl_FragColor=vec4(c*a,a)*op; }");
+  const fc = prog(V0 + "attribute vec3 p,d0,d1,d2,d3,w; uniform vec4 k; uniform vec3 S; uniform vec4 box; uniform float brow, smile, worry; uniform vec3 sh; uniform vec4 br, le, ck; float gs(vec2 a, vec2 c, float r){ a=(a-c)/r; return exp(-dot(a,a)); } varying vec2 u0,u1,u2,u3,u4; varying vec3 vw; varying vec2 vp, uT; varying float uL; " + MOVE +
+    "vec2 uv(vec3 q){ return (q.xy-box.xy)/box.zw; } void main(){ vec3 q=p+d0*k.x+d1*k.y+d2*k.z+d3*k.w; /* inside the mouth: the teeth stay where they are, and the lips uncover them */ vec2 mm=(le.xy+le.zw)*.5; float mx=(q.x-mm.x-2.)/60., my=-6.5+4.*k.z+2.*k.x+14.*mx*mx; uT=uv(vec3(mm.x+4.+mx*53.,q.y+my,0.)); uL=uv(vec3(0.,mm.y+14.+my+8.*-mx*mx,0.)).y; float b=1.-smoothstep(.4,1.,length((p.xy-br.xy)/br.zw)); q.y-=b*brow; q.xy+=smile*(gs(p.xy,le.xy,26.)*vec2(-3.,-4.5)+gs(p.xy,le.zw,26.)*vec2(3.,-4.5)-vec2(0.,3.2)*(gs(p.xy,ck.xy,48.)+gs(p.xy,ck.zw,48.))); /* sh: round, pressed, lip under teeth. Rounding draws the corners in and the lips forward, with the cheeks following */ vec2 mc=(le.xy+le.zw)*.5, e=p.xy-mc; float hw=(le.z-le.x)*.5, far=exp(-pow(abs(e.x)/(hw*1.5),2.)-pow(e.y/58.,2.)), lip=exp(-pow(abs(e.x)/(hw*1.05),4.)-pow((e.y-2.)/22.,2.)); q.x-=e.x*.34*sh.x*far; q.y+=(e.y*.20+1.5)*sh.x*lip; q.y-=(e.y-3.)*.20*sh.y*lip; float low=exp(-pow(e.x/(hw*.62),2.)-pow((e.y-17.)/13.,2.)); q.y-=5.*sh.z*low; /* worry: the inner ends of the brows go up */ q.y-=worry*4.5*(gs(p.xy,vec2(br.x-34.,br.y-8.),26.)+gs(p.xy,vec2(br.x+34.,br.y-8.),26.)); vp=p.xy; u0=uv(p);u1=uv(p+d0);u2=uv(p+d1);u3=uv(p+d2);u4=uv(p+d3); vw=w; gl_Position=at(move(S.xy+q.xy*S.z)); }",
+    V0 + "varying vec2 u0,u1,u2,u3,u4; varying vec3 vw; varying vec2 vp, uT; varying float uL; uniform float jaw, box2; uniform vec4 ec; uniform float op; uniform vec2 ir, bs; float gi(vec2 c){ vec2 a=(vp-c)/vec2(15.,12.); return exp(-dot(a,a)); } uniform sampler2D t0,t1,t2,t3,t4; uniform vec4 k; uniform float teeth; void main(){ vec3 c=texture2D(t0,u0-ir/bs*(gi(ec.xy)+gi(ec.zw))).rgb; float s=k.x+k.y+k.z; vec3 m=(texture2D(t1,u1).rgb*k.x+texture2D(t2,u2).rgb*k.y+texture2D(t3,u3).rgb*k.z)/max(s,.001); float in_=step(1.01,vw.x); vec3 tt=texture2D(t3,uT).rgb; float up=(uT.y-uL)*box2; float lit=(.35+.65*smoothstep(0.,.5,jaw))*(.35+.65*smoothstep(-3.,8.,up)); tt*=mix(vec3(.66,.46,.44),vec3(1.02,.98,.93),lit); m=mix(m,tt,in_*teeth); c=mix(c,m,s<.004?0.:max(in_,min(vw.x,1.)*smoothstep(0.,.45,s))); c=mix(c,texture2D(t4,u4).rgb,vw.y*smoothstep(0.,.6,k.w)); float a=smoothstep(0.,1.,vw.z); gl_FragColor=vec4(c*a,a)*op; }");
   const pet = prog(V0 + "attribute vec2 q; attribute vec4 a, b; varying vec2 v; varying vec3 k; uniform vec4 view; uniform float T, W; void main(){ v=q*2.-1.; k=vec3(b.z,b.w,0.); float an=a.w+T*b.x; vec2 e=v; float sq=.35+.65*abs(cos(T*b.y+a.w*3.)); if(b.z<.5) e.y*=sq; else sq=1.; e=vec2(cos(an)*e.x-sin(an)*e.y,sin(an)*e.x+cos(an)*e.y)*a.z; vec2 s=a.xy+e; k.z=sq; gl_Position=vec4((s-view.xy)/view.zw*vec2(2.,-2.)+vec2(-1.,1.),0.,1.); }",
     V0 + "varying vec2 v; varying vec3 k; void main(){ if(k.x>.5){ float r=length(v); float g=exp(-r*r*9.)*.9+.5*exp(-abs(v.x)*22.)*exp(-abs(v.y)*3.5)+.5*exp(-abs(v.y)*22.)*exp(-abs(v.x)*3.5); g*=smoothstep(1.,.6,r)*k.y; gl_FragColor=vec4(vec3(1.,.90,.66)*g,0.); } else { float y=v.y*1.0, x=v.x; float w=.62*sqrt(max(0.,1.-y*y))*(1.-.32*y); float d=abs(x)/max(w,.001); float a=smoothstep(1.,.86,d)*step(abs(y),.985)*k.y; vec3 c=mix(vec3(1.,.90,.92),vec3(.96,.55,.68),smoothstep(-.8,.9,y)); c*=.80+.25*k.z-.10*exp(-abs(x)*14.); gl_FragColor=vec4(c*a,a); } }");
   const buf = (d, k = gl.ARRAY_BUFFER, u = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(k, b); gl.bufferData(k, d, u); return b; };
@@ -2386,7 +2404,7 @@ window.AISHWARYA = async function (cv, data, opts = {}) {
   const n1 = (x) => Math.sin(x) * .6 + Math.sin(x * 1.73 + 1.3) * .3 + Math.sin(x * 2.91 + 4.1) * .16;
   let dead = false, last = performance.now(), t = opts.t0 != null ? opts.t0 : R() * 40, gaze = null, camx = 0, pr = 0;
   /* the sisters: each has her own blinks, glances, breath and mouth, so that two are never in step. side: where she stands when both are here */
-  const ppl = bodies.map((tf, i) => ({ i, tf, side: bodies.length < 2 ? 0 : i ? 1 : -1, s: i * 17.3, op: i === (opts.first || 0) ? 1 : 0, x: 0, k: 1, blink: 1.4 + i, shut: 0, m: [0, .5], beat: 0, seen: 0, talk: 0, eye: [0, 0], eyeTo: [0, 0], eyeAt: 1, smile: .3, hear: 0, muse: 0, nodAt: -9, bl: -9, nm: -9, turn: 0 }));
+  const ppl = bodies.map((tf, i) => ({ i, tf, side: bodies.length < 2 ? 0 : i ? 1 : -1, s: i * 17.3, op: i === (opts.first || 0) ? 1 : 0, x: 0, k: 1, blink: 1.4 + i, shut: 0, m: [0, 0, 0, 0, 0], beat: 0, hit: 0, ph: -1, gap: 0, ask: 0, mood: 0, tilt: 0, yaw: 0,  seen: 0, talk: 0, eye: [0, 0], eyeTo: [0, 0], eyeAt: 1, smile: .3, hear: 0, muse: 0, nodAt: -9, bl: -9, nm: -9, turn: 0 }));
   let here = [opts.first || 0], lead = opts.first || 0; const two = () => here.length > 1;
   const me = { ready: false, look(x) { gaze = x == null ? null : Math.max(-1, Math.min(1, x)); }, nod(i = lead) { ppl[i].nodAt = t; }, bless(i = lead) { ppl[i].bl = t; }, namaste(i = lead) { ppl[i].nm = ppl[i].bl = t; }, stop() { dead = true; }, resume() { if (dead) { dead = false; last = performance.now(); requestAnimationFrame(draw); } },
     /* who is on the screen, and who of them is talking with the visitor */
@@ -2412,16 +2430,17 @@ window.AISHWARYA = async function (cv, data, opts = {}) {
     if (!me.ready) { me.ready = true; opts.onready && opts.onready(); }
   }
   function person(p, now, dt, V0, q) {
-    const ts = t + p.s, M = opts.mouth ? opts.mouth(now, p.i) : [0, .5], ez = 1 - Math.exp(-dt * 24), m = p.m, eye = p.eye; m[0] += (M[0] - m[0]) * ez; m[1] += (M[1] - m[1]) * ez;
+    const ts = t + p.s, M = opts.mouth ? opts.mouth(now, p.i) : [0, 0, 0, 0, 0], W = opts.face ? opts.face(now, p.i) : null, m = p.m, eye = p.eye; for (let j = 0; j < 5; j++) m[j] += ((M[j] || 0) - m[j]) * (1 - Math.exp(-dt * (j === 0 ? (M[0] < m[0] ? 26 : 20) : j > 2 ? 40 : 16))); // the jaw is heavy, pressed lips are quick
+    const to = (k, v, sp) => (p[k] += (v - p[k]) * (1 - Math.exp(-dt * sp))); to("hit", W ? W.beat : 0, 11); to("gap", W && W.gap ? 1 : 0, 6); to("ask", W ? W.ask : 0, 5); to("mood", W ? W.mood : 0, 2.2); to("tilt", W ? W.tilt : 0, 1.5); to("yaw", W ? W.turn : 0, 1.3); if (W && W.n !== p.ph) { p.ph = W.n; if (W.n) p.blink = Math.min(p.blink, .05); } // she blinks where a sentence ends
     const on = (opts.speaking ? opts.speaking(p.i) : M[0] > .05) ? 1 : 0; p.talk += (on - p.talk) * (1 - Math.exp(-dt * 2.5)); p.seen += (m[0] - p.seen) * (1 - Math.exp(-dt * 7)); p.beat += (p.seen * p.talk - p.beat) * (1 - Math.exp(-dt * 9)); const talk = p.talk, beat = p.beat;
     p.turn += ((two() && p.i !== lead ? -p.side * .9 : 0) - p.turn) * (1 - Math.exp(-dt * 1.8)); // the one who is not speaking turns a little to her sister
     const nd = t - p.nodAt, nod = nd < 1.4 ? Math.sin(Math.PI * nd / 1.4) : 0, bs = t - p.bl, bless = bs < 4 ? Math.sin(Math.PI * bs / 4) : 0, br = .5 + .5 * Math.sin(ts * 1.4);
     const st = opts.state ? opts.state(p.i) : ""; p.hear += ((st === "listening") - p.hear) * (1 - Math.exp(-dt * 1.8)); p.muse += ((st === "thinking") - p.muse) * (1 - Math.exp(-dt * 2)); const hear = p.hear, muse = p.muse;
-    p.smile += ((on ? .25 + .25 * n1(ts * .8) : .45 + .25 * n1(ts * .3) + .25 * hear - .3 * muse) + .5 * bless - p.smile) * (1 - Math.exp(-dt * 2.2)); const smile = p.smile;
+    p.smile += ((on ? -.7 + .18 * n1(ts * .8) + 1.2 * Math.max(0, p.mood) + .8 * Math.min(0, p.mood) + .35 * p.gap : .45 + .25 * n1(ts * .3) + .25 * hear - .3 * muse) + .5 * bless - p.smile) * (1 - Math.exp(-dt * 2.2)); const smile = p.smile;
     p.eyeAt -= dt; if (p.eyeAt < 0) { p.eyeTo = R() < .6 ? [0, 0] : [(R() - .5) * 2.6, (R() - .5) * 1.4]; p.eyeAt = .5 + R() * 2.2; } const es = 1 - Math.exp(-dt * 38); eye[0] += (p.eyeTo[0] + 2.2 * muse + 2.6 * p.turn - eye[0]) * es; eye[1] += (p.eyeTo[1] - 1.8 * muse - eye[1]) * es; // tiny quick eye movements, always coming back to the viewer
     const wz = ts * .62, wt_ = Math.sin(wz + .18 * Math.sin(2 * wz)), FX = q * (7 * wt_ + 1.5 * n1(ts * .33)), FY = q * 1.5 * Math.abs(wt_);
-    const HD = [q * .02 * n1(ts * .6) + .22 * p.turn, q * (.12 * n1(ts * .5 + 3) + .30 * beat) + .60 * nod + .5 * bless, q * (.030 * n1(ts * .45 + 7) + .018 * talk * n1(ts * 1.3) + .030 * hear - .020 * muse) + .015 * bless + .018 * p.turn, q * 1.4 * Math.sin(ts * .7)];
-    const BD = [FX, FY, q * (-.007 * Math.sin(wz - .4)) + .004 * bless, br * (1 + .25 * talk)], FL = [ts, q, q, q * (1.5 * Math.sin(ts * .8)) + 13 * bless];
+    const HD = [q * (.02 * n1(ts * .6) + .10 * p.yaw * talk) + .22 * p.turn, q * (.12 * n1(ts * .5 + 3) + .10 * beat + .42 * p.hit - .18 * p.gap - .16 * p.ask) + .60 * nod + .5 * bless, q * (.030 * n1(ts * .45 + 7) + .012 * talk * n1(ts * 1.3) + .020 * p.tilt * talk + .016 * p.ask + .012 * Math.min(0, p.mood) + .030 * hear - .020 * muse) + .015 * bless + .018 * p.turn, q * 1.4 * Math.sin(ts * .7)];
+    const BD = [FX, FY, q * (-.007 * Math.sin(wz - .4)) + .004 * bless, br * (1 + .25 * talk) + .55 * p.gap], FL = [ts, q, q, q * (1.5 * Math.sin(ts * .8)) + 13 * bless];
     const k_ = p.k, V = [452 + (V0[0] - 452 - p.x) / k_, 950 + (V0[1] - 950) / k_, V0[2] / k_, V0[3] / k_]; // her place and size in the scene
     const put = (o) => { gl.uniform4f(o.u("view"), ...V); gl.uniform4f(o.u("hd"), ...HD); gl.uniform4f(o.u("bd"), ...BD); gl.uniform4f(o.u("fl"), ...FL); };
     gl.activeTexture(gl.TEXTURE0);
@@ -2429,10 +2448,11 @@ window.AISHWARYA = async function (cv, data, opts = {}) {
     gl.uniform1f(layer.u("op"), p.op); gl.bindTexture(gl.TEXTURE_2D, p.tf); gl.uniform4f(layer.u("box"), ...data.box); gl.uniform1f(layer.u("glow"), .03 * bless); gl.drawElements(gl.TRIANGLES, gi.length, gl.UNSIGNED_SHORT, 0);
     { const n = t - p.nm, e = n < 0 || n > 4.4 ? 0 : sm(n / .95) * (1 - sm((n - 3.3) / 1.1)); if (e > .004) { const B0 = data.box, y = B0[1] + B0[3] * 880 / 1536, hh = B0[3] * 656 / 1536; gl.uniform1f(layer.u("op"), p.op * sm(e * 1.25)); gl.bindTexture(gl.TEXTURE_2D, veils[p.i]); gl.uniform4f(layer.u("box"), B0[0], y, B0[2], hh); gl.drawElements(gl.TRIANGLES, gi.length, gl.UNSIGNED_SHORT, 0);
       gl.bindTexture(gl.TEXTURE_2D, hands); gl.uniform4f(layer.u("box"), B0[0], y + (1 - e) * 150, B0[2], hh); gl.drawElements(gl.TRIANGLES, gi.length, gl.UNSIGNED_SHORT, 0); } }
-    const o = Math.max(0, Math.min(1, m[0])), wide = Math.max(0, m[1] - .5) * 2, round = Math.max(0, .5 - m[1]) * 2, amp = opts.open || .6;
+    const o = Math.max(0, Math.min(1, m[0])), round = m[1], wide = m[2], press = m[3], tuck = m[4];
     p.blink -= dt; if (p.blink < 0) { p.shut = 1; p.blink = R() < .16 ? .32 : 2 + R() * 3.8; } p.shut = Math.max(0, p.shut - dt * 4.6); const shut = p.shut; const lid = opts.lid != null ? opts.lid : Math.max(shut > 0 ? Math.sin(Math.PI * Math.pow(shut, .8)) : 0, .16 * bless + .10 * smile);
-    const k = [o * amp * (1 - .8 * round) * (1 - .55 * wide), Math.min(1, o * 1.9) * round, Math.min(1, o * 1.5) * wide * .8, lid];
-    clr(); gl.useProgram(fc.p); put(fc); gl.uniform1f(fc.u("op"), p.op); gl.uniform4f(fc.u("k"), ...k); gl.uniform3f(fc.u("S"), ...S); gl.uniform4f(fc.u("box"), ...F.box); gl.uniform4f(fc.u("br"), ...data.brow); gl.uniform4f(fc.u("le"), ...data.lipends); gl.uniform4f(fc.u("ck"), ...data.cheeks); gl.uniform4f(fc.u("ec"), ...data.eyes); gl.uniform2f(fc.u("bs"), F.box[2], F.box[3]); gl.uniform2f(fc.u("ir"), eye[0], eye[1]); gl.uniform1f(fc.u("smile"), smile); gl.uniform1f(fc.u("brow"), 2.4 * hear + 1.6 * muse + 2.2 * Math.max(0, n1(ts * .7 + 2)) * (.4 + talk) + 3 * beat);
+    const k = [o * .74 * (1 - .45 * round) * (1 - .45 * wide), o * .42 * round, Math.min(.5, o * .95) * wide, lid];
+    const face = smile - .9 * round - .35 * o - .3 * press + .25 * wide, teeth = 1 - .45 * Math.min(1, o * 1.1) - .25 * round;
+    clr(); gl.useProgram(fc.p); put(fc); gl.uniform1f(fc.u("op"), p.op); gl.uniform4f(fc.u("k"), ...k); gl.uniform3f(fc.u("S"), ...S); gl.uniform4f(fc.u("box"), ...F.box); gl.uniform4f(fc.u("br"), ...data.brow); gl.uniform4f(fc.u("le"), ...data.lipends); gl.uniform4f(fc.u("ck"), ...data.cheeks); gl.uniform4f(fc.u("ec"), ...data.eyes); gl.uniform2f(fc.u("bs"), F.box[2], F.box[3]); gl.uniform2f(fc.u("ir"), eye[0], eye[1]); gl.uniform1f(fc.u("smile"), face); gl.uniform1f(fc.u("teeth"), teeth); gl.uniform1f(fc.u("jaw"), o); gl.uniform1f(fc.u("box2"), F.box[3]); gl.uniform1f(fc.u("worry"), Math.max(0, -p.mood)); gl.uniform3f(fc.u("sh"), round, press, tuck); gl.uniform1f(fc.u("brow"), 2.4 * hear + 1.6 * muse + 2.2 * Math.max(0, n1(ts * .7 + 2)) * (.4 + .5 * talk) + 3.2 * p.hit + 4 * p.ask);
     pics.forEach((x, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); gl.uniform1i(fc.u("t" + i), i); }); attr(fc, "p", P, 3); D.forEach((b, i) => attr(fc, "d" + i, b, 3)); attr(fc, "w", WB, 3); gl.bindBuffer(E, TI); gl.drawElements(gl.TRIANGLES, F.t.length, gl.UNSIGNED_SHORT, 0); gl.activeTexture(gl.TEXTURE0);
     return bless;
   }
@@ -2446,12 +2466,11 @@ window.figure = async (av, src, api) => {
   const cv = document.createElement("canvas"); cv.className = "live"; cv.setAttribute("aria-hidden", "true"); cv.style.opacity = 0; cv.style.transition = "opacity 1.6s"; av.prepend(cv);
   const D = src.doll, data = await fetch(D.data).then((r) => r.json()); let doll, tg = "", read = "", ready = false, tip = null;
   Object.assign(data, { bg: D.bg, bodies: D.bodies, hands: D.hands, veils: D.veils, pics: D.pics }); const mine = (i) => i === api.who(), state = (i) => (mine(i) ? api.state() : api.state() === "listening" ? "listening" : "idle");
-  /* the voice gives loudness and a round mouth; the painting wants openness and width, .5 being neutral */
-  const mouth = (n, i) => { if (!mine(i) || api.state() !== "speaking") return [0, .5]; const [o, r] = api.mouth(n); return [o, .5 - .45 * r + (r < .05 ? .12 * Math.sin(n / 170) : 0)]; };
+  const mouth = (n, i) => (!mine(i) || api.state() !== "speaking" ? [0, 0, 0, 0, 0] : api.mouth(n)), face = (n, i) => (mine(i) && api.state() === "speaking" ? api.face(n) : null);
   const view = (w, h, two) => { // the picture ends at 958: tall shows her from the crown to the waist, wide shows heaven on both sides; for two it steps back
     const a = w / h, least = two ? 610 : 440; let H = 1010, W = H * a; if (W < least) { W = least; H = W / a; } if (W > 1900) { W = 1900; H = W / a; } const top = two ? 936 - H : Math.min(950 - H, -52);
     if (two) { const g = ((10 - top) / H * 100).toFixed(1) + "%"; if (g !== tg) av.style.setProperty("--tg", (tg = g)); } return [454 - W / 2, top, W, H]; };
-  try { doll = await AISHWARYA(cv, data, { front: true, apart: 146, first: api.who(), mouth, speaking: (i) => state(i) === "speaking", state, view, dpr: 1.6, calm: matchMedia("(prefers-reduced-motion:reduce)").matches, onready: () => { ready = true; } }); }
+  try { doll = await AISHWARYA(cv, data, { front: true, apart: 146, first: api.who(), mouth, face, speaking: (i) => state(i) === "speaking", state, view, dpr: 1.6, calm: matchMedia("(prefers-reduced-motion:reduce)").matches, onready: () => { ready = true; } }); }
   catch (e) { cv.remove(); throw e; }
   av.classList.add("lit"); cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); doll.stop(); cv.remove(); av.classList.remove("lit"); av.classList.add("shown"); });
   document.addEventListener("visibilitychange", () => (document.hidden ? doll.stop() : doll.resume()));
@@ -2558,8 +2577,8 @@ window.makeBar = (deck) => {
   document.addEventListener("click", (e) => { if (e.target.closest("#talk,#gup,#cam,#flip")) window.Phone && Phone.tick && Phone.tick(); });
   if (C.free) { // no key, no AI service: the slim bar (bar.js)
     document.body.classList.add("free"); for (const i of ["cam", "see", "newKey"]) $(i)?.remove(); wr.remove(); App.bar = makeBar(deck); row.remove(); $("toMain").onclick = () => go($("main")); }
-  gate(); const parts = windowParts($("av")); let fig = null; App.api = { who: () => SIS[App.sis || "d"].i, state: () => "idle", mouth: () => [0, 0], text: () => "" };
-  const api = { who: () => App.api.who(), state: () => App.api.state(), mouth: (n) => App.api.mouth(n), text: () => App.api.text() };
+  gate(); const parts = windowParts($("av")); let fig = null; App.api = { who: () => SIS[App.sis || "d"].i, state: () => "idle", mouth: () => [0, 0, 0, 0, 0], face: () => null, text: () => "" };
+  const api = { who: () => App.api.who(), state: () => App.api.state(), mouth: (n) => App.api.mouth(n), face: (n) => App.api.face(n), text: () => App.api.text() };
   App.figure = figure($("av"), C.art, api).then((f) => (fig = f)).catch((e) => { console.warn("figure:", e); $("av").classList.add("shown"); return null; });
   App.enter = async () => { await Promise.race([App.figure, new Promise((r) => setTimeout(r, 2500))]); parts.open(); setTimeout(() => (fig ? fig.appear() : App.figure.then((f) => f && f.appear())), 500); setTimeout(() => { document.body.classList.add("open"); App.greet && App.greet(); }, 1500); };
 })();
