@@ -2344,13 +2344,13 @@ window.AISHWARYA = async function (cv, data, opts = {}) {
     V0 + "varying vec2 v; uniform sampler2D t; uniform float glow, op; void main(){ vec4 c=texture2D(t,v); gl_FragColor=vec4(c.rgb*(1.+glow)*c.a,c.a)*op; }");
   /* heaven: the painting's own background, drifting; mirrored softly past its edges on tall screens */
   const sky = prog(V0 + "attribute vec2 q; varying vec2 v; uniform vec4 view; void main(){ v=view.xy+q*view.zw; gl_Position=vec4(q*vec2(2.,-2.)+vec2(-1.,1.),0.,1.); }",
-    V0 + `varying vec2 v; uniform sampler2D t; uniform float T, wing; uniform vec2 px;
+    V0 + `varying vec2 v; uniform sampler2D t; uniform float T; uniform vec2 px;
     vec2 m(vec2 u){ u=abs(u); return 1.-abs(1.-mod(u,2.)); }
     float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
     uniform vec4 bx; float ns(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y); }
     float bnd(float x, float a, float b){ return smoothstep(a-.006,a+.006,x)*(1.-smoothstep(b-.006,b+.006,x)); }
     float wet(vec3 c){ return smoothstep(.0,.07,c.b-max(c.r,c.g)); }
-    void main(){ vec2 u=(v-bx.xy)/bx.zw; float ax=abs(v.x-452.); u.x-=(v.x-452.)*wing*smoothstep(110.,210.,ax)*(1.-smoothstep(300.,430.,ax))*smoothstep(130.,210.,v.y)*(1.-smoothstep(520.,700.,v.y))/bx.z; float wt=0.;
+    void main(){ vec2 u=(v-bx.xy)/bx.zw; float wt=0.;
       /* water: small waves, longer near us */
       float dp=max(0.,u.y-.572), fr=90./(.25+dp*3.); vec2 d=wt*vec2(.0016*sin(u.y*fr*2.-T*1.3+3.*sin(u.x*6.+T*.3)),.0012*sin(u.y*fr+u.x*9.-T*1.1));
       vec3 c0=texture2D(t,m(u)).rgb, c1=texture2D(t,m(u+d)).rgb; float ow=wt*min(wet(c0),wet(c1)); vec3 c=mix(c0,c1,ow); float br=dot(c,vec3(.33));
@@ -2384,7 +2384,7 @@ window.AISHWARYA = async function (cv, data, opts = {}) {
   const parr = new Float32Array(petals.length * 6 * 10), PB = buf(parr, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW), CO = [[0, 0], [1, 0], [0, 1], [1, 0], [1, 1], [0, 1]];
 
   const n1 = (x) => Math.sin(x) * .6 + Math.sin(x * 1.73 + 1.3) * .3 + Math.sin(x * 2.91 + 4.1) * .16;
-  let dead = false, last = performance.now(), t = opts.t0 != null ? opts.t0 : R() * 40, gaze = null, camx = 0, wing = 0, flut = 0, flutAt = 5, pr = 0;
+  let dead = false, last = performance.now(), t = opts.t0 != null ? opts.t0 : R() * 40, gaze = null, camx = 0, pr = 0;
   /* the sisters: each has her own blinks, glances, breath and mouth, so that two are never in step. side: where she stands when both are here */
   const ppl = bodies.map((tf, i) => ({ i, tf, side: bodies.length < 2 ? 0 : i ? 1 : -1, s: i * 17.3, op: i === (opts.first || 0) ? 1 : 0, x: 0, k: 1, blink: 1.4 + i, shut: 0, m: [0, .5], beat: 0, seen: 0, talk: 0, eye: [0, 0], eyeTo: [0, 0], eyeAt: 1, smile: .3, hear: 0, muse: 0, nodAt: -9, bl: -9, nm: -9, turn: 0 }));
   let here = [opts.first || 0], lead = opts.first || 0; const two = () => here.length > 1;
@@ -2400,9 +2400,9 @@ window.AISHWARYA = async function (cv, data, opts = {}) {
     gl.viewport(0, 0, w, h); const ease = (k) => 1 - Math.exp(-dt * k), q = opts.calm ? .35 : 1;
     pr += ((two() ? 1 : 0) - pr) * ease(2.6); const p_ = pr < .002 ? 0 : pr, A = (opts.view || view)(w, h, false), B2 = p_ ? (opts.view || view)(w, h, true) : A, V = A.map((a, i) => a + (B2[i] - a) * p_);
     camx += ((opts.front ? (gaze || 0) * 9 : 0) - camx) * dt; // heaven slides a little behind her: depth
-    flutAt -= dt; if (flutAt < 0) { flut = 1; flutAt = 6 + R() * 7; } flut = Math.max(0, flut - dt * .7); wing = q * (.022 * Math.sin(t * 1.5) + .016 * Math.sin(t * 9) * flut);
+    
     gl.activeTexture(gl.TEXTURE0); clr();
-    gl.useProgram(sky.p); const sc = .985; gl.uniform4f(sky.u("view"), V[0] * 1 + V[2] * (1 - sc) / 2 + camx, V[1] + V[3] * (1 - sc) / 2, V[2] * sc, V[3] * sc); gl.uniform1f(sky.u("T"), t); gl.uniform1f(sky.u("wing"), wing); gl.uniform2f(sky.u("px"), 0, 0); gl.uniform4f(sky.u("bx"), B[0], B[1], B[2], B[3]); gl.uniform1i(sky.u("t"), 0); gl.bindTexture(gl.TEXTURE_2D, tb); attr(sky, "q", Q, 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.useProgram(sky.p); const sc = .985; gl.uniform4f(sky.u("view"), V[0] * 1 + V[2] * (1 - sc) / 2 + camx, V[1] + V[3] * (1 - sc) / 2, V[2] * sc, V[3] * sc); gl.uniform1f(sky.u("T"), t); gl.uniform2f(sky.u("px"), 0, 0); gl.uniform4f(sky.u("bx"), B[0], B[1], B[2], B[3]); gl.uniform1i(sky.u("t"), 0); gl.bindTexture(gl.TEXTURE_2D, tb); attr(sky, "q", Q, 2); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     for (const p of ppl) { const on = here.includes(p.i); p.op += ((on ? 1 : 0) - p.op) * ease(on ? 3.4 : 4.2); if (on && p.op > .995) p.op = 1; p.x += ((two() ? p.side * (opts.apart || 178) : on ? 0 : p.side * 420) - p.x) * ease(2.6); p.k += ((two() && p.i !== lead ? .975 : 1) - p.k) * ease(2.6); }
     let bless = 0; for (const p of [...ppl].sort((a, b) => (a.i === lead) - (b.i === lead))) if (p.op > .01) bless = Math.max(bless, person(p, now, dt, V, q));
     let n = 0; const X0 = V[0], Y0 = V[1], X1 = V[0] + V[2], Y1 = V[1] + V[3];
