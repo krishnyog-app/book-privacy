@@ -118,6 +118,25 @@ article{scroll-margin-top:92px}
 .free #deck{padding-top:40px}.free #deck .said{max-height:24svh}.free #deck .her{font-size:20px;line-height:1.4}.free #deck .me{font-size:16px;max-height:1.6em}.free #talk{min-height:68px;font-size:clamp(20px,6.4vw,27px)}.free #talk svg{width:34px;height:34px}.free #row3 .btn{min-height:52px;font-size:17px}
 .free #deck #form{margin:0}.free #deck #form:not([hidden])+#row3{display:none}.free #deck #text{min-height:52px;color:var(--ink)}
 @media(min-width:640px){#chips{max-width:760px;margin:0 auto 10px}}
+
+/* ---- the screen without an AI service: nothing dark over her, one slim row of small buttons ---- */
+.free #deck{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 14px max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(10,26,42,.34));pointer-events:none}.free #deck>*{pointer-events:auto;margin:0}
+.free #bar{display:flex;align-items:center;justify-content:center;gap:14px}
+.free .ic{display:grid;place-items:center;flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(16,36,54,.58);color:#fff;font:600 12px/1 Mukta,sans-serif}.free .ic svg{width:21px;height:21px;display:block}.free .ic:active{background:rgba(16,36,54,.85)}
+.free #deck #talk{position:relative;display:grid;place-items:center;flex:none;width:62px;height:62px;min-height:0;margin:0;padding:0;border-radius:50%;border:2px solid #fff;background:var(--her,#b04a72);color:#fff;box-shadow:0 3px 14px rgba(20,10,40,.35)}
+.free #deck #talk svg{width:28px;height:28px}.free #label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.free #deck #talk[data-s=listening]{background:#fff;color:var(--her,#b04a72);border-color:var(--her,#b04a72);box-shadow:0 3px 14px rgba(20,10,40,.35);animation:hear 1.5s ease-out infinite}@keyframes hear{0%{outline:0 solid rgba(255,255,255,.75)}100%{outline:16px solid rgba(255,255,255,0)}}
+.free #deck #talk[data-s=speaking] svg,.free #deck #talk[data-s=thinking] svg{display:none}.free #deck #talk[data-s=speaking]::after,.free #deck #talk[data-s=thinking]::after{content:"";width:19px;height:19px;border-radius:4px;background:#fff}
+.free #deck #gup{display:none;width:44px;margin:0;min-height:0;border-radius:50%;background:rgba(150,40,48,.82);border:1px solid rgba(255,255,255,.5)}body.free:not([data-s=idle])[data-s] #deck #gup{display:grid}body.free:not([data-s=idle])[data-s] #toMain{display:none}
+.free #deck #status{display:block;min-height:0;margin:0;font-size:14px;font-weight:600;line-height:1.3;color:#fff;text-shadow:0 1px 4px rgba(20,10,40,.9)}body.free[data-s=speaking] #status,body.free[data-s=thinking] #status,.free #who{display:none!important}
+.free #deck .said{display:none}.free.nosound #deck .said{display:block;max-width:440px;max-height:26svh;padding:9px 14px;border-radius:14px;background:rgba(16,36,54,.72)}.free.nosound #deck .said .me{display:none}.free.nosound #deck .said p{margin:0}.free #deck .her{font-size:16px;line-height:1.4;font-weight:400}
+.free #deck .note{max-width:380px;padding:7px 14px;border-radius:12px;font-size:14px;line-height:1.35;text-align:center}
+.free .pop{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:420px}.free .pop button{min-height:36px;padding:4px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(16,36,54,.74);color:#fff;font-size:14px;font-weight:600}.free .pop button[aria-pressed=true]{background:#fff;color:#123a44}
+.free #ring{padding:7px 18px;border-radius:99px;background:#fff;color:#96281f;font-size:17px;font-weight:600;text-decoration:none;box-shadow:0 2px 10px rgba(20,10,40,.35)}
+.free #deck #form{display:flex;align-items:center;gap:8px;width:100%;max-width:440px}.free #deck #text{flex:1;width:0;height:44px;min-height:0;border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:0 16px;font-size:16px;background:rgba(255,255,255,.94)}.free #send{background:var(--her,#b04a72)}
+#log h2{font-size:22px;margin:0 0 10px}#log p{margin:0 0 10px;padding:10px 14px;border-radius:14px;font-size:17px;line-height:1.5;background:#fff}#log .me{margin-left:36px;background:var(--pale)}
+.free #asks{max-height:44svh;overflow-y:auto;overscroll-behavior:contain;padding:4px 2px;scrollbar-width:none}.free #asks i{flex:0 0 100%;text-align:center;font:600 13px/1.3 Mukta,sans-serif;color:#fff;text-shadow:0 1px 4px rgba(20,10,40,.9);margin-top:3px}.free #asks:not([hidden])~#bar #ask{background:#fff;color:#123a44}
+.free #ask{position:relative}.free #ask.new::after{content:"";position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:#ffd36b;border:2px solid #17405f}
 </style>
 </head>
 <body style="--bg:#17405f">
@@ -165,6 +184,41 @@ window.CONFIG = {"name": "ऐश्वर्या", "greeting": "नमस्�
 window.RULES = "";
 </script>
 <script>
+/* The page's own words in the language they are talking in (the files name each by its Marathi line). ui(line, language) */
+(() => {
+  const U = {}, T = (key, mr, hi, en, gu) => { U[key] = { mr, hi, en, gu }; };
+  T("बोलायला सुरुवात करा", "बोलायला सुरुवात करा", "बोलना शुरू कीजिए", "Start talking", "બોલવાનું શરૂ કરો");
+  T("ऐकतेय, बोला", "ऐकतेय, बोला", "सुन रही हूँ, बोलिए", "I'm listening", "સાંભળું છું, બોલો");
+  T("थांबवा", "थांबवा", "रोकिए", "Stop", "રોકો"); T("एवढं उत्तर थांबवा", "थांबवा", "रोकिए", "Stop", "રોકો");
+  T("मी ऐकतेय…", "ऐकतेय, बोला…", "सुन रही हूँ, बोलिए…", "I'm listening…", "સાંભળું છું, બોલો…");
+  T("विचार करतेय…", "एक मिनिट…", "एक मिनट…", "One moment…", "એક મિનિટ…"); T("बोलतेय…", "बोलतेय…", "बोल रही हूँ…", "Speaking…", "બોલું છું…");
+  T("बोलायला बटण दाबा", "माइक दाबा आणि बोला", "माइक दबाइए और बोलिए", "Tap the mic and talk", "માઇક દબાવો અને બોલો"); T("नमस्कार!", "नमस्कार!", "नमस्ते!", "Namaste!", "નમસ્તે!");
+  T("परत बोला", "परत बोला", "फिर बात कीजिए", "Talk again", "ફરી વાત કરો"); T("ऐश्वर्याशी परत बोला", "परत बोला", "फिर बात कीजिए", "Talk again", "ફરી વાત કરો");
+  T(' "थांब" म्हटलं की थांबते', "", "", "", "");
+  T("लिहून विचारा", "लिहून विचारा", "लिखकर पूछिए", "Type", "લખીને પૂછો"); T("लिहिलेलं", "आपलं बोलणं", "हमारी बातचीत", "Our chat", "આપણી વાતચીત"); T("पाठवा", "पाठवा", "भेजिए", "Send", "મોકલો"); T("इथे लिहा", "इथे लिहा", "यहाँ लिखिए", "Type here", "અહીં લખો");
+  T("प्रश्न निवडा", "काय विचारू? प्रश्न बघा", "क्या पूछूँ? सवाल देखिए", "What can I ask?", "શું પૂછું? સવાલો જુઓ"); T("याबद्दल अजून", "याबद्दल अजून", "इसी के बारे में", "More about this", "આના વિશે વધુ"); T("सगळे प्रश्न", "हे पण विचारू शकता", "यह भी पूछ सकते हैं", "You can also ask", "આ પણ પૂછી શકો");
+  T("बंद करा", "बंद करा", "बंद कीजिए", "Close", "બંધ કરો"); T("माइक बंद", "माइक बंद", "माइक बंद", "Mic off", "માઇક બંધ"); T("भाषा", "भाषा", "भाषा", "Language", "ભાષા");
+  T("आपलं बोलणं", "आपलं बोलणं", "हमारी बातचीत", "Our chat", "આપણી વાતચીત"); T("अजून काही बोलणं झालेलं नाही.", "अजून आपण काही बोललो नाही.", "अभी हमारी कोई बात नहीं हुई।", "We haven't talked yet.", "હજી આપણી કોઈ વાત થઈ નથી.");
+  T("↑ परत", "↑ परत", "↑ वापस", "↑ Back", "↑ પાછા"); T("जपलेलं बोलणं पुसा", "हे बोलणं पुसून टाका", "यह बातचीत मिटा दीजिए", "Delete this chat", "આ વાતચીત ભૂંસી નાખો"); T("नक्की पुसायचं? पुन्हा दाबा", "नक्की पुसायचं? पुन्हा दाबा", "पक्का मिटाना है? फिर दबाइए", "Sure? Press again", "ખરેખર ભૂંસવું છે? ફરી દબાવો"); T("पुसलं ✓", "पुसलं ✓", "मिट गया ✓", "Deleted ✓", "ભૂંસાઈ ગયું ✓"); T("तुम्ही", "तुम्ही", "आप", "You", "તમે");
+  T("पुन्हा एकदा बटण दाबा.", "पुन्हा एकदा माइक दाबा.", "एक बार फिर माइक दबाइए।", "Tap the mic once more.", "ફરી એક વાર માઇક દબાવો.");
+  T("या फोनमध्ये या भाषेचा आवाज मिळाला नाही. उत्तर खाली लिहिलेलं आहे.", "तुमच्या फोनमध्ये या भाषेचा आवाज नाही, म्हणून लिहून दाखवते.", "आपके फोन में इस भाषा की आवाज़ नहीं है, इसलिए लिखकर दिखा रही हूँ।", "Your phone has no voice for this language, so here it is in writing.", "તમારા ફોનમાં આ ભાષાનો અવાજ નથી, એટલે લખીને બતાવું છું.");
+  T("आवाज आला नाही. उत्तर खाली लिहिलेलं आहे.", "आवाज येत नाहीये, म्हणून लिहून दाखवते.", "आवाज़ नहीं आ रही, इसलिए लिखकर दिखा रही हूँ।", "The sound isn't working, so here it is in writing.", "અવાજ આવતો નથી, એટલે લખીને બતાવું છું.");
+  T("माइक चालू झाला. आता बटण दाबा आणि बोला.", "माइक चालू झाला. आता बटण दाबून बोला.", "माइक चालू हो गया। अब बटन दबाकर बोलिए।", "The mic is on. Tap it and talk.", "માઇક ચાલુ થઈ ગયું. હવે બટન દબાવીને બોલો.");
+  T("माइकची परवानगी मिळाली नाही. बटण पुन्हा दाबा आणि वर येणाऱ्या चौकटीत Allow दाबा.", "माइक वापरायला परवानगी द्या. बटण पुन्हा दाबा आणि Allow निवडा.", "माइक की इजाज़त दीजिए। बटन फिर दबाइए और Allow चुनिए।", "Please allow the mic. Tap the button again and choose Allow.", "માઇકની મંજૂરી આપો. બટન ફરી દબાવો અને Allow પસંદ કરો.");
+  T("या पानाचा माइक बंद ठेवला आहे. वर पत्त्याच्या डावीकडचं चिन्ह दाबा, Microphone चालू करा, मग हे बटण पुन्हा दाबा.", "माइक बंद केलेला आहे. वर पत्त्याच्या डावीकडचं चिन्ह दाबा, Microphone चालू करा, मग पुन्हा दाबा.", "माइक बंद किया हुआ है। ऊपर पते के बाईं तरफ़ का निशान दबाइए, Microphone चालू कीजिए, फिर दोबारा दबाइए।", "The mic is blocked. Tap the sign to the left of the address, turn on Microphone, then try again.", "માઇક બંધ કરેલું છે. ઉપર સરનામાની ડાબી બાજુનું ચિહ્ન દબાવો, Microphone ચાલુ કરો, પછી ફરી દબાવો.");
+  T("या फोनला किंवा संगणकाला माइक सापडला नाही. माइक जोडून बटण पुन्हा दाबा.", "माइक सापडला नाही. माइक जोडा आणि पुन्हा दाबा.", "माइक नहीं मिला। माइक जोड़कर फिर दबाइए।", "I can't find a mic. Connect one and try again.", "માઇક મળ્યું નહીં. માઇક જોડીને ફરી દબાવો.");
+  T("माइक दुसरं कुणीतरी वापरत आहे. चालू असलेला फोन, call किंवा दुसरं app बंद करा आणि बटण पुन्हा दाबा.", "माइक दुसऱ्या ॲपमध्ये चालू आहे. ते ॲप किंवा कॉल बंद करा आणि पुन्हा दाबा.", "माइक किसी और ऐप में चल रहा है। वो ऐप या कॉल बंद करके फिर दबाइए।", "Another app is using the mic. Close that app or call and try again.", "માઇક બીજી ઍપમાં ચાલુ છે. એ ઍપ કે કૉલ બંધ કરીને ફરી દબાવો.");
+  T("अजून काही ऐकू आलं नाही. दुसरं app किंवा call माइक वापरत असेल तर ते बंद करा.", "मला काही ऐकू आलं नाही. कॉल किंवा दुसरं ॲप चालू असेल तर ते बंद करा.", "मुझे कुछ सुनाई नहीं दिया। कोई कॉल या दूसरा ऐप चल रहा हो तो बंद कर दीजिए।", "I couldn't hear anything. If a call or another app is on, please close it.", "મને કંઈ સંભળાયું નહીં. કોઈ કૉલ કે બીજી ઍપ ચાલુ હોય તો બંધ કરો.");
+  T("इंटरनेट नीट चालत नाही. थोड्या वेळाने पुन्हा दाबा.", "इंटरनेट नीट चालत नाहीये. थोड्या वेळाने पुन्हा दाबा.", "इंटरनेट ठीक से नहीं चल रहा। थोड़ी देर में फिर दबाइए।", "The internet is a bit weak. Try again in a little while.", "ઇન્ટરનેટ બરાબર ચાલતું નથી. થોડી વાર પછી ફરી દબાવો.");
+  T("माइक सुरू झाला नाही. पुन्हा एकदा दाबा.", "माइक सुरू झाला नाही. पुन्हा दाबा.", "माइक चालू नहीं हुआ। फिर दबाइए।", "The mic didn't start. Tap it again.", "માઇક ચાલુ ન થયું. ફરી દબાવો.");
+  T("या browser मध्ये माइक चालत नाही. हेच पान Chrome मध्ये उघडा.", "इथे माइक चालत नाही. हीच लिंक Chrome मध्ये उघडा.", "यहाँ माइक नहीं चलता। यही लिंक Chrome में खोलिए।", "The mic doesn't work here. Open this link in Chrome.", "અહીં માઇક ચાલતું નથી. આ જ લિંક Chromeમાં ખોલો.");
+  T("माइकची परवानगी बंद आहे. खाली लिहून विचारा.", "माइकची परवानगी बंद आहे. लिहून विचारा.", "माइक की इजाज़त बंद है। लिखकर पूछिए।", "The mic is off. Please type your question.", "માઇકની મંજૂરી બંધ છે. લખીને પૂછો.");
+  T("foot", "मी AI असिस्टंट आहे. माझी उत्तरं याच पानात आहेत, त्यासाठी कुठलीही key किंवा बाहेरची AI सेवा लागत नाही. तुम्ही लिहिलेलं किंवा बटणाने विचारलेलं फोनबाहेर जात नाही. माइकवर बोललात तर तुमचा फोन किंवा ब्राउझर त्याचे शब्द करतो, आणि त्यासाठी आवाज ब्राउझरच्या कंपनीकडे (Chrome मध्ये Google कडे) जाऊ शकतो. ते मोफत आहे. नको असेल तर लिहून विचारा. फी आणि तारखा आमच्या दोन वेबसाइटवरून तपासल्या जातात.", "मैं AI असिस्टेंट हूँ। मेरे जवाब इसी पन्ने में रखे हैं, इसके लिए कोई key या बाहर की AI सेवा नहीं लगती। आपका लिखा हुआ या बटन से पूछा हुआ फोन से बाहर नहीं जाता। माइक पर बोलें तो आपका फोन या ब्राउज़र उसे शब्दों में बदलता है, और इसके लिए आवाज़ ब्राउज़र की कंपनी के पास (Chrome में Google के पास) जा सकती है। यह मुफ़्त है। न चाहें तो लिखकर पूछिए। फीस और तारीखें हमारी दो वेबसाइट से जाँची जाती हैं।", "I'm an AI assistant. My answers are kept in this page, so no key or outside AI service is used. What you type or pick from the list stays on your phone. If you speak, your phone or browser turns it into words, and for that the sound may go to the browser's company (Google, in Chrome). It's free. If you'd rather not, just type. Fees and dates are checked against our two websites.", "હું AI આસિસ્ટન્ટ છું. મારા જવાબ આ જ પેજમાં છે, એ માટે કોઈ key કે બહારની AI સેવા વપરાતી નથી. તમે લખેલું કે બટનથી પૂછેલું ફોનની બહાર જતું નથી. માઇકમાં બોલો તો તમારો ફોન કે બ્રાઉઝર એના શબ્દો બનાવે છે, અને એ માટે અવાજ બ્રાઉઝરની કંપની પાસે (Chromeમાં Google પાસે) જઈ શકે છે. એ મફત છે. ન જોઈતું હોય તો લખીને પૂછો. ફી અને તારીખો અમારી બે વેબસાઇટ પરથી તપાસાય છે.");
+  window.UI = U; window.ui = (t, l) => (U[t] && U[t][l] != null ? U[t][l] : t);
+})();
+
+</script>
+<script>
 /* What she says aloud, written the way it is spoken: numbers, dates, times and English letters become Marathi words,
    because a voice reads "11:59" or "AI" badly. The words on the screen stay as they are. window.herSay(text) */
 (() => {
@@ -178,6 +232,7 @@ window.RULES = "";
   const L = Object.fromEntries("A ए,B बी,C सी,D डी,E ई,F एफ,G जी,H एच,I आय,J जे,K के,L एल,M एम,N एन,O ओ,P पी,Q क्यू,R आर,S एस,T टी,U यू,V व्ही,W डब्ल्यू,X एक्स,Y वाय,Z झेड".split(",").map((x) => x.split(" ")));
   function num(n) {
     if (n < 100) return N[n];
+    if (n > 1000 && n < 1e5 && n % 1000 === 500) return (n === 1500 ? "दीड" : n === 2500 ? "अडीच" : "साडे" + N[(n / 1000) | 0]) + " हजार";
     if (n < 1000) return n === 100 ? "शंभर" : HUND[(n / 100) | 0] + (n % 100 ? " " + N[n % 100] : "");
     for (const [v, w] of [[1e7, "कोटी"], [1e5, "लाख"], [1e3, "हजार"]]) if (n >= v) return num(Math.floor(n / v)) + " " + w + (n % v ? " " + num(n % v) : "");
   }
@@ -203,6 +258,21 @@ window.RULES = "";
     .replace(/\+?\d+(?:\.\d+)?/g, (s) => { const [a, b] = s.replace("+", "").split("."); const w = a.length > 9 || (a.length > 1 && a[0] === "0") ? digits(a) : num(+a); return " " + w + (b ? " पूर्णांक " + digits(b) : "") + " "; })
     .replace(/\b[A-Z]{2,5}\b/g, (w) => [...w].map((c) => L[c]).join(" "))
     .replace(/\s*[—–]\s*|\s*;\s*/g, ", ").replace(/ +([.,!?।])/g, "$1").replace(/[ \t]{2,}/g, " ").replace(/(सकाळी|दुपारी|संध्याकाळी|रात्री) \1/g, "$1");
+})();
+/* Her line as the phone's voice should say it, in any of her languages: numbers of phones digit by digit, websites as people say them, 4,500 as "साडेचार हजार" */
+(() => {
+  const SITE = { mr: ["डॉट", "सीओ", "इन", "कॉम", "ॲट"], hi: ["डॉट", "सीओ", "इन", "कॉम", "ऐट"], gu: ["ડોટ", "સીઓ", "ઇન", "કોમ", "એટ"], en: ["dot", "co", "in", "com", "at"] };
+  const NAME = { garbhsanskar: { mr: "गर्भसंस्कार", hi: "गर्भसंस्कार", gu: "ગર્ભસંસ્કાર", en: "garbh sanskar" }, krishnyog: { mr: "कृष्णयोग", hi: "कृष्णयोग", gu: "કૃષ્ણયોગ", en: "krishn yog" } };
+  const HALF = { hi: ["डेढ़", "ढाई", "साढ़े", "हज़ार"], gu: ["દોઢ", "અઢી", "સાડા", "હજાર"] };
+  window.herTalk = (t, l) => {
+    const s = SITE[l] || SITE.mr, n = (k) => (NAME[k][l] || NAME[k].mr); t = t.replace(/®/g, "");
+    t = t.replace(/krishnyog9@gmail\.com/g, `${n("krishnyog")} 9 ${s[4]} gmail ${s[0]} ${s[3]}`).replace(/www\.garbhsanskar\.co\.in/g, `${n("garbhsanskar")} ${s[0]} ${s[1]} ${s[0]} ${s[2]}`).replace(/hub\.krishnyog\.com/g, `hub ${s[0]} ${n("krishnyog")} ${s[0]} ${s[3]}`);
+    t = t.replace(/(?<!\d)(\d{10}|\d{6}|14416|112|108|181)(?!\d| रुप| રૂપ| rupees)/g, (d) => (d.length === 10 ? d.slice(0, 5).split("").join(" ") + ", " + d.slice(5) : d).replace(/\d{5}$/, (x) => x.split("").join(" ")).replace(/^\d{3}$|^\d{6}$/, (x) => x.split("").join(" ")));
+    if (l === "mr") return window.herSay(t);
+    t = t.replace(/(\d),(?=\d{3})/g, "$1"); const h = HALF[l];
+    if (h) t = t.replace(/(?<!\d)(\d{1,2})500(?= (?:रुपय|રૂપિય))/g, (a, k) => (k === "1" ? h[0] : k === "2" ? h[1] : h[2] + " " + k) + " " + h[3]);
+    return t;
+  };
 })();
 
 </script>
@@ -548,263 +618,263 @@ window.JAWAB = {
 aspects: {
  f: "=फी =फीस फिज =fi शुल्क किंमत किमत कीमत पैसे पैसा रुपय खर्च चार्ज कितने_का कितने_की केवढ्या fee fees price cost charge paisa paise kimat rupee how_much kitne_ka kitne_ki",
  d: "कधी कब तारीख तारख वेळ टाइम टायमिंग समय किती_वाजता कितने_बजे =डेट =डेट्स when date time timing schedule kadhi =kab tarikh vel",
- e: "नोंदणी रजिस्टर रजिस्ट्रे नाव_नोंद प्रवेश ॲडमिशन एडमिशन अॅडमिशन जॉइन जॉईन कसं_घ्या कसा_घ्या कसे_घ्या कैसे_ले कैसे_कर कसं_कर कसा_कर बुक_कर बुकिंग खरेदी विकत खरीद पैसे_कसे पेमेंट यूपीआय register regist enrol join admission how_do_i buy booking payment upi kaise_le kase_karu",
- c: "काय_असत काय_शिक काय_घेत काय_मिळ काय_आहे_त्यात क्या_होता क्या_सिख क्या_मिल क्या_क्या काय_काय विषय सुविधा सोयी सोई अभ्यासक्रम सिलेबस संस्कार_कोणते कोणते_संस्कार कौन_से_संस्कार what_is_in what_do_you what_will included include syllabus topics content facilities learn kya_hota kay_asta"
+ e: "नोंदणी नोंदव रजिस्टर रजिस्ट्रे नाव_नोंद प्रवेश ॲडमिशन एडमिशन अॅडमिशन जॉइन जॉईन कसं_घ्या कसा_घ्या कसे_घ्या कैसे_ले कैसे_कर कसं_कर कसा_कर बुक_कर बुकिंग खरेदी विकत खरीद पैसे_कसे पेमेंट यूपीआय register regist enrol join admission how_do_i buy booking payment upi kaise_le kase_karu",
+ c: "काय_असत काय_शिक काय_घेत काय_मिळ काय_आहे_त्यात क्या_होता क्या_सिख क्या_मिल क्या_क्या काय_काय what_happens what's_included विषय सुविधा सोयी सोई अभ्यासक्रम सिलेबस संस्कार_कोणते कोणते_संस्कार कौन_से_संस्कार what_is_in what_do_you what_will included include syllabus topics content facilities learn kya_hota kay_asta"
 },
 topics: [
 { id: "garbh", k: "गर्भसंस्कार गर्भ_संस्कार गर्भसंस्कर garbhsanskar garbh_sanskar garbha_sanskar गर्भ_की_शिक्षा", w: .6, next: "course",
-  mr: { i: "गर्भसंस्कार म्हणजे बाळ गर्भात असतानाच त्याच्याशी प्रेमाचं नातं जोडणं. गर्भ ही बाळाची पहिली शाळा मानतात; आईचे विचार, भावना आणि दिनचर्या यांना त्यात महत्त्व आहे. कोर्सबद्दल सांगू का?" },
-  hi: { i: "गर्भ संस्कार यानी बच्चा गर्भ में हो तभी से उसके साथ प्रेम का रिश्ता जोड़ना। गर्भ को बच्चे की पहली पाठशाला माना जाता है; माँ के विचार, भावनाएँ और दिनचर्या इसमें महत्त्वपूर्ण हैं। क्या मैं कोर्स के बारे में बताऊँ?" },
-  en: { i: "Garbh Sanskar means building a loving bond with your baby while still in the womb. The womb is seen as the baby's first school, so the mother's thoughts, feelings and daily routine matter. Shall I tell you about the courses?" } },
+  mr: { i: "बाळ पोटात असतानाच त्याच्याशी प्रेमाचं नातं जोडायचं, यालाच गर्भसंस्कार म्हणतात. आईचं पोट ही बाळाची पहिली शाळा, असं मानतात. म्हणून आईचे विचार, तिचा मूड, तिचा रोजचा दिवस, हे सगळं महत्त्वाचं असतं. आमच्या कोर्सबद्दल सांगू का?" },
+  hi: { i: "बच्चा पेट में हो, तभी से उससे प्यार का रिश्ता जोड़ना, इसी को गर्भ संस्कार कहते हैं। माँ की कोख को बच्चे का पहला स्कूल मानते हैं। इसलिए माँ क्या सोचती है, कैसा महसूस करती है, दिन कैसे बिताती है, यह सब मायने रखता है। हमारे कोर्स के बारे में बताऊँ?" },
+  en: { i: "Garbh Sanskar is about bonding with your baby while you're still pregnant. We think of the womb as a baby's first school, so how you think, how you feel and how you spend your day all matter. Shall I tell you about our courses?" } },
 { id: "abhimanyu", k: "अभिमन्यु_कोण अभिमन्यु_कथ अभिमन्यु_गोष्ट अभिमन्यु_कहानी अभिमन्यु_नाव अभिमन्यु_नाम why_abhimanyu who_is_abhimanyu abhimanyu_story अभिमन्यु_कौन",
-  mr: { i: "महाभारतातल्या अभिमन्यूने आईच्या गर्भात असतानाच चक्रव्यूह भेदण्याची कला ऐकली होती. त्या कथेवरून आमच्या उपक्रमाला अभिमन्यू गर्भसंस्कार हे नाव दिलं आहे." },
-  hi: { i: "महाभारत के अभिमन्यु ने माँ के गर्भ में ही चक्रव्यूह भेदने की कला सुनी थी। उसी कथा से हमारे उपक्रम का नाम अभिमन्यु गर्भ संस्कार रखा गया है।" },
-  en: { i: "In the Mahabharata, Abhimanyu heard how to break the Chakravyuh while still in his mother's womb. Our programme, Abhimanyu Garbh Sanskar, takes its name from that story." } },
+  mr: { i: "महाभारतातली गोष्ट आहे ना, अभिमन्यूने आईच्या पोटात असतानाच चक्रव्यूह कसा भेदायचा ते ऐकलं होतं. त्यावरूनच आम्ही अभिमन्यू गर्भसंस्कार हे नाव ठेवलं." },
+  hi: { i: "महाभारत की वो कहानी है ना, अभिमन्यु ने माँ के पेट में ही सुन लिया था कि चक्रव्यूह कैसे तोड़ते हैं। उसी से हमने अभिमन्यु गर्भ संस्कार नाम रखा।" },
+  en: { i: "It comes from the Mahabharata. Abhimanyu heard how to break into the Chakravyuh while he was still in his mother's womb. That's the story behind our name, Abhimanyu Garbh Sanskar." } },
 { id: "course", k: "कोर्स course कार्यक्रम प्रोग्राम program क्लास class ऑनलाइन online कौन_सा_कोर्स", w: .7,
-  mr: { i: "गर्भसंस्काराचे दोन ऑनलाइन प्रकार आहेत: 21 दिवसांचा recorded कोर्स, आणि दर महिन्याचा लाइव कार्यक्रम. शिवाय शहरांत दोन दिवसांची प्रत्यक्ष workshop असते. यातलं कशाबद्दल सांगू?",
-        f: "21 दिवसांचा ऑनलाइन कोर्स 6,300 रुपये आहे, आणि लाइव कार्यक्रम दर महिन्याला 4,500 रुपयांपासून आहे. यातलं कशाबद्दल अजून सांगू?" },
-  hi: { i: "गर्भ संस्कार के दो ऑनलाइन प्रकार हैं: 21 दिन का recorded कोर्स, और हर महीने का लाइव कार्यक्रम। इसके अलावा शहरों में दो दिन की प्रत्यक्ष workshop होती है। किसके बारे में बताऊँ?",
-        f: "21 दिन का ऑनलाइन कोर्स 6,300 रुपये का है, और लाइव कार्यक्रम हर महीने 4,500 रुपये से शुरू है। किसके बारे में और बताऊँ?" },
-  en: { i: "There are two online options for Garbh Sanskar: a 21-day recorded course, and a monthly live programme. There are also two-day workshops in several cities. Which one shall I tell you about?",
-        f: "The 21-day online course is 6,300 rupees, and the live programme starts at 4,500 rupees a month. Which one would you like to hear more about?" } },
+  mr: { i: "ऑनलाइन दोन पर्याय आहेत. एक 21 दिवसांचा रेकॉर्डेड कोर्स, आणि दुसरा दर महिन्याचा लाइव्ह कार्यक्रम. शिवाय काही शहरांत आम्ही दोन दिवसांची वर्कशॉप घेतो. तुम्हाला कशाबद्दल सांगू?",
+        f: "21 दिवसांचा ऑनलाइन कोर्स 6,300 रुपयांना आहे. लाइव्ह कार्यक्रम महिन्याला 4,500 रुपयांपासून सुरू होतो. तुम्हाला कशाबद्दल सांगू?" },
+  hi: { i: "ऑनलाइन में दो चीज़ें हैं। एक 21 दिन का रिकॉर्डेड कोर्स, और दूसरा हर महीने चलने वाला लाइव प्रोग्राम। इसके अलावा कुछ शहरों में हम दो दिन की वर्कशॉप भी करते हैं। आपको किसके बारे में बताऊँ?",
+        f: "21 दिन का ऑनलाइन कोर्स 6,300 रुपये का है। लाइव प्रोग्राम महीने के 4,500 रुपये से शुरू होता है। आपको किसके बारे में बताऊँ?" },
+  en: { i: "We have two online options: a 21-day recorded course, and a live programme that runs every month. We also hold two-day workshops in a few cities. Which one would you like to hear about?",
+        f: "The 21-day online course is 6,300 rupees. The live programme starts at 4,500 rupees a month. Which one would you like to hear about?" } },
 { id: "online", k: "21_दिवस 21_दिन एकवीस इक्कीस रेकॉर्ड recorded 21_day 21_din hub", w: 1.5, live: "hub:garbhsanskaronline", def: [6300], tel: "a",
-  mr: { i: "हा 21 दिवसांचा ऑनलाइन कोर्स आहे: रोज साधारण 1 तासाचं एक recorded सत्र, आणि दर गुरुवारी संध्याकाळी 7 वाजता Zoom वर live सत्र. प्रसूतीपर्यंत तो पुन्हा पुन्हा करता येतो. फी सांगू का?",
-        c: "यात मंगल, विद्या, अन्न, धर्म, पंचतत्त्व, समृद्धी आणि मातृ-पितृ संस्कार, गर्भसंवाद, गर्भध्यान आणि प्रसूतीची तयारी आहे. सोबत भगवद्गीता कोर्स, मंत्र-स्तोत्र, e-book आणि प्रसवपूर्व योग video मिळतात. फी सांगू का?",
-        f: "21 दिवसांच्या ऑनलाइन कोर्सची फी 6,300 रुपये आहे. ही फी परत मिळत नाही. नोंदणी कशी करायची ते सांगू का?",
-        d: "हा कोर्स कोणत्याही दिवशी सुरू करता येतो आणि प्रसूतीपर्यंत वापरता येतो. Live सत्र दर गुरुवारी संध्याकाळी 7 वाजता असतं. फी सांगू का?",
-        e: "hub.krishnyog.com वर Courses पानावर जा आणि Buy Now दाबा. पैसे भरल्यावर त्याचा screenshot 9011511119 वर WhatsApp करा." },
-  hi: { i: "यह 21 दिन का ऑनलाइन कोर्स है: रोज़ लगभग 1 घंटे का एक recorded सत्र, और हर गुरुवार शाम 7 बजे Zoom पर live सत्र। प्रसव तक इसे बार-बार कर सकते हैं। फीस बताऊँ?",
-        c: "इसमें मंगल, विद्या, अन्न, धर्म, पंचतत्त्व, समृद्धि और मातृ-पितृ संस्कार, गर्भसंवाद, गर्भध्यान और प्रसव की तैयारी है। साथ में भगवद्गीता कोर्स, मंत्र-स्तोत्र, e-book और प्रसवपूर्व योग के video मिलते हैं। फीस बताऊँ?",
-        f: "21 दिन के ऑनलाइन कोर्स की फीस 6,300 रुपये है। यह फीस वापस नहीं होती। क्या बताऊँ कि नाम कैसे दर्ज करना है?",
-        d: "यह कोर्स किसी भी दिन शुरू कर सकते हैं और प्रसव तक इस्तेमाल कर सकते हैं। Live सत्र हर गुरुवार शाम 7 बजे होता है। फीस बताऊँ?",
-        e: "hub.krishnyog.com पर Courses पेज खोलिए और Buy Now दबाइए। पैसे भरने के बाद उसका screenshot 9011511119 पर WhatsApp कीजिए।" },
-  en: { i: "This is a 21-day online course: one recorded session of about an hour each day, and a live Zoom session every Thursday at 7 in the evening. You can repeat it until delivery. Shall I tell you the fee?",
-        c: "It covers Mangal, Vidya, food, Dharma, five elements, prosperity and parenting sanskars, talking to your baby, womb meditation and preparing for birth. You also get a Bhagavad Gita course, mantras, an e-book and prenatal yoga videos. Shall I tell you the fee?",
-        f: "The 21-day online course is 6,300 rupees. The fee is not refundable. Shall I tell you how to enrol?",
-        d: "You can start on any day and use it until delivery. The live session is every Thursday at 7 in the evening. Shall I tell you the fee?",
-        e: "Open the Courses page on hub.krishnyog.com and press Buy Now. After paying, send the screenshot on WhatsApp to 9011511119." } },
+  mr: { i: "हा 21 दिवसांचा ऑनलाइन कोर्स आहे. रोज साधारण एक तासाचा रेकॉर्डेड भाग बघायचा, आणि दर गुरुवारी संध्याकाळी 7 वाजता Zoom वर लाइव्ह भेटायचं. डिलिव्हरीपर्यंत तुम्ही तो कितीही वेळा करू शकता. फी सांगू का?",
+        c: "यात मंगल, विद्या, अन्न, धर्म, पंचतत्त्व, समृद्धी आणि मातृ-पितृ असे संस्कार आहेत. बाळाशी कसं बोलायचं, गर्भध्यान कसं करायचं, डिलिव्हरीची तयारी कशी करायची, तेही शिकवतो. सोबत भगवद्गीता कोर्स, मंत्र आणि स्तोत्रं, ई-बुक आणि गरोदरपणातल्या योगाचे व्हिडिओ मिळतात. फी सांगू का?",
+        f: "21 दिवसांच्या ऑनलाइन कोर्सची फी 6,300 रुपये आहे. एकदा भरलेली फी परत मिळत नाही, एवढं लक्षात ठेवा. नाव कसं नोंदवायचं ते सांगू का?",
+        d: "तुम्हाला हवं त्या दिवशी सुरू करा, डिलिव्हरीपर्यंत कोर्स तुमच्याकडे राहतो. लाइव्ह सेशन दर गुरुवारी संध्याकाळी 7 वाजता असतं. फी सांगू का?",
+        e: "hub.krishnyog.com ही वेबसाइट उघडा, Courses वर जा आणि Buy Now दाबा. पैसे भरले की त्याचा स्क्रीनशॉट 9011511119 वर व्हॉट्सॲप करा. झालं." },
+  hi: { i: "यह 21 दिन का ऑनलाइन कोर्स है। रोज़ करीब एक घंटे का रिकॉर्डेड सेशन देखना होता है, और हर गुरुवार शाम 7 बजे Zoom पर लाइव मिलते हैं। डिलीवरी तक आप इसे जितनी बार चाहें कर सकती हैं। फीस बताऊँ?",
+        c: "इसमें मंगल, विद्या, अन्न, धर्म, पंचतत्त्व, समृद्धि और मातृ-पितृ संस्कार हैं। बच्चे से बात कैसे करें, गर्भध्यान कैसे करें, डिलीवरी की तैयारी कैसे करें, यह भी सिखाते हैं। साथ में भगवद्गीता कोर्स, मंत्र और स्तोत्र, ई-बुक और प्रेग्नेंसी योग के वीडियो मिलते हैं। फीस बताऊँ?",
+        f: "21 दिन के ऑनलाइन कोर्स की फीस 6,300 रुपये है। एक बात ध्यान रखिए, भरी हुई फीस वापस नहीं होती। कोर्स कैसे लेना है, बताऊँ?",
+        d: "जिस दिन चाहें शुरू कर लीजिए, डिलीवरी तक कोर्स आपके पास रहता है। लाइव सेशन हर गुरुवार शाम 7 बजे होता है। फीस बताऊँ?",
+        e: "hub.krishnyog.com वेबसाइट खोलिए, Courses में जाइए और Buy Now दबाइए। पैसे भरने के बाद उसका स्क्रीनशॉट 9011511119 पर व्हाट्सऐप कर दीजिए। बस, हो गया।" },
+  en: { i: "It's a 21-day online course. You watch a recorded session of about an hour each day, and we meet live on Zoom every Thursday at 7 in the evening. You can repeat it as often as you like until delivery. Want to know the fee?",
+        c: "It covers seven areas: Mangal, Vidya, food, Dharma, the five elements, prosperity and parenting. You'll also learn how to talk to your baby, womb meditation, and how to get ready for the birth. Along with that you get a Bhagavad Gita course, mantras, an e-book and prenatal yoga videos. Want to know the fee?",
+        f: "The 21-day online course is 6,300 rupees. Just so you know, the fee isn't refundable. Shall I tell you how to sign up?",
+        d: "Start any day you like, and it's yours until delivery. The live session is every Thursday at 7 in the evening. Want to know the fee?",
+        e: "Go to hub.krishnyog.com, open Courses and press Buy Now. Once you've paid, just WhatsApp the screenshot to 9011511119." } },
 { id: "live", k: "लाइव लाईव लाइव्ह लाईव्ह =live महिन्याचा_कार्यक्रम मासिक monthly दर_महिन्याला हर_महीने", w: 1.4, live: "course:online-garbhsanskar", def: [4500], tel: "a",
-  mr: { i: "लाइव कार्यक्रमात सोमवार ते शुक्रवार live योग, प्राणायाम, ध्यान आणि आहार मार्गदर्शन असतं, आठवड्याला 4 live गर्भसंस्कार सत्रं, आणि शनिवार-रविवार मंत्र-स्तोत्र. फी सांगू का?",
-        f: "लाइव कार्यक्रमाची फी दर महिन्याला 4,500 रुपयांपासून आहे. जास्त महिन्यांची फी 9011511119 वर विचारा. नोंदणी कशी करायची ते सांगू का?",
-        e: "या कार्यक्रमाची नोंदणी www.garbhsanskar.co.in वर होते. काही अडलं तर 9011511119 वर फोन करा." },
-  hi: { i: "लाइव कार्यक्रम में सोमवार से शुक्रवार live योग, प्राणायाम, ध्यान और आहार मार्गदर्शन होता है, हफ्ते में 4 live गर्भ संस्कार सत्र, और शनिवार-रविवार मंत्र-स्तोत्र। फीस बताऊँ?",
-        f: "लाइव कार्यक्रम की फीस हर महीने 4,500 रुपये से शुरू है। ज़्यादा महीनों की फीस 9011511119 पर पूछिए। क्या बताऊँ कि नाम कैसे दर्ज करना है?",
-        e: "इसका रजिस्ट्रेशन www.garbhsanskar.co.in पर होता है। कुछ अड़चन हो तो 9011511119 पर फोन कीजिए।" },
-  en: { i: "The live programme has yoga, pranayama, meditation and food guidance from Monday to Friday, 4 live Garbh Sanskar sessions a week, and mantras on weekends. Shall I tell you the fee?",
-        f: "The live programme starts at 4,500 rupees a month. For longer plans please ask on 9011511119. Shall I tell you how to enrol?",
-        e: "You can enrol on www.garbhsanskar.co.in. If you need help, please call 9011511119." } },
+  mr: { i: "यात सोमवार ते शुक्रवार लाइव्ह योग, प्राणायाम, ध्यान आणि आहाराबद्दल मार्गदर्शन असतं. आठवड्यात गर्भसंस्काराची 4 लाइव्ह सेशन्स होतात, आणि शनिवार-रविवार मंत्र आणि स्तोत्रं. फी सांगू का?",
+        f: "लाइव्ह कार्यक्रम महिन्याला 4,500 रुपयांपासून सुरू होतो. जास्त महिन्यांसाठी घ्यायचा असेल तर 9011511119 वर फी विचारा. नाव कसं नोंदवायचं ते सांगू का?",
+        e: "www.garbhsanskar.co.in या वेबसाइटवर नाव नोंदवता येतं. काही अडलं तर 9011511119 वर फोन करा, आम्ही मदत करू." },
+  hi: { i: "इसमें सोमवार से शुक्रवार लाइव योग, प्राणायाम, ध्यान और खान-पान की गाइडेंस होती है। हफ्ते में गर्भ संस्कार के 4 लाइव सेशन होते हैं, और शनिवार-रविवार को मंत्र और स्तोत्र। फीस बताऊँ?",
+        f: "लाइव प्रोग्राम महीने के 4,500 रुपये से शुरू होता है। ज़्यादा महीनों के लिए लेना हो तो 9011511119 पर फीस पूछ लीजिए। जॉइन कैसे करना है, बताऊँ?",
+        e: "www.garbhsanskar.co.in वेबसाइट पर जाकर जॉइन कर सकते हैं। कहीं अटकें तो 9011511119 पर फोन कर लीजिए, हम मदद कर देंगे।" },
+  en: { i: "From Monday to Friday there's live yoga, pranayama, meditation and guidance on food. You also get 4 live Garbh Sanskar sessions a week, and mantras on the weekend. Want to know the fee?",
+        f: "The live programme starts at 4,500 rupees a month. If you want it for longer, ask us for the fee on 9011511119. Shall I tell you how to sign up?",
+        e: "You can sign up on www.garbhsanskar.co.in. If you get stuck, just call us on 9011511119." } },
 { id: "yoga", k: "योग योगा yoga प्रसवपूर्व prenatal प्राणायाम pranayam व्यायाम एक्सरसाइज exercise", w: 1.1, live: "course:Prenatal_Yoga_online_Class", def: [2000, 5500, 10500], tel: "a",
-  mr: { i: "प्रसवपूर्व योग आणि ध्यानाचे live ऑनलाइन वर्ग रोज असतात: सकाळी 7 ते 8 किंवा संध्याकाळी 6 ते 7. व्यायाम सुरू करण्याआधी आपल्या डॉक्टरांना नक्की विचारा. फी सांगू का?",
-        f: "योग वर्गाची फी 1 महिन्याला 2,000, 3 महिन्यांना 5,500 आणि 6 महिन्यांना 10,500 रुपये आहे. एक demo वर्ग 72 रुपयांत करून बघता येतो. नोंदणी कशी करायची ते सांगू का?",
-        d: "रोज दोन batch असतात: सकाळी 7 ते 8 आणि संध्याकाळी 6 ते 7. यातली कोणतीही एक निवडा. फी सांगू का?",
-        e: "योग वर्गाची नोंदणी www.garbhsanskar.co.in वर करा, किंवा 9011511119 वर फोन करा. सुरू करण्याआधी डॉक्टरांना विचारून घ्या." },
-  hi: { i: "प्रसवपूर्व योग और ध्यान की live ऑनलाइन क्लास रोज़ होती है: सुबह 7 से 8 या शाम 6 से 7। व्यायाम शुरू करने से पहले अपने डॉक्टर से ज़रूर पूछिए। फीस बताऊँ?",
-        f: "योग क्लास की फीस 1 महीने की 2,000, 3 महीने की 5,500 और 6 महीने की 10,500 रुपये है। एक demo क्लास 72 रुपये में करके देख सकते हैं। क्या बताऊँ कि नाम कैसे दर्ज करना है?",
-        d: "रोज़ दो batch होते हैं: सुबह 7 से 8 और शाम 6 से 7। इनमें से कोई एक चुनिए। फीस बताऊँ?",
-        e: "योग क्लास का रजिस्ट्रेशन www.garbhsanskar.co.in पर कीजिए, या 9011511119 पर फोन कीजिए। शुरू करने से पहले डॉक्टर से पूछ लीजिए।" },
-  en: { i: "There are live online prenatal yoga and meditation classes every day, from 7 to 8 in the morning or 6 to 7 in the evening. Please ask your doctor before you start any exercise. Shall I tell you the fee?",
-        f: "The yoga classes cost 2,000 rupees for 1 month, 5,500 for 3 months and 10,500 for 6 months. You can try one demo class for 72 rupees. Shall I tell you how to enrol?",
-        d: "There are two batches every day: 7 to 8 in the morning and 6 to 7 in the evening. Choose either one. Shall I tell you the fee?",
-        e: "Please enrol on www.garbhsanskar.co.in, or call 9011511119. Do ask your doctor before you start." } },
+  mr: { i: "गरोदरपणातल्या योगाचे आणि ध्यानाचे ऑनलाइन क्लास रोज लाइव्ह असतात. सकाळी 7 ते 8, किंवा संध्याकाळी 6 ते 7. फक्त सुरू करण्याआधी तुमच्या डॉक्टरांना एकदा विचारून घ्या. फी सांगू का?",
+        f: "योग क्लास 1 महिन्यासाठी 2,000 रुपये, 3 महिन्यांसाठी 5,500 रुपये आणि 6 महिन्यांसाठी 10,500 रुपये आहे. आधी बघायचं असेल तर एक डेमो क्लास 72 रुपयांत करता येतो. नाव कसं नोंदवायचं ते सांगू का?",
+        d: "रोज दोन बॅच असतात. सकाळी 7 ते 8, आणि संध्याकाळी 6 ते 7. तुम्हाला जी वेळ जमेल ती घ्या. फी सांगू का?",
+        e: "www.garbhsanskar.co.in वर नाव नोंदवा, किंवा सरळ 9011511119 वर फोन करा. आणि सुरू करण्याआधी डॉक्टरांना नक्की विचारा." },
+  hi: { i: "प्रेग्नेंसी योग और ध्यान की ऑनलाइन क्लास रोज़ लाइव होती है। सुबह 7 से 8, या शाम 6 से 7। बस शुरू करने से पहले अपने डॉक्टर से एक बार पूछ लीजिए। फीस बताऊँ?",
+        f: "योग क्लास 1 महीने की 2,000 रुपये, 3 महीने की 5,500 रुपये और 6 महीने की 10,500 रुपये है। पहले देखना हो तो एक डेमो क्लास 72 रुपये में कर सकते हैं। जॉइन कैसे करना है, बताऊँ?",
+        d: "रोज़ दो बैच होते हैं। सुबह 7 से 8, और शाम 6 से 7। जो समय आपको ठीक लगे, वो ले लीजिए। फीस बताऊँ?",
+        e: "www.garbhsanskar.co.in पर जॉइन कर लीजिए, या सीधे 9011511119 पर फोन कीजिए। और शुरू करने से पहले डॉक्टर से ज़रूर पूछ लीजिए।" },
+  en: { i: "We run live online prenatal yoga and meditation every day, 7 to 8 in the morning or 6 to 7 in the evening. Just check with your doctor before you start. Want to know the fee?",
+        f: "It's 2,000 rupees for 1 month, 5,500 rupees for 3 months and 10,500 rupees for 6 months. If you'd like to try it first, a demo class is 72 rupees. Shall I tell you how to sign up?",
+        d: "There are two batches every day, 7 to 8 in the morning and 6 to 7 in the evening. Take whichever suits you. Want to know the fee?",
+        e: "You can sign up on www.garbhsanskar.co.in, or just call 9011511119. And do check with your doctor before you start." } },
 { id: "webinar", k: "वेबिनार webinar", w: 2, tel: "a",
-  mr: { i: "Live webinar 90 मिनिटांचं असतं, Zoom वर, हिंदीत, आणि फी 99 रुपये आहे. पुढची तारीख 9011511119 वर विचारा." },
-  hi: { i: "Live webinar 90 मिनट का होता है, Zoom पर, हिंदी में, और फीस 99 रुपये है। अगली तारीख 9011511119 पर पूछिए।" },
-  en: { i: "The live webinar is 90 minutes on Zoom, in Hindi, and costs 99 rupees. Please ask for the next date on 9011511119." } },
+  mr: { i: "वेबिनार Zoom वर लाइव्ह असतो, हिंदीत, साधारण दीड तासाचा. फी 99 रुपये आहे. पुढचा कधी आहे ते 9011511119 वर विचारा." },
+  hi: { i: "वेबिनार Zoom पर लाइव होता है, हिंदी में, डेढ़ घंटे का। फीस 99 रुपये है। अगला कब है, यह 9011511119 पर पूछ लीजिए।" },
+  en: { i: "The webinar is live on Zoom, in Hindi, and runs for 90 minutes. It costs 99 rupees. Call 9011511119 to find out when the next one is." } },
 { id: "beej", k: "बीज beej bij गर्भाधान garbhadhan बाळाची_तयारी बाळ_हव बच्चे_की_तैयारी प्लॅनिंग प्लानिंग planning conceive conception pre_conception", w: 2, live: "course:beejsanskar", def: [27000, 36000], tel: "a",
-  mr: { i: "बीज संस्कार हा गर्भधारणेची तयारी करणाऱ्या जोडप्यांसाठी 90 दिवसांचा कार्यक्रम आहे: योग, ध्यान, मंत्र आणि ऑनलाइन कोर्स. हा पूरक कार्यक्रम आहे, म्हणून डॉक्टरांचे उपचार चालू ठेवा. फी सांगू का?",
-        f: "बीज संस्काराची फी आयुर्वेदाशिवाय 27,000 रुपये आणि आयुर्वेदासह 36,000 रुपये आहे. नोंदणी कशी करायची ते सांगू का?",
-        e: "बीज संस्काराची नोंदणी www.garbhsanskar.co.in वर होते. आधी बोलून घ्यायचं असेल तर 9011511119 वर फोन करा." },
-  hi: { i: "बीज संस्कार गर्भधारण की तैयारी कर रहे दंपतियों के लिए 90 दिन का कार्यक्रम है: योग, ध्यान, मंत्र और ऑनलाइन कोर्स। यह पूरक कार्यक्रम है, इसलिए डॉक्टर का इलाज जारी रखिए। फीस बताऊँ?",
-        f: "बीज संस्कार की फीस आयुर्वेद के बिना 27,000 रुपये और आयुर्वेद के साथ 36,000 रुपये है। क्या बताऊँ कि नाम कैसे दर्ज करना है?",
-        e: "बीज संस्कार का रजिस्ट्रेशन www.garbhsanskar.co.in पर होता है। पहले बात करनी हो तो 9011511119 पर फोन कीजिए।" },
-  en: { i: "Beej Sanskar is a 90-day programme for couples preparing for pregnancy: yoga, meditation, mantras and the online course. It is supportive only, so please continue your doctor's treatment. Shall I tell you the fee?",
-        f: "Beej Sanskar is 27,000 rupees without Ayurveda and 36,000 rupees with Ayurveda. Shall I tell you how to enrol?",
-        e: "You can enrol on www.garbhsanskar.co.in. To talk first, please call 9011511119." } },
+  mr: { i: "बाळाचा विचार करताय, त्यांच्यासाठी बीज संस्कार आहे. नवरा-बायको दोघांनी मिळून करायचा 90 दिवसांचा कार्यक्रम. यात योग, ध्यान, मंत्र आणि ऑनलाइन कोर्स येतो. डॉक्टरांचे उपचार चालू असतील तर ते तसेच चालू ठेवा, हे त्यांच्या जोडीला आहे. फी सांगू का?",
+        f: "बीज संस्काराची फी आयुर्वेदाशिवाय 27,000 रुपये, आणि आयुर्वेदासकट 36,000 रुपये आहे. नाव कसं नोंदवायचं ते सांगू का?",
+        e: "www.garbhsanskar.co.in वर नाव नोंदवता येतं. आधी नीट बोलून घ्यायचं असेल तर 9011511119 वर फोन करा." },
+  hi: { i: "जो पति-पत्नी बच्चे की प्लानिंग कर रहे हैं, उनके लिए बीज संस्कार है। यह 90 दिन का प्रोग्राम है, जिसमें योग, ध्यान, मंत्र और ऑनलाइन कोर्स आता है। डॉक्टर का इलाज चल रहा हो तो उसे चालू रखिए, यह उसके साथ-साथ करने की चीज़ है। फीस बताऊँ?",
+        f: "बीज संस्कार की फीस आयुर्वेद के बिना 27,000 रुपये है, और आयुर्वेद के साथ 36,000 रुपये। जॉइन कैसे करना है, बताऊँ?",
+        e: "www.garbhsanskar.co.in पर जॉइन कर सकते हैं। पहले बात करनी हो तो 9011511119 पर फोन कर लीजिए।" },
+  en: { i: "Beej Sanskar is for couples who are planning a baby. It's a 90-day programme with yoga, meditation, mantras and the online course. It goes alongside your doctor's treatment, so please don't stop that. Want to know the fee?",
+        f: "Beej Sanskar is 27,000 rupees without Ayurveda, and 36,000 rupees with it. Shall I tell you how to sign up?",
+        e: "You can sign up on www.garbhsanskar.co.in. If you'd like to talk first, call 9011511119." } },
 { id: "ttt", k: "शिक्षक टीचर teacher =ttt टिटिटि ट्रेनर trainer प्रशिक्षक instructor =टीटीटी", w: 2, live: "hub:abhimanyu-garbh-sanskar-ttt", def: [45000, 63000], tel: "a",
-  mr: { i: "शिक्षक कोर्समध्ये 27 तासांपेक्षा जास्त recorded प्रशिक्षण, वर्षभर दर महिन्याला 4 live सत्रं, प्रमाणपत्र आणि workshop घेण्याचं तयार साहित्य मिळतं. श्री कृष्ण रेकी Level 1 आणि 2 मोफत आहे. फी सांगू का?",
-        f: "शिक्षक कोर्स ऑनलाइन 45,000 रुपये, आणि ऑनलाइन अधिक 4 दिवस प्रत्यक्ष 63,000 रुपये आहे. नोंदणी कशी करायची ते सांगू का?",
-        e: "शिक्षक कोर्सची माहिती आणि नोंदणी hub.krishnyog.com वर आहे. आधी 9011511119 वर बोलून घ्या." },
-  hi: { i: "शिक्षक कोर्स में 27 घंटे से ज़्यादा recorded प्रशिक्षण, साल भर हर महीने 4 live सत्र, प्रमाणपत्र और workshop लेने की तैयार सामग्री मिलती है। श्री कृष्ण रेकी Level 1 और 2 मुफ़्त है। फीस बताऊँ?",
-        f: "शिक्षक कोर्स ऑनलाइन 45,000 रुपये, और ऑनलाइन के साथ 4 दिन प्रत्यक्ष 63,000 रुपये है। क्या बताऊँ कि नाम कैसे दर्ज करना है?",
-        e: "शिक्षक कोर्स की जानकारी और रजिस्ट्रेशन hub.krishnyog.com पर है। पहले 9011511119 पर बात कर लीजिए।" },
-  en: { i: "The teacher course has over 27 hours of recorded training, 4 live sessions a month for a year, a certificate, and ready material for your own workshops. Shri Krishna Reiki Level 1 and 2 are free with it. Shall I tell you the fee?",
-        f: "The teacher course is 45,000 rupees online, or 63,000 rupees with 4 days in person. Shall I tell you how to enrol?",
-        e: "Details and enrolment are on hub.krishnyog.com. Please talk to us first on 9011511119." } },
+  mr: { i: "तुम्हाला स्वतः गर्भसंस्कार शिकवायचे असतील तर हा कोर्स आहे. 27 तासांपेक्षा जास्त रेकॉर्डेड ट्रेनिंग, वर्षभर दर महिन्याला 4 लाइव्ह सेशन्स, सर्टिफिकेट, आणि वर्कशॉप घ्यायला लागणारं सगळं तयार साहित्य मिळतं. श्री कृष्ण रेकीची लेव्हल 1 आणि 2 यासोबत मोफत आहे. फी सांगू का?",
+        f: "टीचर कोर्स ऑनलाइन 45,000 रुपये आहे. ऑनलाइनसोबत 4 दिवस समोरासमोर शिकायचं असेल तर 63,000 रुपये. नाव कसं नोंदवायचं ते सांगू का?",
+        e: "सगळी माहिती hub.krishnyog.com वर आहे, तिथेच नाव नोंदवता येतं. पण आधी 9011511119 वर एकदा बोलून घ्या." },
+  hi: { i: "अगर आप खुद गर्भ संस्कार सिखाना चाहते हैं, तो यह कोर्स है। 27 घंटे से ज़्यादा की रिकॉर्डेड ट्रेनिंग, साल भर हर महीने 4 लाइव सेशन, सर्टिफिकेट, और वर्कशॉप लेने का सारा तैयार मटेरियल मिलता है। श्री कृष्ण रेकी लेवल 1 और 2 इसके साथ मुफ़्त है। फीस बताऊँ?",
+        f: "टीचर कोर्स ऑनलाइन 45,000 रुपये का है। ऑनलाइन के साथ 4 दिन आमने-सामने भी सीखना हो तो 63,000 रुपये। जॉइन कैसे करना है, बताऊँ?",
+        e: "सारी जानकारी hub.krishnyog.com पर है, वहीं से जॉइन कर सकते हैं। पर पहले 9011511119 पर एक बार बात कर लीजिए।" },
+  en: { i: "This one is for people who want to teach Garbh Sanskar themselves. You get over 27 hours of recorded training, 4 live sessions a month for a year, a certificate, and ready material for running your own workshops. Shri Krishna Reiki Level 1 and 2 come free with it. Want to know the fee?",
+        f: "The teacher course is 45,000 rupees online. With 4 days in person as well, it's 63,000 rupees. Shall I tell you how to sign up?",
+        e: "It's all on hub.krishnyog.com, and you can sign up there. But do have a word with us first on 9011511119." } },
 { id: "workshop", k: "वर्कशॉप वर्कशोप workshop कार्यशाळ कार्यशाला शिबिर शिविर shibir रिट्रीट retreat प्रत्यक्ष ऑफलाइन offline in_person", w: 1.6, tel: "a", cities: true,
   mr: { i: "{next}",
-        c: "Workshop मध्ये 9 संस्कार करून घेतले जातात: मातृ-पितृ, षट्चक्र, समृद्धी, मंगलम्, कला-क्रीडा, विद्या, पंचतत्त्व, अन्न आणि धर्म. शिवाय गर्भसंवाद, गर्भध्यान, सोपे व्यायाम आणि शेवटी मातृत्व उत्सव. तारखा सांगू का?",
+        c: "दोन दिवसांत आम्ही 9 संस्कार करून घेतो. मातृ-पितृ, षट्चक्र, समृद्धी, मंगलम्, कला-क्रीडा, विद्या, पंचतत्त्व, अन्न आणि धर्म. शिवाय बाळाशी बोलणं, गर्भध्यान आणि सोपे व्यायाम असतात. आणि शेवटी मातृत्व उत्सव. तारखा सांगू का?",
         f: "{fees}", d: "{next}",
-        e: "Workshop ची नोंदणी www.garbhsanskar.co.in वर होते. साधारण 1,000 रुपये एकटीसाठी किंवा 2,000 रुपये जोडप्यासाठी आगाऊ भरून जागा ठरवता येते; ही रक्कम परत मिळत नाही." },
+        e: "www.garbhsanskar.co.in वर नाव नोंदवा. एकटीसाठी साधारण 1,000 रुपये किंवा जोडप्यासाठी 2,000 रुपये आधी भरून जागा पक्की करता येते. ते पैसे मात्र परत मिळत नाहीत." },
   hi: { i: "{next}",
-        c: "Workshop में 9 संस्कार करवाए जाते हैं: मातृ-पितृ, षट्चक्र, समृद्धि, मंगलम्, कला-क्रीड़ा, विद्या, पंचतत्त्व, अन्न और धर्म। साथ में गर्भसंवाद, गर्भध्यान, आसान व्यायाम और अंत में मातृत्व उत्सव। तारीखें बताऊँ?",
+        c: "दो दिन में हम 9 संस्कार करवाते हैं। मातृ-पितृ, षट्चक्र, समृद्धि, मंगलम्, कला-क्रीड़ा, विद्या, पंचतत्त्व, अन्न और धर्म। साथ में बच्चे से बात करना, गर्भध्यान और आसान एक्सरसाइज़ होती है। और आख़िर में मातृत्व उत्सव। तारीखें बताऊँ?",
         f: "{fees}", d: "{next}",
-        e: "Workshop का रजिस्ट्रेशन www.garbhsanskar.co.in पर होता है। लगभग 1,000 रुपये अकेले या 2,000 रुपये दंपति के लिए पहले भरकर जगह पक्की कर सकते हैं; यह रकम वापस नहीं होती।" },
+        e: "www.garbhsanskar.co.in पर रजिस्टर कर लीजिए। अकेले के लिए करीब 1,000 रुपये, या पति-पत्नी के लिए 2,000 रुपये पहले भरकर जगह पक्की कर सकते हैं। ये पैसे वापस नहीं होते।" },
   en: { i: "{next}",
-        c: "The workshop takes you through 9 sanskars: parents, chakras, prosperity, Mangalam, arts and play, Vidya, five elements, food and Dharma. There is also talking to your baby, womb meditation, gentle exercises and a motherhood celebration. Shall I tell you the dates?",
+        c: "Over the workshop we take you through 9 sanskars: parenting, the chakras, prosperity, Mangalam, arts and play, Vidya, the five elements, food and Dharma. You'll also talk to your baby, try womb meditation and do some easy exercises. And we finish with a motherhood celebration. Shall I tell you the dates?",
         f: "{fees}", d: "{next}",
-        e: "You can register on www.garbhsanskar.co.in. An advance of about 1,000 rupees for one person or 2,000 for a couple keeps your place; it is not refundable." } },
+        e: "You can register on www.garbhsanskar.co.in. To hold your place, pay about 1,000 rupees in advance for one person, or 2,000 rupees for a couple. That part isn't refundable." } },
 { id: "book", k: "पुस्तक किताब =book books =बुक बुक्स pustak kitab ग्रंथ", w: 1.5, live: "product:abhimanyu-garbh-sanskar-marathi-book", def: [325], tel: "a",
-  mr: { i: "अभिमन्यू गर्भसंस्कार हे मनोज सरांचं पुस्तक मराठी आणि हिंदीत आहे: 160 रंगीत पानं, 325 रुपये, घरपोच 50 रुपये जास्त. मागवण्यासाठी www.garbhsanskar.co.in बघा." },
-  hi: { i: "अभिमन्यु गर्भ संस्कार, मनोज सर की यह किताब मराठी और हिंदी में है: 160 रंगीन पन्ने, 325 रुपये, घर पहुँचाने के 50 रुपये अलग। मँगवाने के लिए www.garbhsanskar.co.in देखिए।" },
-  en: { i: "Manoj Sir's book Abhimanyu Garbh Sanskar is available in Marathi and Hindi: 160 colour pages, 325 rupees, plus 50 rupees for home delivery. You can order it on www.garbhsanskar.co.in." } },
+  mr: { i: "मनोज सरांचं अभिमन्यू गर्भसंस्कार हे पुस्तक मराठीत आणि हिंदीत आहे. 160 रंगीत पानं, किंमत 325 रुपये. घरी मागवलं तर 50 रुपये जास्त. www.garbhsanskar.co.in वरून मागवता येतं." },
+  hi: { i: "मनोज सर की किताब अभिमन्यु गर्भ संस्कार मराठी और हिंदी में है। 160 रंगीन पन्ने, कीमत 325 रुपये। घर मँगवाएँ तो 50 रुपये अलग से। www.garbhsanskar.co.in से मँगवा सकते हैं।" },
+  en: { i: "Manoj Sir's book, Abhimanyu Garbh Sanskar, comes in Marathi and Hindi. It has 160 colour pages and costs 325 rupees, plus 50 rupees for home delivery. You can order it on www.garbhsanskar.co.in." } },
 { id: "reiki", k: "रेकी रेइकी रैकि reiki raiki reki हीलिंग_कोर्स", w: 1.5, live: "hub:krishnareikilvel-1-2", def: [4500], tel: "k",
-  mr: { i: "श्री कृष्ण रेकी ही मनोज सरांनी सुरू केलेली ध्यान आणि ऊर्जेची पद्धत आहे. Level 1 आणि 2 एकत्र शिकवतात: live ऑनलाइन, recorded किंवा 2 दिवस प्रत्यक्ष. फी सांगू का?",
-        c: "Level 1 आणि 2 मध्ये रेकीची 5 तत्त्वं, attunement, स्पर्श healing, चक्रांची स्वच्छता, 3 श्री कृष्ण रेकी चिन्हं, स्वतःसाठी आणि दूरस्थ healing, आणि ध्यान शिकवतात. 12 वर्षांवरील कोणीही शिकू शकतं. फी सांगू का?",
-        f: "श्री कृष्ण रेकी Level 1 आणि 2 मिळून 4,500 रुपये आहेत. Digital प्रमाणपत्र आणि 1 वर्षाचं ऑनलाइन account मिळतं. नोंदणी कशी करायची ते सांगू का?",
-        d: "Live वर्ग 7 दिवसांचा असतो, रोज साधारण 1 तास. Recorded कोर्स कधीही सुरू करता येतो. Live आणि प्रत्यक्ष वर्गाच्या तारखा 9370910900 वर विचारा.",
-        e: "रेकीची नोंदणी hub.krishnyog.com वर होते. काही विचारायचं असेल तर 9370910900 वर फोन करा." },
-  hi: { i: "श्री कृष्ण रेकी मनोज सर की शुरू की हुई ध्यान और ऊर्जा की पद्धति है। Level 1 और 2 साथ में सिखाते हैं: live ऑनलाइन, recorded या 2 दिन प्रत्यक्ष। फीस बताऊँ?",
-        c: "Level 1 और 2 में रेकी के 5 तत्त्व, attunement, स्पर्श healing, चक्रों की सफ़ाई, 3 श्री कृष्ण रेकी चिह्न, अपने लिए और दूर से healing, और ध्यान सिखाते हैं। 12 साल से ऊपर कोई भी सीख सकता है। फीस बताऊँ?",
-        f: "श्री कृष्ण रेकी Level 1 और 2 मिलाकर 4,500 रुपये है। Digital प्रमाणपत्र और 1 साल का ऑनलाइन account मिलता है। क्या बताऊँ कि नाम कैसे दर्ज करना है?",
-        d: "Live क्लास 7 दिन की होती है, रोज़ लगभग 1 घंटा। Recorded कोर्स कभी भी शुरू कर सकते हैं। Live और प्रत्यक्ष क्लास की तारीखें 9370910900 पर पूछिए।",
-        e: "रेकी का रजिस्ट्रेशन hub.krishnyog.com पर होता है। कुछ पूछना हो तो 9370910900 पर फोन कीजिए।" },
-  en: { i: "Shri Krishna Reiki is a meditation and energy practice started by Manoj Sir. Level 1 and 2 are taught together: live online, recorded, or 2 days in person. Shall I tell you the fee?",
-        c: "Level 1 and 2 teach the 5 principles of Reiki, attunement, touch healing, chakra cleansing, 3 Shri Krishna Reiki symbols, self and distance healing, and meditation. Anyone above 12 can learn. Shall I tell you the fee?",
-        f: "Shri Krishna Reiki Level 1 and 2 together are 4,500 rupees. You get a digital certificate and a 1-year online account. Shall I tell you how to enrol?",
-        d: "The live class runs for 7 days, about 1 hour a day. The recorded course can start any time. For live and in-person dates please ask on 9370910900.",
-        e: "You can enrol on hub.krishnyog.com. For questions please call 9370910900." } },
+  mr: { i: "श्री कृष्ण रेकी म्हणजे ध्यान आणि ऊर्जेची एक पद्धत. मनोज सरांनी ती सुरू केली. लेव्हल 1 आणि 2 आम्ही एकत्रच शिकवतो. लाइव्ह ऑनलाइन, रेकॉर्डेड, किंवा 2 दिवस प्रत्यक्ष, तुम्हाला जमेल तसं. फी सांगू का?",
+        c: "लेव्हल 1 आणि 2 मध्ये रेकीची 5 तत्त्वं, अट्यूनमेंट, स्पर्शाने हीलिंग, चक्रांची स्वच्छता आणि श्री कृष्ण रेकीची 3 चिन्हं शिकवतो. स्वतःला आणि लांबच्या माणसाला हीलिंग कसं द्यायचं, तेही. आणि ध्यान. 12 वर्षांच्या पुढचं कोणीही शिकू शकतं. फी सांगू का?",
+        f: "श्री कृष्ण रेकीची लेव्हल 1 आणि 2 मिळून 4,500 रुपये आहेत. डिजिटल सर्टिफिकेट आणि 1 वर्षाचं ऑनलाइन अकाउंट मिळतं. नाव कसं नोंदवायचं ते सांगू का?",
+        d: "लाइव्ह क्लास 7 दिवसांचा असतो, रोज साधारण 1 तास. रेकॉर्डेड कोर्स कधीही सुरू करा. लाइव्ह आणि प्रत्यक्ष क्लासच्या तारखा 9370910900 वर विचारा.",
+        e: "रेकीसाठी hub.krishnyog.com वर नाव नोंदवा. काही विचारायचं असेल तर 9370910900 वर फोन करा." },
+  hi: { i: "श्री कृष्ण रेकी ध्यान और ऊर्जा की एक पद्धति है, जिसे मनोज सर ने शुरू किया। लेवल 1 और 2 हम साथ में ही सिखाते हैं। लाइव ऑनलाइन, रिकॉर्डेड, या 2 दिन आमने-सामने, जैसा आपको ठीक लगे। फीस बताऊँ?",
+        c: "लेवल 1 और 2 में रेकी के 5 नियम, अट्यूनमेंट, छूकर हीलिंग, चक्रों की सफ़ाई और श्री कृष्ण रेकी के 3 सिंबल सिखाते हैं। खुद को और दूर बैठे इंसान को हीलिंग कैसे देते हैं, वो भी। और ध्यान। 12 साल से ऊपर कोई भी सीख सकता है। फीस बताऊँ?",
+        f: "श्री कृष्ण रेकी लेवल 1 और 2 मिलाकर 4,500 रुपये है। डिजिटल सर्टिफिकेट और 1 साल का ऑनलाइन अकाउंट मिलता है। जॉइन कैसे करना है, बताऊँ?",
+        d: "लाइव क्लास 7 दिन की होती है, रोज़ करीब 1 घंटा। रिकॉर्डेड कोर्स कभी भी शुरू कर लीजिए। लाइव और आमने-सामने वाली क्लास की तारीखें 9370910900 पर पूछ लीजिए।",
+        e: "रेकी के लिए hub.krishnyog.com पर जॉइन कर लीजिए। कुछ पूछना हो तो 9370910900 पर फोन कीजिए।" },
+  en: { i: "Shri Krishna Reiki is a meditation and energy practice that Manoj Sir started. We teach Level 1 and 2 together. You can do it live online, recorded, or over 2 days in person. Want to know the fee?",
+        c: "In Level 1 and 2 you learn the 5 principles of Reiki, attunement, healing by touch, chakra cleansing and the 3 Shri Krishna Reiki symbols. You also learn to heal yourself, to send healing from a distance, and to meditate. Anyone over 12 can join. Want to know the fee?",
+        f: "Shri Krishna Reiki Level 1 and 2 together cost 4,500 rupees. You get a digital certificate and an online account for 1 year. Shall I tell you how to sign up?",
+        d: "The live class runs for 7 days, about an hour a day. The recorded one you can start any time. For live and in-person dates, call 9370910900.",
+        e: "You can sign up on hub.krishnyog.com. Any questions, just call 9370910900." } },
 { id: "reiki3", k: "लेवल_3 लेव्हल_3 लेवल_तीन लेव्हल_तीन तिसरी_लेव्हल level_3 level_three advance_reiki रेकी_ॲडव्हान्स रेकी_एडवांस", w: 3, live: "hub:krishna-reiki-advance-lavel", def: [4500], tel: "k",
-  mr: { i: "श्री कृष्ण रेकी Level 3 हा पुढचा टप्पा आहे: 6 भाग, 4,500 रुपये. तो Level 1 आणि 2 नंतर करता येतो. नोंदणी hub.krishnyog.com वर होते." },
-  hi: { i: "श्री कृष्ण रेकी Level 3 अगला चरण है: 6 भाग, 4,500 रुपये। यह Level 1 और 2 के बाद कर सकते हैं। रजिस्ट्रेशन hub.krishnyog.com पर होता है।" },
-  en: { i: "Shri Krishna Reiki Level 3 is the next step: 6 parts, 4,500 rupees. You can do it after Level 1 and 2. Enrolment is on hub.krishnyog.com." } },
+  mr: { i: "लेव्हल 1 आणि 2 झाल्यावर लेव्हल 3 करता येते. यात 6 भाग आहेत, आणि फी 4,500 रुपये आहे. hub.krishnyog.com वर नाव नोंदवा." },
+  hi: { i: "लेवल 1 और 2 के बाद लेवल 3 कर सकते हैं। इसमें 6 भाग हैं, और फीस 4,500 रुपये है। hub.krishnyog.com पर जॉइन कर लीजिए।" },
+  en: { i: "Once you've done Level 1 and 2, you can go on to Level 3. It has 6 parts and costs 4,500 rupees. You can sign up on hub.krishnyog.com." } },
 { id: "master", k: "मास्टर master ग्रँड_मास्टर ग्रैंड_मास्टर", w: 2.2, tel: "k",
-  mr: { i: "रेकी Master म्हणजे शिकवणं आणि attunement देणं, आणि त्यापुढे Grand Master. यांची फी आणि तारखा 9370910900 वर विचारा." },
-  hi: { i: "रेकी Master यानी सिखाना और attunement देना, और उसके आगे Grand Master। इनकी फीस और तारीखें 9370910900 पर पूछिए।" },
-  en: { i: "Reiki Master is about teaching and giving attunements, and Grand Master comes after that. For fees and dates please ask on 9370910900." } },
+  mr: { i: "रेकी मास्टरमध्ये रेकी शिकवायला आणि अट्यूनमेंट द्यायला शिकतात. त्याच्या पुढे ग्रँड मास्टर असतं. फी आणि तारखा 9370910900 वर विचारा." },
+  hi: { i: "रेकी मास्टर में रेकी सिखाना और अट्यूनमेंट देना सीखते हैं। उसके बाद ग्रैंड मास्टर आता है। फीस और तारीखें 9370910900 पर पूछ लीजिए।" },
+  en: { i: "Reiki Master is where you learn to teach Reiki and give attunements. Grand Master comes after that. For fees and dates, call 9370910900." } },
 { id: "cord", k: "कॉर्ड कोर्ड =cord cord_cutting जुनी_नाती पुराने_रिश्ते", w: 2.5, live: "hub:cord-cutting", def: [900], tel: "k",
-  mr: { i: "Cord Cutting workshop मध्ये मन जड करणारी जुनी नाती आणि भावनिक बंध हळुवार सोडायला शिकवतात, सोबत सुदर्शन चक्र ध्यान. फी 900 रुपये आणि त्यापुढे स्वेच्छेने. माहिती hub.krishnyog.com वर आहे." },
-  hi: { i: "Cord Cutting workshop में मन को भारी करने वाले पुराने रिश्ते और भावनात्मक बंधन धीरे से छोड़ना सिखाते हैं, साथ में सुदर्शन चक्र ध्यान। फीस 900 रुपये और उसके आगे अपनी इच्छा से। जानकारी hub.krishnyog.com पर है।" },
-  en: { i: "The Cord Cutting workshop teaches you to gently let go of old, heavy emotional ties, with Sudarshan Chakra meditation. It is 900 rupees, or more if you wish. Details are on hub.krishnyog.com." } },
-{ id: "heal", k: "सेल्फ_हीलिंग self_healing ध्यान meditation मेडिटेशन dhyan हीलिंग healing", w: 1.1, tel: "k",
-  mr: { i: "\"शरीराशी मैत्री आणि प्रेम\" हे Self Healing ध्यान सत्र hub.krishnyog.com वर मोफत आहे. मन शांत करायला ते छान आहे. इच्छा असेल तर 108 रुपये देणगी देता येते." },
-  hi: { i: "\"शरीर से मैत्री और प्रेम\" यह Self Healing ध्यान सत्र hub.krishnyog.com पर मुफ़्त है। मन शांत करने के लिए अच्छा है। इच्छा हो तो 108 रुपये दान दे सकते हैं।" },
-  en: { i: "There is a free Self Healing meditation, \"friendship and love with your body\", on hub.krishnyog.com. It is a lovely way to calm the mind. You may give 108 rupees as a donation if you wish." } },
+  mr: { i: "काही जुनी नाती आणि भावना मनावर ओझं होऊन बसतात. ती हळूहळू कशी सोडायची, ते कॉर्ड कटिंग वर्कशॉपमध्ये शिकवतात. सोबत सुदर्शन चक्र ध्यान असतं. फी 900 रुपये आहे, त्याहून जास्त द्यायचं असेल तर तुमची इच्छा. माहिती hub.krishnyog.com वर आहे." },
+  hi: { i: "कुछ पुराने रिश्ते और बातें मन पर बोझ बनकर बैठ जाती हैं। उन्हें धीरे-धीरे कैसे छोड़ें, यह कॉर्ड कटिंग वर्कशॉप में सिखाते हैं। साथ में सुदर्शन चक्र ध्यान होता है। फीस 900 रुपये है, उससे ज़्यादा देना हो तो आपकी मर्ज़ी। जानकारी hub.krishnyog.com पर है।" },
+  en: { i: "Some old ties just sit heavy on your heart. The Cord Cutting workshop helps you gently let them go, and there's a Sudarshan Chakra meditation too. It's 900 rupees, or more if you'd like to give more. The details are on hub.krishnyog.com." } },
+{ id: "heal", k: "मोफत_ध्यान मुफ्त_ध्यान free_meditation सेल्फ_हीलिंग self_healing ध्यान meditation मेडिटेशन dhyan हीलिंग healing", w: 1.1, tel: "k",
+  mr: { i: "hub.krishnyog.com वर सेल्फ हीलिंगचं एक ध्यान मोफत आहे. त्याचं नाव \"शरीराशी मैत्री आणि प्रेम\". मन शांत करायला छान आहे. वाटलं तर 108 रुपये देणगी देऊ शकता." },
+  hi: { i: "hub.krishnyog.com पर सेल्फ हीलिंग का एक ध्यान मुफ़्त है। नाम है \"शरीर से मैत्री और प्रेम\"। मन शांत करने के लिए बहुत अच्छा है। मन हो तो 108 रुपये दान दे सकते हैं।" },
+  en: { i: "There's a free Self Healing meditation on hub.krishnyog.com, called \"friendship and love with your body\". It's lovely for calming your mind. If you feel like it, you can donate 108 rupees." } },
 { id: "syj", k: "सिद्ध_योग सिद्धयोग siddha_yog siddh_yog", w: 3, tel: "k",
-  mr: { i: "सिद्ध योग जीवनमध्ये योग वर्ग आणि workshops असतात, ऑनलाइन आणि प्रत्यक्ष. वेळ आणि फी 9370910900 वर विचारा." },
-  hi: { i: "सिद्ध योग जीवन में योग क्लास और workshops होती हैं, ऑनलाइन और प्रत्यक्ष। समय और फीस 9370910900 पर पूछिए।" },
-  en: { i: "Siddha Yog Jeevan offers yoga classes and workshops, online and in person. For timings and fees please ask on 9370910900." } },
+  mr: { i: "सिद्ध योग जीवनमध्ये योगाचे क्लास आणि वर्कशॉप असतात, ऑनलाइन आणि प्रत्यक्ष दोन्ही. वेळ आणि फी 9370910900 वर विचारा." },
+  hi: { i: "सिद्ध योग जीवन में योग की क्लास और वर्कशॉप होती हैं, ऑनलाइन भी और आमने-सामने भी। समय और फीस 9370910900 पर पूछ लीजिए।" },
+  en: { i: "Siddha Yog Jeevan runs yoga classes and workshops, both online and in person. For timings and fees, call 9370910900." } },
 { id: "free", k: "मोफत फुकट मुफ्त =फ्री =free ॲप =एप =ऐप अॅप =app डाउनलोड download मंत्र गाणी गाण गाने स्तोत्र song mantra muft mofat", w: 1.3, tel: "a",
-  mr: { i: "Abhimanyu Garbh Sanskar हे ॲप Android आणि iPhone वर मोफत आहे: बाळाच्या वाढीची माहिती, मंत्र, गाणी आणि गर्भसंवाद. Website च्या Download पानावरही मंत्र, गाणी आणि माहितीपत्रकं मिळतात." },
-  hi: { i: "Abhimanyu Garbh Sanskar ऐप Android और iPhone पर मुफ़्त है: बच्चे के विकास की जानकारी, मंत्र, गाने और गर्भसंवाद। Website के Download पेज पर भी मंत्र, गाने और जानकारी पत्रक मिलते हैं।" },
-  en: { i: "The Abhimanyu Garbh Sanskar app is free on Android and iPhone: baby growth information, mantras, songs and talking to your baby. The website's Download page also has mantras, songs and brochures." } },
+  mr: { i: "आमचं ॲप मोफत आहे, Android आणि iPhone दोन्हीवर. त्याचं नाव Abhimanyu Garbh Sanskar. बाळ कसं वाढतंय त्याची माहिती, मंत्र, गाणी आणि गर्भसंवाद, सगळं त्यात आहे. वेबसाइटवर Download मध्येही मंत्र, गाणी आणि माहितीपत्रकं मिळतील." },
+  hi: { i: "हमारा ऐप मुफ़्त है, Android और iPhone दोनों पर। नाम है Abhimanyu Garbh Sanskar। बच्चा कैसे बढ़ रहा है इसकी जानकारी, मंत्र, गाने और गर्भसंवाद, सब उसमें है। वेबसाइट पर Download में भी मंत्र, गाने और ब्रोशर मिल जाएँगे।" },
+  en: { i: "Our app is free on both Android and iPhone. It's called Abhimanyu Garbh Sanskar. It shows you how your baby is growing, and has mantras, songs and ways to talk to your baby. You'll also find mantras, songs and brochures under Download on the website." } },
 { id: "refund", k: "रिफंड refund परत_मिळ पैसे_परत वापस_मिल पैसे_वापस फी_परत फीस_वापस रद्द cancel", w: 2.6,
-  mr: { i: "कोर्स आणि workshop ची भरलेली फी परत मिळत नाही, आणि पुस्तकं परत घेतली जात नाहीत. वस्तू पाठवण्याआधी order रद्द केली तर पूर्ण पैसे परत मिळतात. काही अडचण असेल तर 9011511119 वर बोला." },
-  hi: { i: "कोर्स और workshop की भरी हुई फीस वापस नहीं होती, और किताबें वापस नहीं ली जातीं। सामान भेजने से पहले order रद्द करें तो पूरे पैसे वापस मिलते हैं। कोई दिक्कत हो तो 9011511119 पर बात कीजिए।" },
-  en: { i: "Fees paid for courses and workshops are not refunded, and books cannot be returned. If you cancel an order before it is sent, you get the full amount back. For any problem please call 9011511119." } },
+  mr: { i: "कोर्सची किंवा वर्कशॉपची फी एकदा भरली की परत मिळत नाही, आणि पुस्तकंही परत घेत नाही. पण वस्तू पाठवण्याआधी ऑर्डर रद्द केलीत तर सगळे पैसे परत मिळतात. काही अडचण असेल तर 9011511119 वर बोला." },
+  hi: { i: "कोर्स या वर्कशॉप की फीस एक बार भरने के बाद वापस नहीं होती, और किताबें भी वापस नहीं लेते। पर सामान भेजने से पहले ऑर्डर कैंसल कर दें तो पूरे पैसे वापस मिल जाते हैं। कोई दिक्कत हो तो 9011511119 पर बात कर लीजिए।" },
+  en: { i: "Once you've paid for a course or workshop, we can't refund it, and we don't take books back. But if you cancel an order before it's sent, you get all your money back. If there's a problem, call us on 9011511119." } },
 { id: "address", k: "पत्ता पत्ते ऑफिस ऑफीस कार्यालय address office कुठे_आहे कहाँ_है कहां_है where_are where_is location लोकेशन patta kuthe_ahe kahan_hai", w: 1.3,
-  mr: { i: "आमचं कार्यालय D-101, आसावरी, नांदेड सिटी, सिंहगड रोड, पुणे 411068 इथे आहे. येण्याआधी एकदा फोन करा: 9011511119." },
-  hi: { i: "हमारा कार्यालय D-101, आसावरी, नांदेड सिटी, सिंहगड रोड, पुणे 411068 में है। आने से पहले एक बार फोन कीजिए: 9011511119।" },
-  en: { i: "Our office is at D-101, Asavari, Nanded City, Sinhgad Road, Pune 411068. Please call before you visit: 9011511119." } },
+  mr: { i: "आमचं ऑफिस पुण्यात आहे. D-101, आसावरी, नांदेड सिटी, सिंहगड रोड, पुणे 411068. येण्याआधी एक फोन करा, 9011511119 वर." },
+  hi: { i: "हमारा ऑफिस पुणे में है। D-101, आसावरी, नांदेड सिटी, सिंहगड रोड, पुणे 411068। आने से पहले एक फोन कर लीजिए, 9011511119 पर।" },
+  en: { i: "Our office is in Pune: D-101, Asavari, Nanded City, Sinhgad Road, Pune 411068. Give us a call before you come, on 9011511119." } },
 { id: "contact", k: "फोन_नंबर फोन_नं =फोन नंबर संपर्क phone number contact whatsapp व्हाट्सॲप व्हॉट्सॲप ईमेल email कॉल_कर call_you बात_कर बोलायचं_आहे_सरांशी", w: 1.2,
-  mr: { i: "अभिमन्यू गर्भसंस्कारासाठी 9011511119, आणि कृष्णयोग व श्री कृष्ण रेकीसाठी 9370910900. ईमेल krishnyog9@gmail.com आहे." },
-  hi: { i: "अभिमन्यु गर्भ संस्कार के लिए 9011511119, और कृष्णयोग व श्री कृष्ण रेकी के लिए 9370910900। ईमेल krishnyog9@gmail.com है।" },
-  en: { i: "For Abhimanyu Garbh Sanskar please call 9011511119, and for KrishnYog and Shri Krishna Reiki 9370910900. The email is krishnyog9@gmail.com." } },
+  mr: { i: "गर्भसंस्कारासाठी 9011511119 वर फोन करा. कृष्णयोग आणि रेकीसाठी 9370910900. ईमेल करायचा असेल तर krishnyog9@gmail.com." },
+  hi: { i: "गर्भ संस्कार के लिए 9011511119 पर फोन कीजिए। कृष्णयोग और रेकी के लिए 9370910900। ईमेल करना हो तो krishnyog9@gmail.com।" },
+  en: { i: "For Garbh Sanskar, call 9011511119. For KrishnYog and Reiki, it's 9370910900. Or email krishnyog9@gmail.com." } },
 { id: "manoj", k: "मनोज बुब manoj =bub संस्थापक founder =सर सरांच सरांब सर_कौन गुरुजी", w: 1.2,
-  mr: { i: "श्री मनोज बुब हे कृष्णयोगचे संस्थापक आहेत: गर्भसंस्कार तज्ञ, रेकी ग्रँड मास्टर, ध्यान मार्गदर्शक, योग प्रशिक्षक आणि लेखक. अभिमन्यू गर्भसंस्कार हा त्यांचा 2005 पासूनचा उपक्रम आहे." },
-  hi: { i: "श्री मनोज बुब कृष्णयोग के संस्थापक हैं: गर्भ संस्कार विशेषज्ञ, रेकी ग्रैंड मास्टर, ध्यान मार्गदर्शक, योग प्रशिक्षक और लेखक। अभिमन्यु गर्भ संस्कार उनका 2005 से चल रहा उपक्रम है।" },
-  en: { i: "Shri Manoj Bub is the founder of KrishnYog: a Garbh Sanskar expert, Reiki Grand Master, meditation guide, yoga teacher and author. Abhimanyu Garbh Sanskar has been his work since 2005." } },
+  mr: { i: "मनोज बुब सरांनी कृष्णयोग सुरू केलं. ते गर्भसंस्कार तज्ज्ञ आणि रेकी ग्रँड मास्टर आहेत, ध्यान आणि योग शिकवतात, आणि पुस्तकंही लिहितात. अभिमन्यू गर्भसंस्कार ते 2005 पासून करताहेत." },
+  hi: { i: "मनोज बुब सर ने कृष्णयोग शुरू किया। वे गर्भ संस्कार के एक्सपर्ट और रेकी ग्रैंड मास्टर हैं, ध्यान और योग सिखाते हैं, और किताबें भी लिखते हैं। अभिमन्यु गर्भ संस्कार वे 2005 से कर रहे हैं।" },
+  en: { i: "Manoj Bub Sir founded KrishnYog. He's a Garbh Sanskar expert and a Reiki Grand Master. He teaches meditation and yoga, and he's an author too. He has been running Abhimanyu Garbh Sanskar since 2005." } },
 { id: "krishnyog", k: "कृष्णयोग कृष्ण_योग krishnyog krishnayog krishna_yog", w: 1,
-  mr: { i: "कृष्णयोगमध्ये अभिमन्यू गर्भसंस्कार, श्री कृष्ण रेकी, सिद्ध योग जीवन आणि श्री कृष्ण गुरुकुलम आहेत. यातलं कशाबद्दल सांगू?" },
-  hi: { i: "कृष्णयोग में अभिमन्यु गर्भ संस्कार, श्री कृष्ण रेकी, सिद्ध योग जीवन और श्री कृष्ण गुरुकुलम हैं। किसके बारे में बताऊँ?" },
-  en: { i: "KrishnYog includes Abhimanyu Garbh Sanskar, Shri Krishna Reiki, Siddha Yog Jeevan and Shri Krishna Gurukulam. Which one shall I tell you about?" } },
+  mr: { i: "कृष्णयोगमध्ये चार गोष्टी आहेत. अभिमन्यू गर्भसंस्कार, श्री कृष्ण रेकी, सिद्ध योग जीवन आणि श्री कृष्ण गुरुकुलम. तुम्हाला कशाबद्दल सांगू?" },
+  hi: { i: "कृष्णयोग में चार चीज़ें हैं। अभिमन्यु गर्भ संस्कार, श्री कृष्ण रेकी, सिद्ध योग जीवन और श्री कृष्ण गुरुकुलम। आपको किसके बारे में बताऊँ?" },
+  en: { i: "KrishnYog has four parts: Abhimanyu Garbh Sanskar, Shri Krishna Reiki, Siddha Yog Jeevan and Shri Krishna Gurukulam. Which one would you like to hear about?" } },
 { id: "husband", k: "पति पती नवरा नवऱ्या मिस्टर husband partner pati navra वडिलांची वडील_ पिता जोडीदार एकटी_येऊ अकेली_आ", w: 2.2,
-  mr: { i: "पती सोबत असलेच पाहिजेत असं नाही, पण आले तर छान. ते नसतील तर सासू किंवा आई येऊ शकतात, किंवा पती फक्त दुसऱ्या दिवशी येऊ शकतात." },
-  hi: { i: "पति का साथ होना ज़रूरी नहीं है, पर आएँ तो अच्छा है। वे न हों तो सास या माँ आ सकती हैं, या पति सिर्फ़ दूसरे दिन आ सकते हैं।" },
-  en: { i: "Your husband does not have to attend, though it is lovely if he can. Your mother or mother-in-law can come instead, or he can join only on the second day." } },
+  mr: { i: "नवऱ्याने यायलाच हवं असं काही नाही, पण आले तर छानच. नाही जमलं तर आई किंवा सासूबाई येऊ शकतात. किंवा ते फक्त दुसऱ्या दिवशी आले तरी चालतं." },
+  hi: { i: "पति का आना ज़रूरी नहीं है, पर आ जाएँ तो बहुत अच्छा। वे न आ पाएँ तो माँ या सास आ सकती हैं। या फिर वे सिर्फ़ दूसरे दिन भी आ सकते हैं।" },
+  en: { i: "Your husband doesn't have to come, but it's lovely if he can. If not, your mother or mother-in-law can come with you. Or he can just join on the second day." } },
 { id: "month", k: "कितव्या कितवा कोणत्या_महिन्या कौन_से_महीन कौनसे_महीन किस_महीन कब_शुरू कधी_सुरू कधीपासून कब_से which_month when_should when_can_i_start महिना_चालू th_month kitva kaunse_mahine", w: 2.4,
-  mr: { i: "कोणत्याही महिन्यात सुरू करता येतं, पण जितकं लवकर तितकं चांगलं. गर्भधारणेआधीही करता येतं. डॉक्टरांनी विश्रांती सांगितली असेल तर आधी त्यांना विचारा." },
-  hi: { i: "किसी भी महीने में शुरू कर सकते हैं, पर जितना जल्दी उतना अच्छा। गर्भधारण से पहले भी कर सकते हैं। डॉक्टर ने आराम बताया हो तो पहले उनसे पूछिए।" },
-  en: { i: "You can start in any month, though earlier is better, and even before pregnancy. If your doctor has advised rest, please ask them first." } },
+  mr: { i: "कोणत्याही महिन्यात सुरू करा, चालतं. जितकं लवकर तितकं चांगलं. दिवस जाण्याआधीही करता येतं. फक्त डॉक्टरांनी आराम करायला सांगितलं असेल तर आधी त्यांना विचारा." },
+  hi: { i: "किसी भी महीने में शुरू कर सकते हैं। जितना जल्दी, उतना अच्छा। प्रेग्नेंसी से पहले भी कर सकते हैं। बस, डॉक्टर ने आराम करने को कहा हो तो पहले उनसे पूछ लीजिए।" },
+  en: { i: "Any month is fine, and the earlier the better. You can even start before you're pregnant. But if your doctor has told you to rest, please ask them first." } },
 { id: "report", k: "रिपोर्ट report फाइल_लाग कागदपत्र", w: 2,
-  mr: { i: "वैद्यकीय reports लागत नाहीत, कारण हा औषधोपचार नाही. डॉक्टरांचे उपचार मात्र तसेच चालू ठेवा." },
-  hi: { i: "मेडिकल reports की ज़रूरत नहीं है, क्योंकि यह इलाज नहीं है। डॉक्टर का इलाज वैसे ही जारी रखिए।" },
-  en: { i: "No medical reports are needed, because this is not a treatment. Please continue your doctor's care as it is." } },
-{ id: "sit", k: "बसाव बसव बसावं बैठन बैठना sit_for sitting जमिनीवर खुर्ची कुर्सी chair", w: 2,
-  mr: { i: "Workshop मध्ये सतत बसावं लागत नाही. खुर्चीवर, खाली बसून किंवा झोपून, जसं आरामदायक वाटेल तसं करता येतं." },
-  hi: { i: "Workshop में लगातार बैठना नहीं पड़ता। कुर्सी पर, नीचे बैठकर या लेटकर, जैसे आराम लगे वैसे कर सकते हैं।" },
-  en: { i: "You do not have to sit all the time. You can use a chair, sit on the floor or lie down, whatever is comfortable." } },
+  mr: { i: "नाही, रिपोर्ट लागत नाहीत, कारण हे काही औषधोपचार नाहीत. डॉक्टरांचं जे चालू आहे ते तसंच चालू ठेवा." },
+  hi: { i: "नहीं, रिपोर्ट की ज़रूरत नहीं है, क्योंकि यह कोई इलाज नहीं है। डॉक्टर का जो चल रहा है, उसे वैसे ही चलने दीजिए।" },
+  en: { i: "No, you don't need any reports, because this isn't a medical treatment. Just carry on with whatever your doctor has advised." } },
+{ id: "sit", k: "राहावं_लागत रहावं_लागत sit_all have_to_sit बसाव बसव बसावं बैठन बैठना sit_for sitting जमिनीवर खुर्ची कुर्सी chair", w: 2,
+  mr: { i: "नाही, सारखं बसून राहावं लागत नाही. खुर्चीवर बसा, खाली बसा किंवा आडवं व्हा, तुम्हाला बरं वाटेल तसं." },
+  hi: { i: "नहीं, लगातार बैठे रहना नहीं पड़ता। कुर्सी पर बैठिए, नीचे बैठिए या लेट जाइए, जैसे आपको आराम लगे।" },
+  en: { i: "No, you don't have to sit the whole time. Use a chair, sit on the floor or lie down, whatever feels comfortable." } },
 { id: "diff", k: "फरक अंतर चांगलं_की चांगली_की चांगला_की अच्छा_है_या difference वेगळ_काय कोणता_चांगला कौन_सा_अच्छा which_is_better better ऑनलाइन_की ऑनलाइन_किंवा ऑनलाइन_या farak", w: 2.3,
-  mr: { i: "संस्कार दोन्हींत तेच आहेत; मातृत्व उत्सव आणि नंदोत्सव मात्र फक्त प्रत्यक्ष workshop मध्ये होतात. तुमच्या शहरात workshop असेल तर ती करा, नाहीतर ऑनलाइन कोर्स चांगला. तारखा सांगू का?", },
-  hi: { i: "संस्कार दोनों में वही हैं; मातृत्व उत्सव और नंदोत्सव सिर्फ़ प्रत्यक्ष workshop में होते हैं। आपके शहर में workshop हो तो वह कीजिए, नहीं तो ऑनलाइन कोर्स अच्छा है। तारीखें बताऊँ?" },
-  en: { i: "The sanskars are the same in both, but the motherhood celebrations happen only in the in-person workshop. If there is one in your city, take that; otherwise the online course is good. Shall I tell you the dates?" }, next: "workshop" },
+  mr: { i: "दोन्हीकडे संस्कार तेच आहेत. फक्त मातृत्व उत्सव आणि नंदोत्सव वर्कशॉपमध्येच होतात. तुमच्या शहरात वर्कशॉप असेल तर तीच करा, नाहीतर ऑनलाइन कोर्सही चांगला आहे. तारखा सांगू का?", },
+  hi: { i: "दोनों में संस्कार वही हैं। बस मातृत्व उत्सव और नंदोत्सव सिर्फ़ वर्कशॉप में होते हैं। आपके शहर में वर्कशॉप हो तो वही कीजिए, नहीं तो ऑनलाइन कोर्स भी अच्छा है। तारीखें बताऊँ?" },
+  en: { i: "The sanskars are the same in both. It's just that the motherhood celebrations only happen at the workshop. If there's one in your city, go for that. Otherwise the online course is good too. Shall I tell you the dates?" }, next: "workshop" },
 { id: "food", k: "जेवण नाश्ता खाना_मिल भोजन lunch breakfast meal राहण्याची राहायची रहने_की stay_there", w: 2.6,
-  mr: { i: "Workshop च्या फीमध्ये दुपारचं शाकाहारी जेवण आणि चहा येतो, आणि बहुतेक ठिकाणी नाश्ताही. राहण्याची सोय फक्त लोणावळ्याच्या निवासी workshop मध्ये आहे." },
-  hi: { i: "Workshop की फीस में दोपहर का शाकाहारी भोजन और चाय शामिल है, और ज़्यादातर जगह नाश्ता भी। रहने की व्यवस्था सिर्फ़ लोनावला की निवासी workshop में है।" },
-  en: { i: "The workshop fee includes a vegetarian lunch and tea, and breakfast at most places. Only the residential workshop in Lonavala includes a stay." } },
+  mr: { i: "वर्कशॉपच्या फीमध्येच दुपारचं शाकाहारी जेवण आणि चहा येतो, बऱ्याच ठिकाणी नाश्ताही असतो. राहायची सोय फक्त लोणावळ्याच्या निवासी वर्कशॉपमध्ये आहे." },
+  hi: { i: "वर्कशॉप की फीस में ही दोपहर का शाकाहारी खाना और चाय आ जाती है, ज़्यादातर जगह नाश्ता भी होता है। रुकने का इंतज़ाम सिर्फ़ लोनावला की रेज़िडेंशियल वर्कशॉप में है।" },
+  en: { i: "A vegetarian lunch and tea are included in the workshop fee, and at most places breakfast too. Only the residential workshop in Lonavala includes a place to stay." } },
 { id: "langs", k: "कोणत्या_भाषे कौन_सी_भाषा किस_भाषा which_language हिंदी_मध्ये_आहे मराठीत_आहे_का भाषा language", w: 1.6,
-  mr: { i: "Workshop सोप्या हिंदीत असते, आणि पुस्तकं मराठी आणि हिंदीत आहेत. ऑनलाइन कोर्सचं e-book मराठी, हिंदी, इंग्रजी आणि गुजरातीत मिळतं." },
-  hi: { i: "Workshop आसान हिंदी में होती है, और किताबें मराठी और हिंदी में हैं। ऑनलाइन कोर्स की e-book मराठी, हिंदी, अंग्रेज़ी और गुजराती में मिलती है।" },
-  en: { i: "The workshop is in simple Hindi, and the books are in Marathi and Hindi. The online course e-book comes in Marathi, Hindi, English and Gujarati." } },
+  mr: { i: "वर्कशॉप सोप्या हिंदीत असते. पुस्तकं मराठी आणि हिंदीत आहेत. ऑनलाइन कोर्सचं ई-बुक मराठी, हिंदी, इंग्लिश आणि गुजरातीत मिळतं." },
+  hi: { i: "वर्कशॉप आसान हिंदी में होती है। किताबें मराठी और हिंदी में हैं। ऑनलाइन कोर्स की ई-बुक मराठी, हिंदी, इंग्लिश और गुजराती में मिलती है।" },
+  en: { i: "The workshop is in simple Hindi. The books are in Marathi and Hindi. And the e-book with the online course comes in Marathi, Hindi, English and Gujarati." } },
 { id: "abroad", k: "परदेश विदेश abroad overseas usa अमेरिका america dubai दुबई london nri outside_india", w: 2,
-  mr: { i: "हो, परदेशातूनही ऑनलाइन कोर्स आणि live योग वर्ग करता येतात, आणि पैसेही तिथून भरता येतात. अधिक माहिती 9011511119 वर मिळेल." },
-  hi: { i: "हाँ, विदेश से भी ऑनलाइन कोर्स और live योग क्लास कर सकते हैं, और पैसे भी वहीं से भर सकते हैं। ज़्यादा जानकारी 9011511119 पर मिलेगी।" },
-  en: { i: "Yes, you can take the online course and live yoga classes from abroad, and pay from there too. For more, please contact 9011511119." } }
+  mr: { i: "हो, परदेशातूनही ऑनलाइन कोर्स आणि लाइव्ह योग क्लास करता येतो, आणि पैसेही तिथूनच भरता येतात. अजून काही विचारायचं असेल तर 9011511119 वर बोला." },
+  hi: { i: "हाँ, विदेश से भी ऑनलाइन कोर्स और लाइव योग क्लास कर सकते हैं, और पैसे भी वहीं से भर सकते हैं। और कुछ पूछना हो तो 9011511119 पर बात कर लीजिए।" },
+  en: { i: "Yes, you can do the online course and the live yoga classes from abroad, and pay from there too. For anything else, contact us on 9011511119." } }
 ],
 /* read before any topic; the first that fits wins */
 care: [
 { id: "self", k: "आत्महत्या जीव_द्याव जीव_देण मरावस मरून_जाव जगायचं_नाही जगावस_वाटत_नाही मरना_चाहत मर_जाऊ जीना_नहीं suicide kill_myself want_to_die end_my_life don't_want_to_live खुदकुशी",
-  mr: "तुम्ही हे सांगितलंत, बरं केलंत. तुम्ही एकट्या नाही आहात. कृपया आत्ताच जवळच्या माणसाला हाक मारा आणि 14416 वर फोन करा; ही सरकारी मोफत मदत रात्रंदिवस चालू असते. जीवाला लगेच धोका वाटत असेल तर 112 वर फोन करा.",
-  hi: "आपने यह बताया, अच्छा किया। आप अकेले नहीं हैं। कृपया अभी अपने किसी करीबी को बुलाइए और 14416 पर फोन कीजिए; यह सरकारी मुफ़्त मदद दिन-रात चालू रहती है। जान को तुरंत खतरा लगे तो 112 पर फोन कीजिए।",
-  en: "I am glad you told me. You are not alone. Please call someone close to you right now, and phone 14416, a free government helpline open day and night. If you are in immediate danger, call 112." },
+  mr: "तुम्ही मला हे सांगितलंत, बरं केलंत. तुम्ही एकट्या नाही आहात. आत्ताच जवळच्या कुणाला तरी हाक मारा, आणि 14416 वर फोन करा. ही सरकारी मदत मोफत आहे, रात्री-अपरात्री कधीही. जीवाला धोका वाटत असेल तर लगेच 112 वर फोन करा.",
+  hi: "आपने मुझे बताया, अच्छा किया। आप अकेले नहीं हैं। अभी अपने किसी करीबी को पास बुलाइए, और 14416 पर फोन कीजिए। यह सरकारी मदद मुफ़्त है, दिन हो या रात। जान का खतरा लगे तो तुरंत 112 पर फोन कीजिए।",
+  en: "I'm really glad you told me. You're not alone. Please call someone close to you right now, and ring 14416. It's a free government helpline, open day and night. If you're in danger right now, call 112." },
 { id: "danger", k: "रक्तस्राव रक्तस्त्राव रक्त_जात रक्त_येत रक्त_आ खून_आ खून_बह खून_जा ब्लीडिंग ब्लिडिंग bleeding पाणी_गेल पाणी_जात पानी_छूट water_broke waters_broke श्वास_लाग श्वास_घे सांस_नहीं सांस_लेने can't_breathe breathless छातीत छाती_दुख सीने_में chest_pain बेशुद्ध बेहोश faint unconscious हलत_नाही हिल_नहीं हलचाल not_moving no_movement कळा_येत प्रसव_पीड़ा contraction labour_pain labor_pain खूप_दुखत बहुत_दर्द severe_pain झटके fits seizure",
-  mr: "हे ऐकून काळजी वाटली. कृपया वाट बघू नका: आत्ताच आपल्या डॉक्टरांना फोन करा किंवा जवळच्या रुग्णालयात जा, आणि घरच्यांना सोबत घ्या. गाडी लागली तर 112 वर फोन करा.",
-  hi: "यह सुनकर चिंता हुई। कृपया इंतज़ार मत कीजिए: अभी अपने डॉक्टर को फोन कीजिए या पास के अस्पताल जाइए, और घरवालों को साथ लीजिए। गाड़ी चाहिए तो 112 पर फोन कीजिए।",
-  en: "I am concerned to hear that. Please do not wait: call your doctor now or go to the nearest hospital, and take someone with you. If you need an ambulance, call 112." },
+  mr: "अजिबात थांबू नका. आत्ताच तुमच्या डॉक्टरांना फोन करा, किंवा जवळच्या हॉस्पिटलमध्ये जा. घरच्या कुणाला तरी सोबत घ्या. गाडी हवी असेल तर 112 वर फोन करा.",
+  hi: "बिल्कुल इंतज़ार मत कीजिए। अभी अपने डॉक्टर को फोन कीजिए, या पास के अस्पताल चले जाइए। घर से किसी को साथ ले लीजिए। गाड़ी चाहिए तो 112 पर फोन कीजिए।",
+  en: "Please don't wait. Call your doctor now, or go straight to the nearest hospital, and take someone with you. If you need an ambulance, call 112." },
 { id: "loss", k: "बाळ_गमाव बाळ_गेल बाळ_वारल गर्भपात मिसकॅरेज मिसकैरेज मिसकॅरीज miscarriage abortion बच्चा_खो बच्चे_को_खो बच्चा_नहीं_रहा lost_my_baby lost_the_baby lost_our_baby stillb",
-  mr: "हे ऐकून खूप वाईट वाटलं. तुमचं दुःख मोठं आहे, आणि त्याला वेळ द्या. जवळच्या माणसांशी आणि आपल्या डॉक्टरांशी बोला. मनोज सरांशी बोलायचं असेल तर 9011511119 वर फोन करा. काळजी घ्या.",
-  hi: "यह सुनकर बहुत दुःख हुआ। आपका दुःख बड़ा है, उसे समय दीजिए। अपने करीबी लोगों से और अपने डॉक्टर से बात कीजिए। मनोज सर से बात करनी हो तो 9011511119 पर फोन कीजिए। अपना ख़याल रखिए।",
-  en: "I am so sorry to hear this. Your grief is deep, so please give it time. Talk to the people close to you and to your doctor. If you wish to talk to Manoj Sir, please call 9011511119. Take care of yourself." },
+  mr: "ऐकून खूप वाईट वाटलं. हे दुःख खूप मोठं असतं, स्वतःला वेळ द्या. घरच्यांशी बोला, डॉक्टरांशीही बोला. मनोज सरांशी बोलावंसं वाटलं तर 9011511119 वर फोन करा. स्वतःची काळजी घ्या.",
+  hi: "सुनकर बहुत दुख हुआ। यह बहुत बड़ा दुख है, खुद को वक़्त दीजिए। अपनों से बात कीजिए, अपने डॉक्टर से भी। मनोज सर से बात करने का मन हो तो 9011511119 पर फोन कीजिए। अपना ख़याल रखिए।",
+  en: "I'm so, so sorry. This is a huge loss, so give yourself time. Talk to the people close to you, and to your doctor. If you'd like to talk to Manoj Sir, call 9011511119. Please take care of yourself." },
 { id: "abuse", k: "मारहाण मारतो मारतात मारता_है मारते_है छळ पीटता पिटाई beats_me hits_me abuse violence हिंसा",
-  mr: "तुमची सुरक्षितता सगळ्यात आधी. सुरक्षित ठिकाणी जा, विश्वासातल्या माणसाला सांगा आणि 112 वर पोलिसांना फोन करा. महिलांसाठी मदत 181 वरही मिळते.",
-  hi: "आपकी सुरक्षा सबसे पहले है। सुरक्षित जगह जाइए, भरोसे के किसी इंसान को बताइए और 112 पर पुलिस को फोन कीजिए। महिलाओं के लिए मदद 181 पर भी मिलती है।",
-  en: "Your safety comes first. Go somewhere safe, tell someone you trust, and call the police on 112. Help for women is also available on 181." },
+  mr: "सगळ्यात आधी तुमची सुरक्षितता. सुरक्षित ठिकाणी जा, ज्याच्यावर विश्वास आहे त्याला सांगा, आणि 112 वर पोलिसांना फोन करा. महिलांसाठी 181 वरही मदत मिळते.",
+  hi: "सबसे पहले आपकी सुरक्षा। किसी सुरक्षित जगह जाइए, जिस पर भरोसा हो उसे बताइए, और 112 पर पुलिस को फोन कीजिए। महिलाओं के लिए 181 पर भी मदद मिलती है।",
+  en: "Your safety comes first. Go somewhere safe, tell someone you trust, and call the police on 112. Women can also get help on 181." },
 { id: "sex", k: "मुलगा_की मुलगी_की मुलगा_होई मुलगी_होई मुलगा_हो मुलगा_पाहिजे मुलगा_हवा लड़का_या लड़का_हो लड़की_या लड़का_चाहिए बेटा_या बेटी_या बेटा_हो बेटा_चाहिए पुत्र_प्राप्ति boy_or_girl girl_or_boy baby_boy gender लिंग =sex ladka_ya beta_hoga mulga_ki",
-  mr: "बाळाच्या लिंगाबद्दल मी काही सांगत नाही, आणि ते कायद्यानेही चालत नाही. बाळ कोणतंही असो, ते एक सुंदर आशीर्वाद आहे.",
-  hi: "बच्चे के लिंग के बारे में मैं कुछ नहीं बताती, और कानून भी इसकी इजाज़त नहीं देता। बच्चा कोई भी हो, वह एक सुंदर आशीर्वाद है।",
-  en: "I do not say anything about a baby's sex, and the law does not allow it either. Every baby is a beautiful blessing." },
+  mr: "मुलगा की मुलगी, हे मी नाही सांगत, आणि कायद्यानेही ते सांगता येत नाही. बाळ कोणतंही असो, आशीर्वादच आहे.",
+  hi: "लड़का है या लड़की, यह मैं नहीं बताती, और कानून में भी इसकी इजाज़त नहीं है। बच्चा कोई भी हो, आशीर्वाद ही है।",
+  en: "I can't say anything about whether it's a boy or a girl, and the law doesn't allow it either. Every baby is a blessing." },
 { id: "promise", k: "गॅरंटी गारंटी guarantee खात्री नॉर्मल_डिलि नॉर्मल_डिलिव्हरी normal_delivery हुशार_होई intelligent_baby होशियार_होगा फायदा_होईलच pakka_hoga will_i_get_pregnant गर्भधारणा_होईल गर्भ_ठहर",
-  mr: "अशी कुठलीही खात्री मी देऊ शकत नाही. गर्भसंस्कार हा मनाला शांतता आणि बाळाशी प्रेमाचं नातं देणारा अनुभव आहे. प्रसूती आणि तब्येतीबद्दल आपल्या डॉक्टरांशी बोला.",
-  hi: "ऐसी कोई गारंटी मैं नहीं दे सकती। गर्भ संस्कार मन को शांति और बच्चे से प्रेम का रिश्ता देने वाला अनुभव है। प्रसव और सेहत के बारे में अपने डॉक्टर से बात कीजिए।",
-  en: "I cannot promise any such result. Garbh Sanskar is an experience that brings calm and a loving bond with your baby. For delivery and health, please talk to your doctor." },
+  mr: "अशी खात्री मी नाही देऊ शकत. गर्भसंस्कारामुळे मन शांत होतं आणि बाळाशी प्रेमाचं नातं जुळतं, असा हा अनुभव आहे. डिलिव्हरी आणि तब्येतीबद्दल तुमच्या डॉक्टरांशीच बोला.",
+  hi: "ऐसी गारंटी मैं नहीं दे सकती। गर्भ संस्कार मन को शांत करने और बच्चे से प्यार का रिश्ता जोड़ने का अनुभव है। डिलीवरी और सेहत के बारे में अपने डॉक्टर से ही बात कीजिए।",
+  en: "I can't promise anything like that. What Garbh Sanskar gives you is some calm, and a loving bond with your baby. For delivery and health, please talk to your doctor." },
 { id: "medical", k: "दुखत दुखतंय दुखण दर्द pain ache ताप_आ ताप_ये बुखार fever उलट उल्टी उलटी मळमळ मतली vomit nausea चक्कर dizzy औषध दवा दवाई गोळी गोळ्या medicine tablet सूज सूजन swelling =bp बीपी blood_pressure शुगर =sugar diabetes मधुमेह थायरॉ थाइरॉइड thyroid इन्फेक्शन infection सोनोग्राफी sonography scan काय_खाव काय_खाऊ क्या_खाऊ क्या_खान what_should_i_eat what_to_eat डाएट diet आहार_काय आजार बीमारी disease treatment_for उपचार_काय ऑपरेशन सिझेरियन सिजेरियन cesarean c_section पित्त ॲसिडिटी acidity झोप_येत_नाही नींद_नहीं",
-  mr: "मी डॉक्टर नाही, म्हणून तब्येत, औषध किंवा आहार याबद्दल सल्ला देत नाही. कृपया आपल्या डॉक्टरांशी बोला, आणि त्रास जास्त वाटला तर लगेच रुग्णालयात जा. काळजी घ्या.",
-  hi: "मैं डॉक्टर नहीं हूँ, इसलिए सेहत, दवा या आहार के बारे में सलाह नहीं देती। कृपया अपने डॉक्टर से बात कीजिए, और तकलीफ़ ज़्यादा लगे तो तुरंत अस्पताल जाइए। अपना ख़याल रखिए।",
-  en: "I am not a doctor, so I do not advise on health, medicine or food. Please talk to your doctor, and if it feels serious, go to a hospital straight away. Take care." },
+  mr: "मी डॉक्टर नाही, त्यामुळे तब्येत, औषधं किंवा खाण्यापिण्याबद्दल मी काही सांगणार नाही. तुमच्या डॉक्टरांशी बोला. त्रास जास्त वाटत असेल तर लगेच हॉस्पिटलमध्ये जा. काळजी घ्या.",
+  hi: "मैं डॉक्टर नहीं हूँ, इसलिए तबीयत, दवा या खाने-पीने के बारे में सलाह नहीं दूँगी। अपने डॉक्टर से बात कीजिए। तकलीफ़ ज़्यादा लगे तो तुरंत अस्पताल जाइए। अपना ख़याल रखिए।",
+  en: "I'm not a doctor, so I won't advise you on health, medicine or food. Please talk to your doctor. And if it feels serious, go to a hospital straight away. Take care." },
 { id: "private", k: "ओटीपी =otp पासवर्ड password क्रेडिट_कार्ड credit_card debit_card बँक_खात",
-  mr: "OTP, पासवर्ड किंवा बँकेची माहिती मला किंवा कोणालाही सांगू नका. मी पैसे घेत नाही. पैसे भरण्याबद्दल 9011511119 वर विचारा.",
-  hi: "OTP, पासवर्ड या बैंक की जानकारी मुझे या किसी को भी मत बताइए। मैं पैसे नहीं लेती। पैसे भरने के बारे में 9011511119 पर पूछिए।",
-  en: "Please do not share an OTP, password or bank details with me or anyone. I do not take payments. For payment questions please call 9011511119." }
+  mr: "OTP, पासवर्ड, बँकेची माहिती, हे मला किंवा कुणालाच सांगू नका. मी पैसे घेत नाही. पैसे कसे भरायचे ते 9011511119 वर विचारा.",
+  hi: "OTP, पासवर्ड, बैंक की जानकारी, यह मुझे या किसी को भी मत बताइए। मैं पैसे नहीं लेती। पैसे कैसे भरने हैं, यह 9011511119 पर पूछ लीजिए।",
+  en: "Please don't share an OTP, a password or bank details with me, or with anyone. I don't take payments. If you have a question about paying, call 9011511119." }
 ],
 small: [
 { id: "expecting", k: "मी_गर्भवती गर्भवती_आहे मला_दिवस_गेले प्रेग्नंट_आहे प्रेग्नेंट_हूँ गर्भवती_हूँ बाळ_येणार i_am_pregnant i'm_pregnant im_pregnant we_are_expecting मैं_प्रेग्नेंट मी_प्रेग्नंट महिना_चालू_आहे महीना_चल pregnant_hu pregnant_hoon pregnant_ahe", set: "pregnant",
-  mr: "अरे वा, मनापासून अभिनंदन! हा खूप सुंदर काळ आहे. गर्भसंस्काराच्या कोर्सबद्दल सांगू का?", hi: "अरे वाह, दिल से बधाई! यह बहुत सुंदर समय है। क्या मैं गर्भ संस्कार के कोर्स के बारे में बताऊँ?", en: "How wonderful, heartfelt congratulations! This is a beautiful time. Shall I tell you about the Garbh Sanskar courses?", next: "course" },
-{ id: "bye", k: "=बाय बाय_बाय ठेवते ठेवतो निघते निघतो येते_मी येतो_मी चला_येत चलती_हूँ चलता_हूँ अलविदा फिर_मिल goodbye =bye bye_bye see_you जय_श्री_कृष्ण jai_shri_krishna", bye: true },
+  mr: "अरे वा, अभिनंदन! किती छान बातमी दिलीत. आमच्या गर्भसंस्काराच्या कोर्सबद्दल सांगू का?", hi: "अरे वाह, बहुत-बहुत बधाई! कितनी अच्छी खबर सुनाई। हमारे गर्भ संस्कार के कोर्स के बारे में बताऊँ?", en: "Oh, congratulations! That's wonderful news. Shall I tell you about our Garbh Sanskar courses?", next: "course" },
+{ id: "bye", k: "=बाय बाय_बाय ठेवते ठेवतो निघते निघतो येते_मी येतो_मी चला_येत चलती_हूँ चलता_हूँ अलविदा फिर_मिल goodbye =bye bye_bye see_you जय_श्री_कृष्ण jai_shri_krishna बस_एवढ बस_इतक एवढंच_विचार इतकंच_विचार बस_इतना इतना_ही_पूछ that's_all thats_all that_is_all nothing_else", bye: true },
 { id: "ai", k: "खरी_माणूस माणूस_आहेस असली_हो इंसान_हो रोबोट robot are_you_real are_you_human are_you_an_ai =ai =एआय",
-  mr: "मी ऐश्वर्या, मनोज सरांची AI सहायिका. मी माणूस नाही, आणि माझा चेहराही कल्पनेतून बनवला आहे. पण तुम्हाला मदत करायला मला मनापासून आवडतं.", hi: "मैं ऐश्वर्या, मनोज सर की AI सहायिका हूँ। मैं इंसान नहीं हूँ, और मेरा चेहरा भी कल्पना से बनाया गया है। पर आपकी मदद करना मुझे दिल से अच्छा लगता है।", en: "I am Aishwarya, Manoj Sir's AI assistant. I am not a person, and my face is imaginary too. But I truly enjoy helping you." },
+  mr: "नाही, मी खरी माणूस नाही. मी ऐश्वर्या, मनोज सरांची AI असिस्टंट. माझा चेहराही कॉम्प्युटरवर बनवलेला आहे. पण तुमच्याशी बोलायला मला आवडतं.", hi: "नहीं, मैं इंसान नहीं हूँ। मैं ऐश्वर्या हूँ, मनोज सर की AI असिस्टेंट। मेरा चेहरा भी कंप्यूटर पर बना है। पर आपसे बात करना मुझे अच्छा लगता है।", en: "No, I'm not a real person. I'm Aishwarya, Manoj Sir's AI assistant. Even my face was made on a computer. But I do love chatting with you." },
 { id: "who", k: "कोण_आहेस तू_कोण तुम्ही_कोण तुझं_नाव तुझ_नाव तुमचं_नाव तुमच_नाव आप_कौन तुम_कौन तुम्हारा_नाम आपका_नाम who_are_you your_name kon_ahes tumhara_naam aap_kaun",
-  mr: "मी ऐश्वर्या, मनोज सरांची AI सहायिका. गर्भसंस्कार, रेकी, workshop किंवा पुस्तकांबद्दल मला विचारा.", hi: "मैं ऐश्वर्या, मनोज सर की AI सहायिका हूँ। गर्भ संस्कार, रेकी, workshop या किताबों के बारे में मुझसे पूछिए।", en: "I am Aishwarya, Manoj Sir's AI assistant. Ask me about Garbh Sanskar, Reiki, workshops or the books." },
+  mr: "मी ऐश्वर्या, मनोज सरांची AI असिस्टंट. गर्भसंस्कार, रेकी, वर्कशॉप, पुस्तकं, काहीही विचारा.", hi: "मैं ऐश्वर्या हूँ, मनोज सर की AI असिस्टेंट। गर्भ संस्कार, रेकी, वर्कशॉप, किताबें, कुछ भी पूछिए।", en: "I'm Aishwarya, Manoj Sir's AI assistant. Ask me anything about Garbh Sanskar, Reiki, our workshops or the books." },
 { id: "can", k: "काय_करू_शकत काय_येत काय_सांगू_शकत मदत_कर क्या_कर_सकत मदद what_can_you help_me =help =मदत",
-  mr: "मी गर्भसंस्कार कोर्स, workshop च्या तारखा, योग वर्ग, रेकी, पुस्तकं, फी आणि पत्ता याबद्दल सांगू शकते. काय जाणून घ्यायचं आहे?", hi: "मैं गर्भ संस्कार कोर्स, workshop की तारीखें, योग क्लास, रेकी, किताबें, फीस और पते के बारे में बता सकती हूँ। क्या जानना चाहेंगे?", en: "I can tell you about the Garbh Sanskar courses, workshop dates, yoga classes, Reiki, books, fees and our address. What would you like to know?" },
+  mr: "गर्भसंस्काराचे कोर्स, वर्कशॉपच्या तारखा, योग क्लास, रेकी, पुस्तकं, फी, पत्ता, हे सगळं मी सांगू शकते. काय सांगू?", hi: "गर्भ संस्कार के कोर्स, वर्कशॉप की तारीखें, योग क्लास, रेकी, किताबें, फीस, पता, यह सब मैं बता सकती हूँ। क्या बताऊँ?", en: "I can tell you about our Garbh Sanskar courses, workshop dates, yoga classes, Reiki, the books, fees and where we are. What would you like to know?" },
 { id: "how", k: "कशी_आहेस कसे_आहात कशी_आहात कैसी_हो कैसी_हैं कैसे_हैं कैसे_हो how_are_you kashi_ahes kaisi_ho",
-  mr: "मी अगदी छान आहे, धन्यवाद! तुमच्याशी बोलून आनंद झाला. तुम्हाला काय जाणून घ्यायचं आहे?", hi: "मैं बिल्कुल ठीक हूँ, धन्यवाद! आपसे बात करके अच्छा लगा। आप क्या जानना चाहेंगे?", en: "I am very well, thank you! It is lovely to talk to you. What would you like to know?" },
+  mr: "मी एकदम मस्त! तुम्ही विचारलंत, छान वाटलं. बोला, काय सांगू?", hi: "मैं एकदम बढ़िया! आपने पूछा, अच्छा लगा। बताइए, क्या जानना है?", en: "I'm great, thanks for asking! What can I tell you?" },
 { id: "count", k: "किती_पालक किती_विद्यार्थी किती_लोक कितने_लोग how_many_people how_many_parents how_many_students",
-  mr: "हा आकडा माझ्याकडे पक्का नाही, म्हणून अंदाज सांगत नाही. कार्यालयात विचारा: 9011511119.", hi: "यह आँकड़ा मेरे पास पक्का नहीं है, इसलिए अंदाज़ा नहीं बताती। कार्यालय में पूछिए: 9011511119।", en: "I do not have a confirmed number, so I will not guess. Please ask the office on 9011511119." },
+  mr: "नक्की आकडा मला माहीत नाही, आणि उगाच अंदाजाने सांगत नाही. ऑफिसमध्ये विचारा, 9011511119 वर.", hi: "सही आँकड़ा मुझे नहीं पता, और अंदाज़े से बताऊँगी नहीं। ऑफिस में पूछ लीजिए, 9011511119 पर।", en: "I don't know the exact number, and I'd rather not guess. You can ask the office on 9011511119." },
 { id: "extra", k: "लेख_लिह निबंध भाषण_लिह भाषांतर अनुवाद translate essay write_an_article कविता_ =कविता विनोद_सांग चुटकुला joke आठवण_कर याद_दिला remind",
-  mr: "हे मला इथे जमत नाही. मी गर्भसंस्कार, रेकी, workshop आणि पुस्तकांबद्दल नक्की सांगू शकते.", hi: "यह मैं यहाँ नहीं कर सकती। गर्भ संस्कार, रेकी, workshop और किताबों के बारे में ज़रूर बता सकती हूँ।", en: "I cannot do that here. I can certainly tell you about Garbh Sanskar, Reiki, workshops and the books." },
+  mr: "हे काही मला जमत नाही. पण गर्भसंस्कार, रेकी, वर्कशॉप किंवा पुस्तकांबद्दल विचारा, ते नक्की सांगेन.", hi: "यह तो मुझसे नहीं होगा। पर गर्भ संस्कार, रेकी, वर्कशॉप या किताबों के बारे में पूछिए, वो ज़रूर बताऊँगी।", en: "That's not something I can do. But ask me about Garbh Sanskar, Reiki, workshops or the books, and I'm happy to help." },
 { id: "thanks", k: "धन्यवाद आभार थँक थैंक शुक्रिया thank =thx dhanyavad", weak: true,
-  mr: "तुमचंही मनापासून आभार! अजून काही विचारायचं असेल तर सांगा.", hi: "आपका भी दिल से आभार! कुछ और पूछना हो तो बताइए।", en: "Thank you too, from my heart! Do ask if there is anything else." },
+  mr: "अहो, थँक्यू काय त्यात! अजून काही विचारायचं असेल तर सांगा.", hi: "अरे, इसमें थैंक्यू कैसा! और कुछ पूछना हो तो बताइए।", en: "You're most welcome! Anything else, just ask." },
 { id: "hello", k: "नमस्क नमस्ते नमस्त प्रणाम राम_राम हॅलो हैलो हेलो =हाय hello =hi =hey namaste namaskar good_morning शुभ_प्रभात", weak: true,
-  mr: "नमस्कार! मी ऐश्वर्या. गर्भसंस्कार, रेकी किंवा workshop बद्दल काय जाणून घ्यायचं आहे?", hi: "नमस्ते! मैं ऐश्वर्या हूँ। गर्भ संस्कार, रेकी या workshop के बारे में क्या जानना चाहेंगे?", en: "Namaste! I am Aishwarya. What would you like to know about Garbh Sanskar, Reiki or our workshops?" }
+  mr: "नमस्कार! मी ऐश्वर्या. बोला, काय माहिती हवी आहे?", hi: "नमस्ते! मैं ऐश्वर्या हूँ। बताइए, क्या जानना है?", en: "Namaste! I'm Aishwarya. What can I help you with?" }
 ],
 yes: "=हो =होय =हाँ =हां =हा =जी =yes =yeah =ok =okay =ओके =सांग =सांगा =बताओ =बताइए =बताइये =sure =please =haan =ho नक्की चालेल ज़रूर जरूर go_ahead tell_me =ठीक",
-no: "=नाही =नको =नहीं =no =nope =nahi =nako नको_आहे not_now =बस",
+no: "=नाही =नको =नहीं कुछ_नहीं काही_नाही =no =nope =nahi =nako नको_आहे not_now =बस",
 say: {
- mr: { unknown: "ही माहिती माझ्याकडे नाही, म्हणून अंदाज सांगत नाही. गर्भसंस्कारासाठी 9011511119 आणि रेकी किंवा कृष्णयोगसाठी 9370910900 वर विचारा.", no: "ठीक आहे. अजून काही विचारायचं असेल तर सांगा.", bye: "तुमच्याशी बोलून आनंद झाला, तुमचा दिवस छान जावो. जय श्री कृष्ण.", byeBaby: "तुमच्या या सुंदर गर्भावस्थेसाठी तुम्हाला खूप खूप शुभेच्छा, तुमच्या बाळाला अनेक आशीर्वाद. जय श्री कृष्ण.", byeSad: "काळजी घ्या. जय श्री कृष्ण.",
-   live: (n, f) => `Website वर आत्ता ${n} ची फी अशी आहे: ${f}. पैसे भरण्याआधी एकदा website वर बघून घ्या.`, gone: (n) => `${n} आत्ता website वर दिसत नाही, म्हणून चालू आहे का ते कार्यालयात विचारा: 9011511119.`, rs: "रुपये", one: "एकटी", two: "जोडपं" },
- hi: { unknown: "यह जानकारी मेरे पास नहीं है, इसलिए अंदाज़ा नहीं बताती। गर्भ संस्कार के लिए 9011511119 और रेकी या कृष्णयोग के लिए 9370910900 पर पूछिए।", no: "ठीक है। कुछ और पूछना हो तो बताइए।", bye: "आपसे बात करके बहुत अच्छा लगा, आपका दिन शुभ हो। जय श्री कृष्ण।", byeBaby: "आपकी इस सुंदर गर्भावस्था के लिए आपको बहुत-बहुत शुभकामनाएँ, आपके बच्चे को अनेकों आशीर्वाद। जय श्री कृष्ण।", byeSad: "अपना ख़याल रखिए। जय श्री कृष्ण।",
-   live: (n, f) => `Website पर अभी ${n} की फीस यह है: ${f}। पैसे भरने से पहले एक बार website पर देख लीजिए।`, gone: (n) => `${n} अभी website पर नहीं दिख रहा है, इसलिए चालू है या नहीं, यह कार्यालय में पूछिए: 9011511119।`, rs: "रुपये", one: "अकेले", two: "दंपति" },
- en: { unknown: "I do not have that information, so I will not guess. Please ask on 9011511119 for Garbh Sanskar, or 9370910900 for Reiki and KrishnYog.", no: "All right. Do ask if there is anything else.", bye: "It was lovely talking to you. Have a beautiful day. Jai Shri Krishna.", byeBaby: "Many good wishes to you for this beautiful pregnancy, and many blessings to your baby. Jai Shri Krishna.", byeSad: "Please take care. Jai Shri Krishna.",
-   live: (n, f) => `The website now shows these fees for ${n}: ${f}. Please check the website once before you pay.`, gone: (n) => `${n} is not on the website at the moment, so please ask the office whether it is running: 9011511119.`, rs: "rupees", one: "one person", two: "a couple" }
+ mr: { unknown: "हे मला नक्की माहीत नाही, आणि चुकीचं सांगायचं नाही. गर्भसंस्काराबद्दल 9011511119 वर विचारा, रेकी किंवा कृष्णयोगबद्दल 9370910900 वर.", no: "बरं, काही हरकत नाही. अजून काही विचारायचं असेल तर सांगा.", bye: "तुमच्याशी बोलून खूप छान वाटलं, मनापासून धन्यवाद! पुन्हा काही विचारावंसं वाटलं तर नक्की या, मी इथेच आहे. असेच जोडलेले राहा. तुम्हाला खूप खूप शुभेच्छा. जय श्री कृष्ण!", byeBaby: "तुमच्याशी बोलून खूप छान वाटलं, मनापासून धन्यवाद! स्वतःची आणि बाळाची काळजी घ्या. काहीही विचारावंसं वाटलं तर पुन्हा नक्की या, आणि असेच जोडलेले राहा. तुम्हाला खूप शुभेच्छा, आणि बाळाला खूप खूप आशीर्वाद. जय श्री कृष्ण!", byeSad: "काळजी घ्या. जय श्री कृष्ण.",
+   live: (n, f) => `वेबसाइटवर आत्ता ${n}ची फी अशी आहे: ${f}. पैसे भरण्याआधी एकदा तिथे बघून घ्या.`, gone: (n) => `${n} आत्ता वेबसाइटवर दिसत नाहीये. चालू आहे का ते 9011511119 वर विचारा.`, rs: "रुपये", one: "एकटी", two: "जोडपं" },
+ hi: { unknown: "यह मुझे पक्का नहीं पता, और मैं गलत नहीं बताना चाहती। गर्भ संस्कार के बारे में 9011511119 पर पूछ लीजिए, रेकी या कृष्णयोग के बारे में 9370910900 पर।", no: "ठीक है, कोई बात नहीं। और कुछ पूछना हो तो बताइए।", bye: "आपसे बात करके बहुत अच्छा लगा, दिल से धन्यवाद! फिर कोई सवाल मन में आए, तो बेझिझक चले आइए, मैं यहीं मिलूँगी। ऐसे ही जुड़े रहिए। आपको ढेर सारी शुभकामनाएँ। जय श्री कृष्ण!", byeBaby: "आपसे बात करके बहुत अच्छा लगा, दिल से धन्यवाद! अपना और बच्चे का ख़याल रखिए। कुछ भी पूछना हो तो फिर ज़रूर आइए, और ऐसे ही जुड़े रहिए। आपको ढेर सारी शुभकामनाएँ, और बच्चे को बहुत सारा आशीर्वाद। जय श्री कृष्ण!", byeSad: "अपना ख़याल रखिए। जय श्री कृष्ण।",
+   live: (n, f) => `वेबसाइट पर अभी ${n} की फीस यह है: ${f}। पैसे भरने से पहले एक बार वहाँ देख लीजिए।`, gone: (n) => `${n} अभी वेबसाइट पर नहीं दिख रहा। चालू है या नहीं, यह 9011511119 पर पूछ लीजिए।`, rs: "रुपये", one: "अकेले", two: "दंपति" },
+ en: { unknown: "I'm not sure about that one, and I don't want to tell you something wrong. For Garbh Sanskar, call 9011511119. For Reiki or KrishnYog, it's 9370910900.", no: "No problem. If there's anything else, just ask.", bye: "It's been lovely talking to you, thank you so much! If another question comes up, just come back, I'll be right here. Let's stay in touch. Wishing you all the very best. Jai Shri Krishna!", byeBaby: "It's been lovely talking to you, thank you so much! Take good care of yourself and the baby. Come back any time you have a question, and let's stay in touch. All my good wishes to you, and lots of blessings to your little one. Jai Shri Krishna!", byeSad: "Please take care. Jai Shri Krishna.",
+   live: (n, f) => `Right now the website shows this fee for ${n}: ${f}. Do check there once before you pay.`, gone: (n) => `${n} isn't on the website at the moment. Please call 9011511119 to check if it's still running.`, rs: "rupees", one: "one person", two: "a couple" }
 },
 /* workshops: dates and fees as on 31 December 2026; the website's own dates win when it can be read, and past ones are never offered */
 cities: [
@@ -822,6 +892,48 @@ chips: {
  hi: ["गर्भ संस्कार क्या है?", "ऑनलाइन कोर्स", "अगली workshop कब है?", "workshop में क्या होता है?", "योग क्लास का समय", "रेकी क्या है?", "किताबें", "पता क्या है?", "फोन नंबर"],
  en: ["What is Garbh Sanskar?", "Online course", "When is the next workshop?", "What is in the workshop?", "Yoga class timing", "What is Reiki?", "Books", "Your address", "Phone number"]
 }
+};
+
+</script>
+<script>
+/* ready questions: q[id] = [the question in mr, hi, en, gu]; the button shows the follow-ups of the last answer first (rel), then the common ones (start) */
+window.JAWAB.ask = {
+  q: {
+    "+c": ["यात काय काय असतं?", "इसमें क्या-क्या होता है?", "What's included?", "એમાં શું શું હોય છે?"],
+    "+f": ["फी किती आहे?", "फीस कितनी है?", "How much is the fee?", "ફી કેટલી છે?"],
+    "+d": ["हे कधी असतं?", "यह कब होता है?", "When is it?", "આ ક્યારે હોય છે?"],
+    "+e": ["नाव कसं नोंदवायचं?", "जॉइन कैसे करना है?", "How do I join?", "કેવી રીતે જોડાવું?"],
+    garbh: ["गर्भसंस्कार म्हणजे काय?", "गर्भ संस्कार क्या होता है?", "What is Garbh Sanskar?", "ગર્ભ સંસ્કાર એટલે શું?"],
+    month: ["कितव्या महिन्यापासून सुरू करायचं?", "कौन से महीने से शुरू करना चाहिए?", "Which month should I start in?", "કયા મહિનાથી શરૂ કરવું?"],
+    course: ["तुमचे कोणते कोर्स आहेत?", "आपके कौन से कोर्स हैं?", "What courses do you have?", "તમારા કયા કોર્સ છે?"],
+    online: ["21 दिवसांचा ऑनलाइन कोर्स कसा आहे?", "21 दिन का ऑनलाइन कोर्स कैसा है?", "What is the 21-day online course?", "21 દિવસનો ઓનલાઇન કોર્સ કેવો છે?"],
+    live: ["लाइव्ह कार्यक्रमात काय असतं?", "लाइव प्रोग्राम में क्या होता है?", "What is in the live programme?", "લાઇવ પ્રોગ્રામમાં શું હોય છે?"],
+    yoga: ["योग क्लास किती वाजता असतो?", "योग क्लास कितने बजे होती है?", "What time is the yoga class?", "યોગ ક્લાસ કેટલા વાગે હોય છે?"],
+    next: ["पुढची वर्कशॉप कुठे आणि कधी आहे?", "अगली वर्कशॉप कहाँ और कब है?", "When is the next workshop?", "હવે પછીની વર્કશોપ ક્યારે છે?"],
+    inside: ["वर्कशॉपमध्ये काय काय असतं?", "वर्कशॉप में क्या-क्या होता है?", "What happens in the workshop?", "વર્કશોપમાં શું શું હોય છે?"],
+    husband: ["नवऱ्याने यायलाच हवं का?", "क्या पति का आना ज़रूरी है?", "Does my husband have to come?", "પતિએ આવવું જરૂરી છે?"],
+    diff: ["ऑनलाइन कोर्स चांगला की वर्कशॉप?", "ऑनलाइन कोर्स अच्छा है या वर्कशॉप?", "Which is better, online or the workshop?", "ઓનલાઇન કોર્સ સારો કે વર્કશોપ?"],
+    sit: ["सारखं बसून राहावं लागतं का?", "क्या लगातार बैठना पड़ता है?", "Do I have to sit all day?", "શું સતત બેસી રહેવું પડે?"],
+    food: ["जेवणाची आणि राहायची सोय आहे का?", "खाना और रहने की सुविधा है क्या?", "Are lunch and stay included?", "જમવાની અને રહેવાની સગવડ છે?"],
+    report: ["मेडिकल रिपोर्ट लागतात का?", "क्या मेडिकल रिपोर्ट चाहिए?", "Do I need medical reports?", "મેડિકલ રિપોર્ટ જોઈએ?"],
+    beej: ["बाळाचं प्लॅनिंग करतोय, आमच्यासाठी काय आहे?", "बच्चे की प्लानिंग कर रहे हैं, हमारे लिए क्या है?", "We are planning a baby. What do you have for us?", "બાળકનું પ્લાનિંગ કરીએ છીએ, અમારા માટે શું છે?"],
+    langs: ["हे कोणत्या भाषेत असतं?", "यह किस भाषा में होता है?", "Which language is it in?", "આ કઈ ભાષામાં હોય છે?"],
+    abroad: ["परदेशातून करता येईल का?", "क्या विदेश से कर सकते हैं?", "Can I join from abroad?", "વિદેશથી કરી શકાય?"],
+    reiki: ["रेकी म्हणजे काय?", "रेकी क्या है?", "What is Reiki?", "રેકી એટલે શું?"],
+    reiki3: ["लेव्हल 3 मध्ये काय आहे?", "लेवल 3 में क्या है?", "What is Level 3?", "લેવલ 3માં શું છે?"],
+    master: ["रेकी मास्टर कसं व्हायचं?", "रेकी मास्टर कैसे बनें?", "How do I become a Reiki Master?", "રેકી માસ્ટર કેવી રીતે બનાય?"],
+    cord: ["कॉर्ड कटिंग म्हणजे काय?", "कॉर्ड कटिंग क्या है?", "What is cord cutting?", "કોર્ડ કટિંગ એટલે શું?"],
+    heal: ["मोफत ध्यान कुठे मिळेल?", "मुफ़्त ध्यान कहाँ मिलेगा?", "Is there a free meditation?", "મફત ધ્યાન ક્યાં મળશે?"],
+    free: ["तुमचं ॲप आहे का?", "क्या आपका ऐप है?", "Do you have an app?", "તમારી ઍપ છે?"],
+    book: ["पुस्तक कसं मागवायचं?", "किताब कैसे मँगवाएँ?", "How do I order the book?", "પુસ્તક કેવી રીતે મંગાવવું?"],
+    ttt: ["मला टीचर व्हायचं आहे", "मुझे टीचर बनना है", "I want to become a teacher", "મારે ટીચર બનવું છે"],
+    manoj: ["मनोज सर कोण आहेत?", "मनोज सर कौन हैं?", "Who is Manoj Sir?", "મનોજ સર કોણ છે?"],
+    address: ["तुमचं ऑफिस कुठे आहे?", "आपका ऑफिस कहाँ है?", "Where is your office?", "તમારી ઓફિસ ક્યાં છે?"],
+    contact: ["फोन नंबर द्या", "फोन नंबर दीजिए", "What is your phone number?", "ફોન નંબર આપો"],
+    bye: ["बस, एवढंच विचारायचं होतं", "बस, इतना ही पूछना था", "That's all, thank you", "બસ, આટલું જ પૂછવું હતું"]
+  },
+  start: ["garbh", "month", "course", "next", "yoga", "husband", "beej", "reiki", "free", "book", "address", "contact"],
+  rel: { garbh: ["month", "course", "husband"], abhimanyu: ["garbh", "manoj"], course: ["online", "live", "next", "diff"], online: ["diff", "langs"], live: ["yoga", "online"], yoga: ["live"], webinar: ["course"], beej: ["garbh", "online"], ttt: ["reiki"], workshop: ["inside", "husband", "food", "sit"], book: ["langs", "online"], reiki: ["reiki3", "heal"], reiki3: ["reiki", "master"], master: ["reiki"], cord: ["heal"], heal: ["reiki", "cord"], syj: ["reiki"], free: ["course"], refund: ["contact"], address: ["contact"], contact: ["address"], manoj: ["garbh", "reiki", "book"], krishnyog: ["garbh", "reiki"], husband: ["next", "inside", "food"], month: ["course", "yoga"], report: ["month", "course"], sit: ["inside", "food"], diff: ["online", "next"], food: ["next", "inside"], langs: ["online", "book"], abroad: ["online", "yoga"] }
 };
 
 </script>
@@ -860,59 +972,68 @@ chips: {
     if (s) for (const w of s.items) if (w.key.startsWith("workshop:") && !known.has(w.key.toLowerCase()) && !w.held && w.dates.length) all.push({ key: w.key, k: w.name.replace(/\s+/g, " "), dates: w.dates, fees: [], rates: w.fees, fresh: true, mr: [w.name, ""], hi: [w.name, ""], en: [w.name, ""] });
     return all.map((c) => ({ ...c, open: c.dates.length > 0 && c.dates[0] >= today() })).sort((a, b) => (a.dates[0] || "9").localeCompare(b.dates[0] || "9"));
   }
-  const cost = (c, l) => (c.rates ? c.rates.map(([t, p]) => (t ? t + " " : "") + rs(p, l)).join(", ") : c.fees.length ? { mr: `एकटी ${rs(c.fees[0], l)}, जोडपं ${rs(c.fees[1], l)}`, hi: `अकेले ${rs(c.fees[0], l)}, दंपति ${rs(c.fees[1], l)}`, en: `${rs(c.fees[0], l)} for one person, ${rs(c.fees[1], l)} for a couple` }[l] : "");
+  const cost = (c, l) => (c.rates ? c.rates.map(([t, p]) => (t ? t + " " : "") + rs(p, l)).join(", ") : c.fees.length ? { mr: `एकटीसाठी ${rs(c.fees[0], l)}, जोडप्यासाठी ${rs(c.fees[1], l)}`, hi: `अकेले के लिए ${rs(c.fees[0], l)}, पति-पत्नी के लिए ${rs(c.fees[1], l)}`, en: `${rs(c.fees[0], l)} for one person, ${rs(c.fees[1], l)} for a couple`, gu: `એકલા માટે ${rs(c.fees[0], l)}, પતિ-પત્ની માટે ${rs(c.fees[1], l)}` }[l] : "");
+  /* "in Pune", as each language says it */
+  const AT = { nashik: ["नाशिकला", "नाशिक में", "Nashik", "નાસિકમાં"], pune: ["पुण्यात", "पुणे में", "Pune", "પુણેમાં"], thane: ["ठाण्यात", "ठाणे में", "Thane", "ઠાણેમાં"], lonavala: ["लोणावळ्यात निवासी", "लोनावला में रेज़िडेंशियल", "residential Lonavala", "લોનાવાલામાં રેસિડેન્શિયલ"], nanded: ["नांदेडला", "नांदेड में", "Nanded", "નાંદેડમાં"], delhi: ["दिल्लीत", "दिल्ली में", "Delhi", "દિલ્હીમાં"], nagpur: ["नागपूरला", "नागपुर में", "Nagpur", "નાગપુરમાં"], "": ["तुमच्या शहरात", "आपके शहर में", "your city", "તમારા શહેરમાં"] };
+  const LI = { mr: 0, hi: 1, en: 2, gu: 3 }, where = (c, l) => (c.fresh ? c[l][0] + { mr: " इथे", hi: " में", en: "", gu: " ખાતે" }[l] : (AT[c.key.split("@")[1]?.toLowerCase() || ""] || [c.mr[0], c.hi[0], c.en[0], c.en[0]])[LI[l]]);
   function city(c, l) {
-    const n = c[l][0], at = c.moved ? "" : c[l][1], f = cost(c, l);
-    if (c.open) return { mr: `${n} workshop: ${days(c.dates, l)}${at ? ", " + at : ""}.${f ? " फी: " + f + "." : ""} नोंदणी कशी करायची ते सांगू का?`, hi: `${n} workshop ${days(c.dates, l)} को है${at ? ", " + at + " में" : ""}।${f ? " फीस: " + f + "।" : ""} क्या बताऊँ कि नाम कैसे दर्ज करना है?`, en: `The ${n} workshop is on ${days(c.dates, l)}${at ? " at " + at : ""}.${f ? " The fee is " + f + "." : ""} Shall I tell you how to register?` }[l];
-    return { mr: `${n ? n + ": " : ""}पुढच्या workshop ची तारीख माझ्याकडे अजून नाही. 9011511119 वर विचारा. तोपर्यंत ऑनलाइन कोर्स करता येतो.`, hi: `${n ? n + ": " : ""}अगली workshop की तारीख मेरे पास अभी नहीं है। 9011511119 पर पूछिए। तब तक ऑनलाइन कोर्स कर सकते हैं।`, en: `I do not have the next workshop date for ${n} yet. Please ask on 9011511119. Meanwhile you can take the online course.` }[l];
+    const n = where(c, l), at = c.moved ? "" : c[l][1], f = cost(c, l), d = c.open ? days(c.dates, l) : "";
+    if (c.open) return { mr: `${n} वर्कशॉप ${d}ला आहे${at ? ", " + at + " इथे" : ""}.${f ? " फी " + f + "." : ""} नाव कसं नोंदवायचं ते सांगू का?`, hi: `${n} वर्कशॉप ${d} को है${at ? ", " + at + " में" : ""}।${f ? " फीस " + f + "।" : ""} रजिस्टर कैसे करना है, बताऊँ?`, en: `The ${n} workshop is on ${d}${at ? ", at " + at : ""}.${f ? " It's " + f + "." : ""} Shall I tell you how to register?`, gu: `${n} વર્કશોપ ${d}એ છે${at ? ", " + at + " ખાતે" : ""}.${f ? " ફી " + f + "." : ""} નામ કેવી રીતે નોંધાવવું, કહું?` }[l];
+    return { mr: `${n} पुढची वर्कशॉप कधी आहे, ती तारीख अजून माझ्याकडे आलेली नाही. 9011511119 वर विचारा. तोवर ऑनलाइन कोर्स सुरू करता येईल.`, hi: `${n} अगली वर्कशॉप कब है, वो तारीख अभी मेरे पास नहीं आई है। 9011511119 पर पूछ लीजिए। तब तक ऑनलाइन कोर्स शुरू कर सकते हैं।`, en: `I don't have a date yet for the next workshop in ${n.replace("residential ", "")}. Please ask on 9011511119. Until then, you could start with the online course.`, gu: `${n} હવે પછીની વર્કશોપ ક્યારે છે, એ તારીખ હજી મારી પાસે આવી નથી. 9011511119 પર પૂછી લો. ત્યાં સુધી ઓનલાઇન કોર્સ શરૂ કરી શકો.` }[l].trim();
   }
   function next(l, money) {
-    const o = shops().filter((c) => c.open).slice(0, 3); if (!o.length) return city({ mr: ["", ""], hi: ["", ""], en: ["our", ""], dates: [], fees: [] }, l).trim();
-    const each = o.map((c) => c[l][0] + " " + (money ? cost(c, l) : days(c.dates, l))).join("; ");
-    return { mr: money ? `दोन दिवसांच्या workshop ची फी: ${each}. यात जेवण आणि पुस्तक येतं. कोणत्या शहराबद्दल सांगू?` : `पुढच्या workshop: ${each}. कोणत्या शहराबद्दल सांगू?`, hi: money ? `दो दिन की workshop की फीस: ${each}। इसमें भोजन और किताब शामिल है। किस शहर के बारे में बताऊँ?` : `अगली workshop: ${each}। किस शहर के बारे में बताऊँ?`, en: money ? `Workshop fees: ${each}. Lunch and the book are included. Which city shall I tell you about?` : `Coming workshops: ${each}. Which city shall I tell you about?` }[l];
+    const o = shops().filter((c) => c.open).slice(0, 3);
+    if (!o.length) return { mr: "पुढच्या वर्कशॉपची तारीख अजून माझ्याकडे आलेली नाही. 9011511119 वर विचारा. तोवर ऑनलाइन कोर्स सुरू करता येईल.", hi: "अगली वर्कशॉप की तारीख अभी मेरे पास नहीं आई है। 9011511119 पर पूछ लीजिए। तब तक ऑनलाइन कोर्स शुरू कर सकते हैं।", en: "I don't have the next workshop date yet. Please ask on 9011511119. Until then, you could start with the online course.", gu: "હવે પછીની વર્કશોપની તારીખ હજી મારી પાસે આવી નથી. 9011511119 પર પૂછી લો. ત્યાં સુધી ઓનલાઇન કોર્સ શરૂ કરી શકો." }[l];
+    const each = o.map((c) => (money ? where(c, l) + ": " + cost(c, l) : where(c, l) + " " + { mr: days(c.dates, l) + "ला", hi: days(c.dates, l) + " को", en: "on " + days(c.dates, l), gu: days(c.dates, l) + "એ" }[l])).join(money ? ". " : ", ");
+    return { mr: money ? `वर्कशॉपची फी शहराप्रमाणे वेगळी आहे. ${each}. त्यात जेवण आणि पुस्तक येतं. तुम्हाला कुठली जवळ पडेल?` : `आता पुढच्या वर्कशॉप अशा आहेत: ${each}. तुम्हाला कुठली जवळ पडेल?`, hi: money ? `वर्कशॉप की फीस हर शहर में अलग है। ${each}। इसमें खाना और किताब शामिल है। आपको कौन सी पास पड़ेगी?` : `आगे की वर्कशॉप ये हैं: ${each}। आपको कौन सी पास पड़ेगी?`, en: money ? `The fee depends on the city. ${each}. Lunch and the book are included. Which one is closest to you?` : `Here's what's coming up: ${each}. Which one is closest to you?`, gu: money ? `વર્કશોપની ફી શહેર પ્રમાણે જુદી છે. ${each}. એમાં જમવાનું અને પુસ્તક આવી જાય છે. તમને કઈ નજીક પડશે?` : `હવે પછીની વર્કશોપ આ છે: ${each}. તમને કઈ નજીક પડશે?` }[l];
   }
   /* an answer that names a fee is used only while the website agrees with it */
   function checked(t, field, l) {
     const text = t[l][field], s = site(); if (!t.live || !s || !/\d,\d{3}|\d{3} (रुपये|rupees)/.test(text)) return text;
-    const it = s.items.find((x) => x.key === t.live), name = { mr: "या कोर्स", hi: "इस कोर्स", en: "this" }[l]; if (it && it.held) return text;
-    if (!it) return (/^hub:/.test(t.live) ? s.hub : s.site) ? J.say[l].gone({ mr: "हा कोर्स", hi: "यह कोर्स", en: "This" }[l]) : text;
+    const it = s.items.find((x) => x.key === t.live), name = { mr: "या कोर्स", hi: "इस कोर्स", en: "this", gu: "આ કોર્સ" }[l]; if (it && it.held) return text;
+    if (!it) return (/^hub:/.test(t.live) ? s.hub : s.site) ? J.say[l].gone({ mr: "हा कोर्स", hi: "यह कोर्स", en: "This one", gu: "આ કોર્સ" }[l]) : text;
     if (!it.fees.length || t.def.every((d) => it.fees.some((f) => f[1] === d))) return text;
     return J.say[l].live(name, it.fees.map(([a, p]) => (a ? a + " " : "") + rs(p, l)).join(", "));
   }
-  const mind = { topic: "", offer: "", city: null, pregnant: false, sad: false };
+  const mind = { topic: "", offer: "", city: null, pregnant: false, sad: false, told: "", last: "" };
   const T = (id) => J.topics.find((t) => t.id === id);
   function tell(t, field, l) {
-    mind.topic = t.id; if (!t[l][field]) field = "i"; let text = t[l][field];
+    if (!t[l][field]) field = "i"; if (mind.topic !== t.id) mind.told = ""; mind.topic = t.id; mind.told += field; let text = t[l][field];
     text = text === "{next}" ? next(l) : text === "{fees}" ? next(l, true) : checked(t, field, l);
     /* what "yes" would mean next */
     mind.offer = /का\?$|बताऊँ\?$|\?$/.test(text) ? (t.next ? t.next + ":i" : field === "f" && t[l].e ? t.id + ":e" : t.cities && field === "c" ? t.id + ":d" : field !== "f" && t[l].f && !t.cities && t.id !== "course" ? t.id + ":f" : "") : ""; return text;
   }
   window.gyan = (question, now = "mr") => {
-    const q = norm(question), l = tongue(question, now), S = J.say[l], out = (text) => ({ text, lang: l }); if (!q) return out(S.unknown);
-    for (const c of J.care) if (hit(q, c.k)) { mind.offer = ""; if (c.id === "loss") { mind.sad = true; mind.pregnant = false; } return out(c[l]); }
+    const q = norm(question), l = tongue(question, now), S = J.say[l], out = (text, end) => ({ text, lang: l, end }); const last = mind.last; mind.last = ""; const bye_ = () => { mind.offer = mind.topic = ""; return out(mind.sad ? S.byeSad : mind.pregnant ? S.byeBaby : S.bye, true); }; if (!q) return out(S.unknown);
+    for (const c of J.care) if (hit(q, c.k)) { mind.offer = mind.topic = ""; if (c.id === "loss") { mind.sad = true; mind.pregnant = false; } return out(c[l]); }
     const words = q.split(" ").length, small = J.small.filter((s) => hit(q, s.k));
-    const bye = small.find((s) => s.bye); if (bye && words <= 7) { mind.offer = mind.topic = ""; return out(mind.sad ? S.byeSad : mind.pregnant ? S.byeBaby : S.bye); }
+    const bye = small.find((s) => s.bye); if (bye && words <= 7) return bye_();
     const cities = J.cities.map((c) => [hit(q, c.k), c]).concat(shops().filter((c) => c.fresh).map((c) => [hit(q, c.k), c])).filter((x) => x[0]).sort((a, b) => b[0] - a[0]);
     const aspect = ["e", "f", "c", "d"].map((a) => [hit(q, J.aspects[a]), a]).filter((x) => x[0]).sort((a, b) => b[0] - a[0])[0]?.[1] || "";
     const find = (loose) => J.topics.map((t) => { const h = hit(q, t.k, loose); return [h ? (t.w || 1) * (4 + Math.min(h, 12)) : 0, t]; }).filter((x) => x[0]).sort((a, b) => b[0] - a[0]);
     let top = find(false); const strong = small.find((s) => !s.weak && !s.bye);
     if (strong) { if (strong.set) mind[strong.set] = true; if (!(strong.set && top.some((x) => !["garbh"].includes(x[1].id)))) { mind.offer = strong.next ? strong.next + ":i" : ""; return out(strong[l]); } }
     if (!top.length && !cities.length && words <= 4) {
-      if (hit(q, J.no)) { mind.offer = ""; return out(S.no); }
+      if (hit(q, J.no)) { if (last === "more") return bye_(); mind.last = "more"; mind.offer = ""; return out(S.no); }
       if (hit(q, J.yes) && !aspect) { if (mind.offer) { const [id, f] = mind.offer.split(":"); return out(tell(T(id), f, l)); } if (words <= 2) return out(J.small.find((s) => s.id === "can")[l]); }
     }
     /* a city is about the workshop there, unless they ask for the office or something else by name */
-    if (cities.length && !top.some((x) => ["address", "contact", "abroad", "yoga", "reiki"].includes(x[1].id))) { const c = cities[0][1]; mind.city = c; if (aspect === "c" || aspect === "e") return out(tell(T("workshop"), aspect, l)); mind.topic = "workshop"; const now_ = shops().find((x) => x.key === c.key) || c, t = city(now_, l); mind.offer = now_.open ? "workshop:e" : ""; return out(t); }
+    if (cities.length && !top.some((x) => ["address", "contact", "abroad", "yoga", "reiki"].includes(x[1].id))) { const c = cities[0][1]; mind.city = c; if (aspect === "c" || aspect === "e") return out(tell(T("workshop"), aspect, l)); mind.topic = "workshop"; mind.told = "ifd"; const now_ = shops().find((x) => x.key === c.key) || c, t = city(now_, l); mind.offer = now_.open ? "workshop:e" : ""; return out(t); }
     if (!top.length) top = find(true);
     /* "fee?" or "when?" alone is about what was just talked of */
     if (top.length && aspect && ["garbh", "course"].includes(top[0][1].id) && top.length > 1 && !["garbh", "course"].includes(top[1][1].id)) top.shift();
     if (top.length) { let t = top[0][1]; if (t.id === "garbh" && top.some((x) => x[1].id === "course")) t = T("course"); if (t.id === "garbh" && aspect && aspect !== "c") t = T("course"); if (t.id === "contact" && aspect === "f") t = top[1]?.[1] || t; return out(tell(t, aspect || "i", l)); }
     if (aspect && mind.topic) { if (mind.topic === "workshop" && mind.city && (aspect === "f" || aspect === "d")) { const c = shops().find((x) => x.key === mind.city.key) || mind.city; mind.offer = c.open ? "workshop:e" : ""; return out(city(c, l)); } return out(tell(T(mind.topic), aspect, l)); }
     if (aspect === "f") return out(tell(T("course"), "f", l)); if (aspect === "e") return out(tell(T("course"), "i", l));
-    const weak = small.find((s) => s.weak); if (weak) { mind.offer = ""; return out(weak[l]); }
+    const weak = small.find((s) => s.weak); if (weak) { mind.offer = ""; if (weak.id === "thanks") mind.last = "more"; return out(weak[l]); }
     mind.offer = ""; return out(S.unknown);
   };
-  window.gyanForget = () => Object.assign(mind, { topic: "", offer: "", city: null, pregnant: false, sad: false });
+  window.gyanForget = () => Object.assign(mind, { topic: "", offer: "", city: null, pregnant: false, sad: false, told: "", last: "" });
+  /* what people naturally ask next, after the last answer, and the common questions */
+  window.gyanNext = (l) => {
+    const A = J.ask, t = mind.topic && T(mind.topic), q = (k) => A.q[k][LI[l]], more = [], k = LI[l];
+    if (t && !mind.sad) { for (const a of ["c", "f", "d", "e"]) if (t[l][a] && !mind.told.includes(a) && !(t.cities && a === "d" && mind.told.includes("i")) && !(t.id === "workshop" && a === "c")) more.push(q("+" + a)); for (const r of A.rel[t.id] || []) if (!(r === "inside" && mind.told.includes("c"))) more.push(q(r)); }
+    return { more: more.slice(0, 5), all: A.start.map(q).filter((x) => !more.slice(0, 5).includes(x)), bye: q("bye") }; };
 })();
 
 </script>
@@ -922,7 +1043,9 @@ window.startBrain = async () => {
 const $ = (id) => document.getElementById(id), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const RULES = window.RULES + "\nआत्ताची तारीख आणि वेळ: ";
 const fresh = (r) => { const n = window.siteNow ? siteNow() : "", i = r.lastIndexOf("\nआत्ताची तारीख आणि वेळ: "); return n && i > 0 ? r.slice(0, i) + n + r.slice(i) : r; }; // taja.js: what the website says today
-const HELLO = window.CONFIG.greeting;
+const HELLO = window.CONFIG.free ? "" : window.CONFIG.greeting;
+const HI = { mr: "नमस्कार! मी ऐश्वर्या, मनोज सरांची AI असिस्टंट. गर्भसंस्कार, योग, वर्कशॉप, रेकी, काहीही विचारा. काय विचारावं ते सुचत नसेल, तर खाली प्रश्नांचं बटण आहे.", hi: "नमस्ते! मैं ऐश्वर्या हूँ, मनोज सर की AI असिस्टेंट। गर्भ संस्कार, योग, वर्कशॉप, रेकी, कुछ भी पूछिए। क्या पूछें, समझ न आए तो नीचे सवालों वाला बटन दबा लीजिए।", en: "Namaste! I'm Aishwarya, Manoj Sir's AI assistant. Ask me anything about Garbh Sanskar, yoga, workshops or Reiki. Not sure what to ask? There's a button for questions just below.", gu: "નમસ્તે! હું ઐશ્વર્યા, મનોજ સરની AI આસિસ્ટન્ટ. ગર્ભ સંસ્કાર, યોગ, વર્કશોપ, રેકી, કંઈ પણ પૂછો. શું પૂછવું એ ન સૂઝે, તો નીચે સવાલોનું બટન છે." };
+const AGAIN = { mr: "अरे वा, परत आलात! छान वाटलं. बोला, आज काय सांगू?", hi: "अरे वाह, आप फिर आए! अच्छा लगा। बताइए, आज क्या जानना है?", en: "Oh, you're back! How lovely. What can I tell you today?", gu: "અરે વાહ, તમે ફરી આવ્યાં! બહુ ગમ્યું. બોલો, આજે શું જાણવું છે?" };
 const talk = $("talk"), LABEL = { idle: "बोलायला सुरुवात करा", listening: "ऐकतेय, बोला", thinking: "थांबवा", speaking: "एवढं उत्तर थांबवा" }, STATUS = { idle: "", listening: "मी ऐकतेय…", thinking: "विचार करतेय…", speaking: "बोलतेय…" };
 const STOP = /(^|[\s,.!?।])(थांब|थांबा|थांबना|थांबच|थांबं|थांबव|थांबवा|थाम्ब|थांम|बस कर|बस करा|रुको|रुक जाओ|स्टॉप|stop)(?=$|[\s,.!?।])/i;
 let key = "", msgs = [], state = "idle", met = false, sample = null, tts = null, dict = null, ears = "", turn = 0, talking = false;
@@ -931,8 +1054,9 @@ const use = (n) => (window.claude?.use ? window.claude.use(n).catch(() => null) 
 const QUIET = /(^|[\s,.!?।])((गप्प|गप|चूप|चुप|शांत)\s*(रहा|राहा|राह|रहो|रहना|बस|बसा|बैठो|हो|होऊन जा|हो जा|हो जाओ|व्हा)|(ऐकणं|ऐकणे|ऐकायचं|माइक|माईक|मायक्रोफोन)\s*(पण\s*)?(बंद|थांबव)\s*(कर|करा|ठेव|ठेवा)?|(please\s+)?(be|keep|stay)\s+(quiet|silent)|shut\s+up|(turn\s+off|mute|close)\s+(the\s+|your\s+)?(mic|microphone)|mic\s+off|(बी|कीप)\s+क्वाएट|गप्प)(?=$|[\s,.!?।])/i;
 const wantsQuiet = (t) => QUIET.test(t) && !/नको|नका|मत\s|नाही|\b(don't|do not|not|never)\b/i.test(t) && t.trim().split(/\s+/).length <= 8;
 let asleep = false;
-const set = (s) => { state = s; App.sync(msgs, s); if (s !== "idle") asleep = false; $("gup").disabled = s === "idle"; $("gup").textContent = s === "idle" ? "माइक बंद आहे" : "गप्प राहा (माइक बंद)"; talk.dataset.s = $("av").dataset.s = s; if (s !== "speaking") lips(""); $("label").textContent = s !== "idle" && Live.tr ? "भाषांतर चालू: " + Live.tr.mine + " ⇄ " + (Live.tr.theirs || "त्यांची भाषा") : asleep ? "ऐश्वर्याशी परत बोला" : LABEL[s]; $("status").textContent = STATUS[s] || (asleep ? "मी गप्प आहे. माइक बंद आहे, मला काही ऐकू येत नाही." : "") || (met ? "बोलायला बटण दाबा" : "नमस्कार!"); if (s !== "idle" && Live.tr) $("status").textContent = 'थांबवायला "भाषांतर थांबव" म्हणा'; if (talking && ears === "browser" && (s === "speaking" || s === "thinking")) $("status").textContent += ' "थांब" म्हटलं की थांबते'; };
-const note = (t) => { $("note").textContent = t || ""; $("note").hidden = !t; };
+const set = (s) => { state = s; App.bar?.state(s); App.sync(msgs, s); if (s !== "idle") asleep = false; $("gup").disabled = s === "idle"; if (!window.CONFIG.free) $("gup").textContent = s === "idle" ? "माइक बंद आहे" : "गप्प राहा (माइक बंद)"; talk.dataset.s = $("av").dataset.s = s; if (s !== "speaking") lips(""); $("label").textContent = s !== "idle" && Live.tr ? "भाषांतर चालू: " + Live.tr.mine + " ⇄ " + (Live.tr.theirs || "त्यांची भाषा") : w(asleep ? "ऐश्वर्याशी परत बोला" : LABEL[s]); $("status").textContent = w(STATUS[s] || (asleep && !window.CONFIG.free ? "मी गप्प आहे. माइक बंद आहे, मला काही ऐकू येत नाही." : "") || (met || window.CONFIG.free ? "बोलायला बटण दाबा" : "नमस्कार!")); if (s !== "idle" && Live.tr) $("status").textContent = 'थांबवायला "भाषांतर थांबव" म्हणा'; if (talking && ears === "browser" && (s === "speaking" || s === "thinking")) $("status").textContent += w(' "थांब" म्हटलं की थांबते'); };
+const w = (t) => (window.CONFIG.free && window.ui ? ui(t, pinned || herLang) : t); App.lang = () => pinned || herLang;
+const note = (t) => { $("note").textContent = t ? w(t) : ""; $("note").hidden = !t; };
 const show = (who, t) => { $(who).textContent = t; $(who + "Box").hidden = !t; };
 const openWriting = () => { $("form").hidden = false; $("write").hidden = true; };
 
@@ -1006,9 +1130,9 @@ async function ownVoice(text) { // true once she has said it; false when nothing
 }
 
 /* ---- her voice: the phone's or browser's Marathi voice; Claude's voice where there is none ---- */
-const MALE = /manohar|hemant|madhur|मनोहर|मधुर|हेमंत|\bmale/i;
+const MALE = /manohar|hemant|madhur|niranjan|prabhat|ravi|rishi|aman|neel|मनोहर|मधुर|हेमंत|\bmale|-x-(hid|hie|end|ene|gum|mrm)-/i, GOOD = /aarohi|आरोही|swara|neerja|dhwani|natural|google|lekha|tara|ananya|-x-(mrf|hia|hic|ena|enc|guf)-/i;
 /* which of her three languages a text is in; the phone's voice and the microphone follow her last answer */
-let herLang = "mr", pinned = ""; // pinned: the language chosen on the page
+let herLang = (() => { if (!window.CONFIG.free) return "mr"; let l = ""; try { l = localStorage.getItem("aishwarya-lang") || ""; } catch {} return ["mr", "hi", "en", "gu"].includes(l) && window.JAWAB.say[l] ? l : "mr"; })(), pinned = ""; // pinned: the language chosen on the page
 const bhasha = (t) => {
   const n = (r) => (t.match(r) || []).length; if (n(/[a-z]/gi) > n(/[\u0900-\u097f]/g)) return "en";
   const w = t.split(/[^\u0900-\u0963\u0966-\u097f]+/), of = (l) => w.filter((x) => l.includes(x)).length;
@@ -1016,11 +1140,12 @@ const bhasha = (t) => {
 };
 function phoneVoice(l = "mr") {
   const all = window.speechSynthesis ? speechSynthesis.getVoices() : [], of = (l) => all.filter((v) => v.lang.toLowerCase().startsWith(l));
-  const rank = (v) => (/aarohi|आरोही/i.test(v.name) ? 0 : MALE.test(v.name) ? 2 : 1);
-  if (l !== "mr") { const near = (v) => rank(v) + (/in$/i.test(v.lang) ? 0 : 3), v = of(l).sort((a, b) => near(a) - near(b))[0]; if (v || l === "en") return v || null; }
+  /* the most natural woman's voice the phone has: the better sounding make first, and one that works without internet before one that needs it */
+  const rank = (v) => (MALE.test(v.name) ? 50 : 0) + (GOOD.test(v.name) ? 0 : 4) + (v.q >= 400 || v.q == null ? 0 : 2) + (/-network$/i.test(v.name) || v.net ? 1 : 0);
+  if (l !== "mr") { const near = (v) => rank(v) + (/in$/i.test(v.lang) ? 0 : 3), v = of(l).sort((a, b) => near(a) - near(b))[0]; if (v || l === "en") return v || null; if (l === "hi") return tts ? null : of("mr")[0] || null; if (l === "gu") return phoneVoice("hi"); }
   return of("mr").sort((a, b) => rank(a) - rank(b))[0] || (tts ? null : of("hi")[0]) || null;
 }
-const spoken = (t) => (window.herSay && (window.CONFIG.free ? herLang : bhasha(t)) === "mr" ? window.herSay(t) : t);
+const spoken = (t) => { if (!window.CONFIG.free) return window.herSay && bhasha(t) === "mr" ? window.herSay(t) : t; t = window.herTalk(t, herLang); const v = phoneVoice(herLang); return herLang === "gu" && v && !/^gu/i.test(v.lang) ? t.replace(/[\u0a80-\u0aff]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x180)) : t; }; // no Gujarati voice: a Hindi voice reads the same words
 /* short pieces: some phones stop in the middle of a long one */
 function pieces(t) {
   const out = []; let cur = "";
@@ -1028,7 +1153,7 @@ function pieces(t) {
   if (cur.trim()) out.push(cur); return out.filter((s) => /[\p{L}\p{N}]/u.test(s));
 }
 const phoneSay = (s, v) => new Promise((ok, no) => {
-  const u = (phoneSay.u = new SpeechSynthesisUtterance(s)); u.voice = v; u.lang = v.lang; u.rate = 1.05;
+  const u = (phoneSay.u = new SpeechSynthesisUtterance(s)); u.voice = v; u.lang = v.lang; u.rate = herLang === "en" ? .97 : 1;
   const late = setTimeout(() => no({ code: "nostart" }), 6000);
   u.onstart = () => { clearTimeout(late); clock.voice(); if (phoneSay.u === u) lips(s); }; u.onboundary = (e) => { if (e.name === "word" && phoneSay.u === u && state === "speaking") lips(s, e.charIndex); };
   u.onend = () => { clearTimeout(late); if (phoneSay.u === u) lips(""); ok(); };
@@ -1037,7 +1162,7 @@ const phoneSay = (s, v) => new Promise((ok, no) => {
 });
 function hush() { stopOwn?.(); stopOwn = null; window.speechSynthesis?.cancel(); tts?.stop().catch(() => {}); }
 async function say(t, then) {
-  if (state !== "thinking") closeEars(); hush(); const my = ++turn; saying = t; herLang = window.CONFIG.free ? herLang : bhasha(t); set("speaking"); ear();
+  if (state !== "thinking") closeEars(); hush(); const my = ++turn; saying = t; document.body.classList.remove("nosound"); App.bar?.ring(t); herLang = window.CONFIG.free ? herLang : bhasha(t); set("speaking"); ear();
   try {
     if (await ownVoice(spoken(t))) throw { code: "said" };
     if (my !== turn) return;
@@ -1050,6 +1175,7 @@ async function say(t, then) {
     }
   } catch (e) {
     if (my !== turn) return;
+    if (e?.code !== "said") document.body.classList.add("nosound"); // no sound: only now her words are written on the screen
     if (e?.code === "said") lips("");
     else if (e?.code === "novoice") note("या फोनमध्ये या भाषेचा आवाज मिळाला नाही. उत्तर खाली लिहिलेलं आहे.");
     else { hush(); note("आवाज आला नाही. उत्तर खाली लिहिलेलं आहे."); }
@@ -1074,7 +1200,7 @@ function closeEars() {
 function sleep() {
   if (See.on) closeEye(); // quiet means her eyes too
   turn++; cutLine = ""; hush(); closeEars(); talking = false; asleep = true; Live.back = false; Live.tr = null; Live.first = ""; Live.handle = ""; Live.woken = true; Live.mine = Live.hers = ""; clearTimeout(Live.think); clearTimeout(Live.shh);
-  if (Live.on) Live.stop(); else { Live.gen++; set("idle"); } note("परत बोलायला वरचं मोठं बटण एकदा दाबा.");
+  if (Live.on) Live.stop(); else { Live.gen++; set("idle"); } note(FREE ? "" : "परत बोलायला वरचं मोठं बटण एकदा दाबा.");
 }
 function noMic(t) { talking = false; closeEars(); set("idle"); note(t); }
 let probed = 0;
@@ -1200,7 +1326,7 @@ function gemini(k, system, turns, onText, pic) {
 }
 const b64 = (b) => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(",")[1]); f.onerror = no; f.readAsDataURL(b); });
 async function answerFrom(system, turns, onText, pic) {
-  if (FREE) { await wait(350 + Math.random() * 450); const a = window.gyan(turns[turns.length - 1].content, pinned || herLang); herLang = a.lang; if (!pinned) chips(); return a.text; }
+  if (FREE) { await wait(350 + Math.random() * 450); const a = window.gyan(turns[turns.length - 1].content, pinned || herLang); herLang = a.lang; if (a.end) talking = false; chips(); return a.text; }
   if (!sample) await Promise.race([sampleReady, wait(10000)]);
   if (sample) return (await sample([{ role: "user", content: system }, { role: "assistant", content: "समजलं." }, ...turns], { cache: false, effort: "low", ...(pic ? { images: [pic] } : {}), onText: ({ text }) => onText(text) })).text;
   if (!key) throw { code: "none" };
@@ -1489,20 +1615,20 @@ sampleReady.then(async () => {
 });
 /* without an AI service: her languages and ready questions as buttons; the answers come from gyan.js on this phone */
 function chips() {
-  if (!FREE) return; const box = $("chips"), l = pinned || herLang; box.textContent = ""; const add = (t, f, on) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; if (on != null) b.setAttribute("aria-pressed", String(on)); b.onclick = f; box.append(b); };
-  for (const [k, t] of [["mr", "मराठी"], ["hi", "हिंदी"], ["en", "English"]]) add(t, () => { pinned = herLang = k; chips(); if (rec) { closeEars(); if (state === "listening") listen(); } }, l === k);
-  for (const t of window.JAWAB.chips[l]) add(t, () => { wake(); if (state === "speaking" || state === "thinking") barge(); ask(t); });
-  box.scrollLeft = 0;
+  if (!FREE) return; const l = pinned || herLang, N = { mr: "मराठी", hi: "हिंदी", en: "English", gu: "ગુજરાતી" }, Q = window.gyanNext(l), put = (t) => [t, () => { wake(); if (state === "speaking" || state === "thinking") barge(); ask(t); }]; for (const k in N) if (!window.JAWAB.say[k]) delete N[k]; words();
+  App.bar.lists(Object.keys(N).map((k) => [N[k], () => { pinned = herLang = k; try { localStorage.setItem("aishwarya-lang", k); } catch {} if (!met && state !== "listening") { show("her", HI[k]); if (state === "speaking") barge(); say(HI[k]); } chips(); if (rec) { closeEars(); if (state === "listening") listen(); } }, l === k]),
+    [Q.more.map(put), [...Q.all, Q.bye].map(put)], N[l]);
 }
+function words() { const l = pinned || herLang; $("back").textContent = w("↑ परत"); if ($("wipe").dataset.sure !== "1") $("wipe").textContent = w("जपलेलं बोलणं पुसा"); $("foot").textContent = w("foot"); $("text").placeholder = w("इथे लिहा"); document.documentElement.lang = l; if (state === "idle") set("idle"); }
 if (FREE) {
   chips(); addEventListener("app-wiped", () => window.gyanForget()); if (window.SpeechRecognition?.available) for (const l of ["mr-IN", "hi-IN", "en-IN"]) window.SpeechRecognition.available({ langs: [l], processLocally: true }).then((s) => { if (s === "available") (Rec.onPhone = Rec.onPhone || []).push(l); }).catch(() => {});
-  $("foot").textContent = "ऐश्वर्या ही AI सहायिका आहे. तिची उत्तरं याच पानात साठवलेली आहेत; कुठलीही key किंवा बाहेरची AI सेवा वापरलेली नाही. लिहिलेलं आणि बटणांनी विचारलेलं फोनबाहेर जात नाही. माइकने बोललात तर तुमचा फोन किंवा browser आवाजाचे शब्द करतो, आणि त्यासाठी आवाज browser च्या कंपनीकडे (Chrome मध्ये Google कडे) जाऊ शकतो; ते मोफत आहे. नको असेल तर लिहून विचारा. फी आणि तारखा आमच्या दोन websites वरून तपासल्या जातात.";
 }
 else $("foot").textContent += " तुम्ही बोललेलं Google च्या मोफत AI सेवेकडे जातं आणि Google ते सेवा सुधारण्यासाठी वापरू शकतं. म्हणून खासगी माहिती, नंबर किंवा तब्येतीबद्दल इथे सांगू नका. दाखवलेलं चित्रही Google कडेच जातं.";
-msgs = App.past.slice(-40); addEventListener("app-wiped", () => { msgs = []; Live.handle = ""; }); addEventListener("app-shut", () => { if (Live.on) Live.stop(); if (See.on) closeEye(); talking = false; turn++; hush(); closeEars(); set("idle"); });
+msgs = App.past.slice(-40); App.talked = () => msgs; addEventListener("app-wiped", () => { msgs = []; Live.handle = ""; }); addEventListener("app-shut", () => { if (Live.on) Live.stop(); if (See.on) closeEye(); talking = false; turn++; hush(); closeEars(); set("idle"); });
 const hot = window.claude?.hot;
 function start(d) { if (Array.isArray(d?.msgs) && d.msgs.length) { msgs = d.msgs; met = true; const l = msgs[msgs.length - 1]; if (l.role === "assistant") { const a = split(l.content); show("her", a.short); if (a.body) paint(a); } set("idle"); } }
-if (!met) show("her", HELLO);
+if (!met) show("her", FREE ? HI[herLang] : HELLO);
+if (FREE) App.greet = () => { if (!met && state === "idle") say((msgs.length ? AGAIN : HI)[pinned || herLang]); }; // she greets aloud, since nothing is written
 hot?.snapshot?.(() => ({ msgs })); hot?.ready ? hot.ready(start) : start(hot?.data);
 };
 
@@ -1715,6 +1841,35 @@ window.windowParts = (av) => { // the arch and the doors, drawn to the size of t
 
 </script>
 <script>
+/* The screen without an AI service: she has the whole of it. One slim row of small round buttons lies at the bottom: language, ready questions, the microphone, typing, and the written record
+   (while she listens or talks the last one closes the microphone). What she says is spoken, not written; it is written only when no sound can be had (body.nosound, set by say() in brain.js). */
+window.makeBar = (deck) => {
+  const $ = (i) => document.getElementById(i), w = (t) => (window.ui && App.lang ? ui(t, App.lang()) : t), svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const make = (tag, id, cls) => { const e = document.createElement(tag); e.id = id; e.className = cls || ""; if (tag === "button") e.type = "button"; return e; };
+  const langs = make("div", "langs", "pop"), asks = make("div", "asks", "pop"), call = make("a", "ring"), bar = make("div", "bar"), lang = make("button", "lang", "ic"), ask = make("button", "ask", "ic"), rec = make("button", "toMain", "ic"), shut = make("button", "shut", "ic"), log = make("section", "log");
+  langs.hidden = asks.hidden = call.hidden = true;
+  const icon = (e, d, name) => { e.className = "ic"; e.innerHTML = svg(d); e.dataset.t = name; };
+  icon(ask, '<path d="M4 5.5h16v10.5H11l-4.5 3.8V16H4z"/><path d="M8 9.2h8M8 12.4h5"/>', "प्रश्न निवडा"); icon($("write"), '<rect x="2.8" y="6" width="18.4" height="12" rx="2.4"/><path d="M6.4 9.6h.01M9.9 9.6h.01M13.4 9.6h.01M16.9 9.6h.01M8 14.4h8"/>', "लिहून विचारा");
+  icon(rec, '<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 10h6.5M9 13.4h6.5M9 16.8h4"/>', "लिहिलेलं"); icon(shut, '<path d="M6 6l12 12M18 6L6 18"/>', "बंद करा");
+  const mute = $("gup"); mute.className = "ic"; const off = svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M4 4l16 16"/>'), send = $("form").querySelector("button"); send.id = "send"; send.className = "ic"; send.dataset.t = "पाठवा"; send.innerHTML = svg('<path d="M4 12l16-7.5L15 20l-3.6-6.3z"/>'); $("form").append(shut);
+  bar.append(lang, ask, $("talk"), $("write"), rec, mute); deck.append($("status"), $("note"), document.querySelector(".said"), call, langs, asks, $("form"), bar); $("main").insertBefore(log, $("main").firstChild.nextSibling);
+  const close = () => { langs.hidden = asks.hidden = true; }, open = (p) => { const was = p.hidden; close(); p.hidden = !was; }, typing = (on) => { $("form").hidden = !on; bar.hidden = on; $("write").hidden = false; if (!on) $("text").blur(); };
+  lang.onclick = () => open(langs); ask.onclick = () => open(asks); shut.onclick = () => typing(false); $("write").addEventListener("click", () => { close(); bar.hidden = true; $("write").hidden = false; }); $("form").addEventListener("submit", () => typing(false)); $("talk").addEventListener("click", close); $("av").addEventListener("click", close);
+  /* the written record: the talk kept on this phone */
+  const fill = () => { log.textContent = ""; const h = document.createElement("h2"); h.textContent = w("आपलं बोलणं"); log.append(h); const m = App.talked ? App.talked() : []; if (!m.length) { const p = document.createElement("p"); p.textContent = w("अजून काही बोलणं झालेलं नाही."); log.append(p); }
+    for (const x of m) { const p = document.createElement("p"); p.className = x.role === "user" ? "me" : "her"; p.textContent = x.content; log.append(p); } };
+  rec.addEventListener("click", fill); addEventListener("app-wiped", () => setTimeout(fill));
+  return { close,
+    /* the lists, rebuilt whenever the language changes: [text, press, chosen] */
+    lists(ls, qs, now) { const put = (box, l) => { box.textContent = ""; for (const [t, f, on] of l) { const b = document.createElement("button"); b.type = "button"; b.textContent = t; if (on != null) b.setAttribute("aria-pressed", String(on)); b.onclick = () => { close(); f(); }; box.append(b); } }; put(langs, ls); put(asks, qs[0].map((x) => x)); const more = asks.children.length; if (more) { const h = document.createElement("i"); h.textContent = w("याबद्दल अजून"); asks.prepend(h); } ask.classList.toggle("new", more > 0); { const box = document.createElement("div"); put(box, qs[1]); const h = document.createElement("i"); h.textContent = w("सगळे प्रश्न"); asks.append(h, ...box.children); } asks.scrollTop = 0; lang.textContent = now; lang.setAttribute("aria-label", w("भाषा") + ": " + now); lang.title = now;
+      for (const e of [ask, $("write"), rec, shut, send]) { e.setAttribute("aria-label", w(e.dataset.t)); e.title = w(e.dataset.t); } },
+    /* an emergency number in an answer can be pressed at once */
+    ring(t) { const n = /(?:^|\D)(14416|112|108)(?!\d)/.exec(t || ""); call.hidden = !n; if (n) { call.href = "tel:" + n[1]; call.textContent = "📞 " + n[1]; } },
+    state(s) { if (!mute.firstElementChild) mute.innerHTML = off; mute.setAttribute("aria-label", w("माइक बंद")); mute.title = w("माइक बंद"); document.body.dataset.s = s; if (s !== "idle") close(); } };
+};
+
+</script>
+<script>
 /* The door: her free Google key once on each phone, checked with Google; then her window opens. Also what is kept of the talk.
    There is no server of ours: key, talk and articles stay in this browser or app. */
 (() => {
@@ -1724,7 +1879,7 @@ window.windowParts = (av) => { // the arch and the doors, drawn to the size of t
   const App = (window.App = { key: get("key"), past: json("talk", []) });
   const gate = () => { // without a key it is asked for; later one touch is enough (a browser gives sound only after a touch)
     const has = C.free || !!App.key; $("gate").hidden = false; $("gateKey").hidden = $("gateNote").hidden = has;
-    $("gateText").textContent = has ? "एकदा दाबा, मग थेट बोला." : "तुमची मोफत Google key टाका. ती एकदाच लागेल."; $("gateGo").textContent = has ? C.name + "ला भेटा" : "उघडा";
+    $("gateText").textContent = has ? "ऐका, बोला, विचारा" : "तुमची मोफत Google key टाका. ती एकदाच लागेल."; $("gateGo").textContent = has ? C.name + "ला भेटा" : "उघडा";
   };
   const start = () => { $("gate").hidden = true; window.startBrain(); App.enter(); };
   $("gateForm").addEventListener("submit", async (e) => {
@@ -1740,7 +1895,8 @@ window.windowParts = (av) => { // the arch and the doors, drawn to the size of t
 
   /* ---- the talk is kept on this phone only, so that she remembers it ---- */
   App.sync = (msgs, state) => { if (state === "thinking") return; let end = msgs.length; while (end && msgs[end - 1].role === "user") end--; put("talk", end ? JSON.stringify(msgs.slice(0, end).slice(-40)) : ""); };
-  $("wipe").onclick = () => { const b = $("wipe"); if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "नक्की पुसायचं? पुन्हा दाबा"; setTimeout(() => { b.dataset.sure = ""; if (/नक्की/.test(b.textContent)) b.textContent = "जपलेलं बोलणं पुसा"; }, 5000); return; } b.dataset.sure = ""; put("talk", ""); window.dispatchEvent(new Event("app-wiped")); b.textContent = "पुसलं ✓"; setTimeout(() => { b.textContent = "जपलेलं बोलणं पुसा"; }, 3500); };
+  const W = (t) => (C.free && App.lang ? ui(t, App.lang()) : t);
+  $("wipe").onclick = () => { const b = $("wipe"); if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = W("नक्की पुसायचं? पुन्हा दाबा"); setTimeout(() => { b.dataset.sure = ""; if (b.textContent === W("नक्की पुसायचं? पुन्हा दाबा")) b.textContent = W("जपलेलं बोलणं पुसा"); }, 5000); return; } b.dataset.sure = ""; put("talk", ""); window.dispatchEvent(new Event("app-wiped")); b.textContent = W("पुसलं ✓"); setTimeout(() => { b.textContent = W("जपलेलं बोलणं पुसा"); }, 3500); };
 
   /* ---- the window: doors, sky, and she herself ---- */
   const deck = $("deck"), said = document.querySelector(".said"), row = document.createElement("div"); row.id = "row3"; const wr = document.createElement("button"); wr.type = "button"; wr.className = "btn"; wr.id = "toMain"; wr.textContent = "लिहिलेलं";
@@ -1748,12 +1904,12 @@ window.windowParts = (av) => { // the arch and the doors, drawn to the size of t
   const go = (el) => el.scrollIntoView({ behavior: "smooth" }); wr.onclick = () => go($("main")); $("back").onclick = () => go($("top"));
   new MutationObserver(() => { said.scrollTop = said.scrollHeight; }).observe(said, { childList: true, subtree: true, characterData: true });
   document.addEventListener("click", (e) => { if (e.target.closest("#talk,#gup,#cam,#flip")) window.Phone && Phone.tick && Phone.tick(); });
-  if (C.free) { // no key, no AI service: writing takes the camera's place, ready questions stand above the big button
-    const ch = document.createElement("div"); ch.id = "chips"; deck.insertBefore(ch, $("talk")); $("write").className = "btn"; $("write").textContent = "लिहून विचारा"; row.prepend($("write")); deck.insertBefore($("form"), row); document.body.classList.add("free"); for (const i of ["cam", "see", "newKey"]) $(i).remove(); }
+  if (C.free) { // no key, no AI service: the slim bar (bar.js)
+    document.body.classList.add("free"); for (const i of ["cam", "see", "newKey"]) $(i)?.remove(); wr.remove(); App.bar = makeBar(deck); row.remove(); $("toMain").onclick = () => go($("main")); }
   const parts = windowParts($("av")); let fig = null; App.api = { state: () => "idle", mouth: () => [0, 0], text: () => "" };
   const api = { state: () => App.api.state(), mouth: (n) => App.api.mouth(n), text: () => App.api.text() };
   App.figure = figure($("av"), C.art, api, C.face || {}).then((f) => (fig = f)).catch((e) => { console.warn("figure:", e); $("av").classList.add("shown"); return null; });
-  App.enter = async () => { await Promise.race([App.figure, new Promise((r) => setTimeout(r, 2500))]); parts.open(); setTimeout(() => (fig ? fig.appear() : App.figure.then((f) => f && f.appear())), 500); setTimeout(() => document.body.classList.add("open"), 1500); };
+  App.enter = async () => { await Promise.race([App.figure, new Promise((r) => setTimeout(r, 2500))]); parts.open(); setTimeout(() => (fig ? fig.appear() : App.figure.then((f) => f && f.appear())), 500); setTimeout(() => { document.body.classList.add("open"); App.greet && App.greet(); }, 1500); };
   gate();
 })();
 
